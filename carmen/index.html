@@ -934,5 +934,29 @@ Your browser can&rsquo;t play this video.
   });
 })();
 </script>
+<style>
+#toRsvp { position: fixed; left: 50%; bottom: 22px; z-index: 80; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 12px 20px; border: 0; border-radius: 999px; font: inherit; font-weight: 800; font-size: 1rem; color: #fff; cursor: pointer; background: linear-gradient(90deg, #6d4cf0, #4a6cf5); box-shadow: 0 12px 34px rgba(74, 108, 245, .45); animation: rsvpBounce 1.4s ease-in-out infinite; transition: opacity .25s; }
+#toRsvp.gone { opacity: 0; pointer-events: none; }
+#toRsvp svg { width: 18px; height: 18px; }
+@keyframes rsvpBounce { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -10px); } }
+@media (prefers-reduced-motion: reduce) { #toRsvp { animation: none; } }
+</style>
+<button id="toRsvp" type="button" aria-label="Scroll to the RSVP form">RSVP below<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+<script>
+(function () {
+  var btn = document.getElementById('toRsvp'), form = document.getElementById('form');
+  if (!btn || !form) return;
+  function check() {
+    var r = form.getBoundingClientRect();
+    var hidden = form.offsetParent === null || getComputedStyle(form).display === 'none';
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var fully = (r.top >= 0 && r.bottom <= vh) || (r.height > vh * .8 && r.top < vh * .25);
+    btn.classList.toggle('gone', hidden || fully || r.bottom < 0);
+  }
+  btn.addEventListener('click', function () { form.scrollIntoView({ behavior: 'smooth', block: form.getBoundingClientRect().height > window.innerHeight * .8 ? 'start' : 'center' }); });
+  window.addEventListener('scroll', check, { passive: true }); window.addEventListener('resize', check);
+  setInterval(check, 600); check();
+})();
+</script>
 </body>
 </html>
