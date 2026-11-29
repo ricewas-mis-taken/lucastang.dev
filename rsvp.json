@@ -1,17 +1,18 @@
 {
-  "total": 5,
+  "total": 6,
   "platforms": {
-    "windows": 4,
-    "mac": 5,
-    "chrome": 4,
-    "firefox": 3,
-    "iphone": 4
+    "windows": 5,
+    "mac": 6,
+    "chrome": 5,
+    "firefox": 4,
+    "iphone": 5
   },
   "ids": [
     "7c308f1e-dab9-4c53-affc-d787b9221cf5",
     "93486233-bab4-4e83-9863-3c6140509ddc",
     "b19a8526-ebc7-4aeb-ae5c-a76fa88296e8",
     "247bf1af-7abe-449d-acd4-e98ccdce39cf",
-    "7cd71b9e-4613-4eb7-b4c3-ca8edf38e723"
+    "7cd71b9e-4613-4eb7-b4c3-ca8edf38e723",
+    "7cc40b95-8a8c-45cd-bad9-93b64fc4a16a"
   ]
 }
