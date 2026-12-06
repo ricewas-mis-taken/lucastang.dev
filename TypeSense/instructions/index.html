@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TypeSense - participation guide</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="/TypeSense/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #000000;
+  --bg-deep: #000000;
+  --card: #0a0a0a;
+  --orange: #f97316;
+  --orange-dark: #ea5a08;
+  --ink: #ffffff;
+  --muted: #cccccc;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+  font-family: "Inter", system-ui, -apple-system, sans-serif; 
+  background: var(--bg); 
+  color: var(--ink); 
+  line-height: 1.6; 
+  min-height: 100vh; 
+  display: flex; 
+  flex-direction: column; 
+  padding-bottom: 80px; /* Added to prevent the sticky banner from hiding the footer */
+}
+
+.display { font-family: "Architects Daughter", cursive; font-weight: 700; }
+
+/* ── Header ── */
+header { position: sticky; top: 0; z-index: 50; background: var(--bg-deep); border-bottom: 1px solid #222; }
+.nav { max-width: 1000px; margin: 0 auto; padding: 1.1rem 1.5rem; display: flex; align-items: center; gap: 0.6rem; }
+
+/* UPDATED AVATAR CSS */
+.logo-mark { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; }
+.logo { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+
+/* ── Main Container ── */
+main { flex: 1; max-width: 800px; margin: 0 auto; padding: 3.5rem 1.5rem; width: 100%; }
+
+/* ── Typography & Basics ── */
+.section-title { font-size: clamp(2rem, 5vw, 2.8rem); text-align: center; margin-bottom: 1rem; color: var(--ink); }
+.hero-body { text-align: center; color: var(--muted); margin-bottom: 3.5rem; max-width: 650px; margin-left: auto; margin-right: auto; }
+section { margin-bottom: 4rem; }
+h2.display { font-size: 1.8rem; color: var(--orange); margin-bottom: 1rem; }
+p { color: var(--muted); margin-bottom: 1rem; }
+p:last-child { margin-bottom: 0; }
+strong { color: var(--ink); font-weight: 600; }
+code { font-family: monospace; background: #1a1a1a; padding: 0.2rem 0.4rem; border-radius: 6px; border: 1px solid #333; font-size: 0.9em; color: var(--ink); }
+
+/* ── Steps ── */
+.steps { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem; }
+.step { display: grid; grid-template-columns: 32px 1fr; gap: 1rem; align-items: start; }
+.step-num { 
+  font-size: 0.9rem; 
+  font-weight: 600; 
+  color: var(--ink); 
+  background: var(--card); 
+  border: 1px solid #333; 
+  border-radius: 50%; 
+  width: 32px; 
+  height: 32px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+}
+.step-body strong { display: block; margin-bottom: 0.2rem; color: var(--orange); }
+
+/* ── Cards ── */
+.card { 
+  background: var(--card); 
+  border: 1px solid #222; 
+  border-radius: 16px; 
+  padding: 1.8rem; 
+  margin-top: 1.5rem; 
+}
+.card-title { font-weight: 700; color: var(--ink); margin-bottom: 0.8rem; display: block; }
+
+/* ── Edge Steps ── */
+.edge-step-list { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.2rem; }
+.edge-item { display: flex; gap: 0.8rem; align-items: flex-start; }
+.edge-badge { 
+  font-size: 0.8rem; 
+  background: #222; 
+  color: var(--ink); 
+  border-radius: 4px; 
+  padding: 0.1rem 0.4rem; 
+  font-weight: 600; 
+  margin-top: 0.2rem;
+}
+
+/* ── Tray Card ── */
+.tray-card-grid { display: grid; grid-template-columns: 52px 1fr; gap: 1.5rem; align-items: start; }
+.tray-icon-preview { 
+  width: 52px; 
+  height: 52px; 
+  border-radius: 50%; 
+  background: #000; 
+  border: 2px dashed #444; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+}
+.tray-icon-preview::after {
+  content: '';
+  width: 26px;
+  height: 26px;
+  background: #22c55e;
+  border-radius: 50%;
+}
+.menu-items { margin-top: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.menu-item { 
+  display: flex; 
+  align-items: center; 
+  gap: 0.8rem; 
+  background: #000; 
+  border: 1px solid #222; 
+  border-radius: 8px; 
+  padding: 0.6rem 1rem; 
+  font-size: 0.9rem; 
+  color: var(--muted); 
+}
+.menu-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+
+/* ── Survey ── */
+.survey-row { 
+  display: grid; 
+  grid-template-columns: 100px 1fr 30px; 
+  gap: 1rem; 
+  align-items: center; 
+  padding: 1rem 0; 
+  border-bottom: 1px solid #222; 
+  font-size: 0.95rem; 
+}
+.survey-row:last-child { border-bottom: none; padding-bottom: 0; }
+.survey-row:first-child { padding-top: 0; }
+.survey-label { color: var(--ink); font-weight: 500; }
+.survey-bar-wrap { background: #222; border-radius: 4px; height: 6px; }
+.survey-bar { height: 100%; border-radius: 4px; background: var(--orange); }
+.survey-val { text-align: right; font-weight: 600; color: var(--orange); }
+
+/* ── Footer ── */
+footer { text-align: center; padding: 2rem 1.5rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid #222; margin-bottom: 2rem; }
+
+/* ── Sticky Banner ── */
+.sticky-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #111111;
+  border-top: 4px solid #000000;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  z-index: 100;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.8);
+}
+
+.sticky-banner-text {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.sticky-banner-btn {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: opacity 0.2s ease;
+  border: 2px solid var(--ink);
+}
+
+.sticky-banner-btn:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  .tray-card-grid { grid-template-columns: 1fr; }
+  .survey-row { grid-template-columns: 1fr 30px; }
+  .survey-bar-wrap { display: none; }
+  
+  .sticky-banner {
+    flex-direction: column;
+    gap: 0.8rem;
+    text-align: center;
+    padding: 1.2rem 1.5rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="/" style="text-decoration:none; display:flex; align-items:center; gap:0.6rem;">
+      <img src="/TypeSense/apple-touch-icon.png" alt="Avatar Logo" class="logo-mark" />
+      <div class="logo display">lucastang.dev</div>
+    </a>
+  </div>
+</header>
+
+<main>
+  <h1 class="section-title display">Participant Guide</h1>
+  <p class="hero-body">
+    A passive background tool that measures <em>how</em> you type — not <em>what</em> you type.
+    Every 15 seconds it computes timing patterns from your keystrokes and sends them to our research server.
+    Every 20 minutes a short mood check-in pops up. That's it.
+  </p>
+
+  <section>
+    <h2 class="display">What It Actually Does</h2>
+    <p>
+      The program runs silently in your system tray while you work normally. It measures three things
+      from your keyboard: <strong>dwell time</strong> (how long you hold each key), <strong>flight time</strong>
+      (how fast you move between keys), <strong>burst length</strong> (how long your continuous typing runs are),
+      <strong>pauses</strong> (gaps in typing), how often you <strong>correct</strong> mistakes, and your overall typing speed,
+      plus the share of keys in each broad category (letters, digits, space, etc.). These patterns shift with stress, fatigue, and cognitive load — and that's what we're studying.
+    </p>
+    <p>
+      Every key is converted to a category number before anything is recorded. The logger sees
+      <strong>0</strong> (a letter key was pressed), never <em>which</em> letter. Passwords, messages,
+      and private text are structurally unrecoverable from the data, even if the files were stolen.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="display">Install</h2>
+    <p style="font-size: 0.9rem;">
+      Current version: <strong>2.0.0</strong>. You can confirm which build you're on anytime via
+      <strong>Show Version</strong> in the tray menu.
+    </p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Open PowerShell as administrator</strong>
+          <p>Press the Windows key and type <code>PowerShell</code>. Right-click <strong>Windows PowerShell</strong> and choose <strong>Run as administrator</strong>, then click <strong>Yes</strong> on the prompt. <strong>You must run it as administrator</strong> or the install may fail.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Run the one-liner</strong>
+          <p>Paste this and press Enter:</p>
+          <p><code>irm https://raw.githubusercontent.com/ricewas-mis-taken/TypeSense/main/setup.ps1 | iex</code></p>
+          <p>It installs Python 3.11 through winget if you don't have it, downloads TypeSense, sets it to start when you log in, and launches it. Nothing else to download.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Unlock with your passcode</strong>
+          <p>The tray icon starts red and locked. Right-click it, choose <strong>Confirm Password</strong>, and enter the passcode Lucas gave you. Nothing is sent until it is accepted, and the icon turns green once you're in.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Note your Participant ID</strong>
+          <p>A small box will appear with your unique ID (something like <code>3a7f192b</code>).
+          Screenshot it or write it down and send it to Lucas — this is how your data gets linked to you.
+          Lost the screenshot? Right-click the tray icon and choose <strong>Show ID</strong> to see it again anytime.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <strong>Keep it running</strong>
+          <p>The program lives in your system tray (bottom-right corner of your taskbar). Just type normally.
+          A mood check-in will appear every 20 minutes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="display">If Your Antivirus Complains</h2>
+    <div class="card">
+      <span class="card-title">Expected behavior — not a real threat</span>
+      <p>
+        Antivirus software may flag any new program that hooks into keyboard input, because keyloggers can be malware.
+        This one is a research tool with published source code.
+      </p>
+      <p>
+        The source code is fully open at <strong>github.com/ricewas-mis-taken/TypeSense</strong>, and the setup script is
+        <code>setup.ps1</code> in that repo. You can read exactly what it does before running it. If your antivirus blocks it,
+        you may need to add an exception.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="display">The System Tray Icon</h2>
+    <p>
+      Once running, the program hides itself and lives as a small icon in your system tray —
+      the row of small icons in the bottom-right corner of your taskbar, near the clock.
+      You may need to click the <strong>↑ arrow</strong> to expand hidden icons if you don't see it immediately.
+    </p>
+
+    <div class="card tray-card-grid">
+      <div class="tray-icon-preview"></div>
+      <div>
+        <span class="card-title">TypeSenseLogger — Running</span>
+        <p style="font-size: 0.9rem;">Right-click the icon at any time to access these options:</p>
+        <div class="menu-items">
+          <div class="menu-item"><div class="menu-dot"></div> Show Survey Now</div>
+          <div class="menu-item"><div class="menu-dot"></div> Show ID</div>
+          <div class="menu-item"><div class="menu-dot"></div> Show Version</div>
+          <div class="menu-item"><div class="menu-dot"></div> Do Not Disturb</div>
+          <div class="menu-item"><div class="menu-dot"></div> Gaming Mode</div>
+          <div class="menu-item"><div class="menu-dot"></div> Open Raw Data Folder</div>
+          <div class="menu-item"><div class="menu-dot"></div> Quit Logger</div>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top: 1.5rem;">
+      The program does <strong>not</strong> show in your taskbar or Alt+Tab list — it's fully background.
+      If you want to stop it, right-click the tray icon and choose <strong>Quit Logger</strong>.
+    </p>
+
+    <p style="font-size: 0.9rem;">
+      <strong>Open Raw Data Folder</strong> opens the folder on your computer where the program keeps its timing files,
+      so you can see exactly what it records.
+    </p>
+
+    <div class="card">
+      <span class="card-title">Do Not Disturb &amp; Gaming Mode</span>
+      <p>
+        Need a break from check-ins during something like gaming or focused work? Right-click the tray
+        icon and toggle <strong>Do Not Disturb</strong> or <strong>Gaming Mode</strong> — either one
+        pauses the mood check-in popup. They're mutually exclusive (turning one on turns the other off),
+        and both automatically reset to off when the app restarts, so you won't accidentally leave one
+        on for days.
+      </p>
+      <p>
+        One important difference: <strong>Gaming Mode also tags that period's data</strong> so it can be
+        excluded from analysis later. Your typing data is still collected while Gaming Mode is on — it's
+        just flagged separately rather than mixed in with your other sessions.
+      </p>
+      <p style="font-size: 0.9rem;">
+        The tray icon's dot turns <strong style="color:#ef4444;">red</strong> while either mode is active,
+        and <strong style="color:#22c55e;">green</strong> the rest of the time, so you can tell at a glance
+        which state you're in.
+      </p>
+    </div>
+
+    <div class="card">
+      <span class="card-title">The 2-Hour Reminder</span>
+      <p>
+        If Do Not Disturb or Gaming Mode is left on for more than 2 hours, a popup will appear asking
+        "You have been in DND for more than 2 hours. Stop?" with a green <strong>Stop</strong> button
+        and a red <strong>Ignore</strong> button. Unlike the mood check-in, this popup can be closed
+        normally — closing it counts as Ignore, and it will re-prompt every hour until you turn the
+        mode off.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="display">The Mood Check-In</h2>
+    <p>
+      Every 20 minutes a small window will appear on top of whatever you're doing. It takes about 10 seconds.
+      You'll rate three things on a 1–7 scale and pick what you're mainly doing.
+    </p>
+
+    <div class="card">
+      <div class="survey-row">
+        <div class="survey-label">Stress</div>
+        <div class="survey-bar-wrap"><div class="survey-bar" style="width:57%"></div></div>
+        <div class="survey-val">4</div>
+      </div>
+      <div class="survey-row">
+        <div class="survey-label">Focus</div>
+        <div class="survey-bar-wrap"><div class="survey-bar" style="width:71%"></div></div>
+        <div class="survey-val">5</div>
+      </div>
+      <div class="survey-row">
+        <div class="survey-label">Energy</div>
+        <div class="survey-bar-wrap"><div class="survey-bar" style="width:43%"></div></div>
+        <div class="survey-val">3</div>
+      </div>
+      <div class="survey-row">
+        <div class="survey-label">Activity</div>
+        <div style="font-family: monospace; color: var(--orange); font-size: 0.9rem;">Writing</div>
+        <div></div>
+      </div>
+    </div>
+
+    <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+      <strong>The check-in window cannot be closed, minimized, or dismissed with Escape or Alt+F4</strong> —
+      those are disabled so we don't end up with gaps in the data. Please just answer the three sliders
+      and pick an activity; it takes about 10 seconds. The activity choices are Coding, Gaming, Browsing,
+      Studying, and Writing. You can also trigger a check-in manually from the tray icon at any time.
+    </p>
+    <p style="font-size: 0.9rem;">
+      Check-ins don't fire like clockwork every 20 minutes — if you've been away from the keyboard, one
+      may be skipped so you're not interrupted the moment you step back in.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="display">No Internet?</h2>
+    <p>
+      If you go offline, your data is saved on your computer and sent automatically once you're connected again.
+      Nothing is lost, and you don't need to do anything.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="display">Uninstalling</h2>
+    <p>
+      TypeSense installed with the setup script has no entry in Windows' Apps list, so the researcher will send you short removal steps. Uninstalling does <strong>not</strong> delete your
+      raw typing log: it stays in <code>%LOCALAPPDATA%\TypeSense</code> on your computer. Delete that folder by hand if you want it gone.
+    </p>
+  </section>
+
+</main>
+
+<footer>Guide current for TypeSense v2.0.0 · © 2026 lucastang.dev</footer>
+
+<!-- STICKY BANNER -->
+<div class="sticky-banner">
+  <span class="sticky-banner-text">Interested? Contact <strong>help.type_sense@lucastang.dev</strong> to participate.</span>
+  <a href="mailto:help.type_sense@lucastang.dev" class="sticky-banner-btn">Contact Us</a>
+</div>
+
+</body>
+</html>
