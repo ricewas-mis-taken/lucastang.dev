@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TypeSense - a typing rhythm study</title>
+<meta name="description" content="A high school science fair study on how typing rhythm relates to focus, stress, and energy. Adults 18+, US only." />
+<link rel="canonical" href="https://lucastang.dev/TypeSense" />
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #000000;
+  --card: #0a0a0a;
+  --orange: #f97316;
+  --ink: #ffffff;
+  --muted: #cccccc;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.display { font-family: "Architects Daughter", cursive; font-weight: 700; }
+
+header { border-bottom: 1px solid #222; }
+.nav { max-width: 1000px; margin: 0 auto; padding: 1.1rem 1.5rem; }
+.nav a { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); }
+.logo-mark { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; }
+.logo { font-size: 1.2rem; letter-spacing: -0.01em; }
+
+main { flex: 1; width: 100%; max-width: 65ch; margin: 0 auto 0 max(1.5rem, calc((100vw - 800px) / 2)); padding: 3.5rem 1.5rem 2rem 0; }
+
+h1 { font-size: clamp(2.6rem, 9vw, 3.8rem); line-height: 1.1; margin-bottom: 1rem; }
+h2 { font-size: 1.7rem; color: var(--orange); margin-bottom: 0.8rem; }
+p { color: var(--muted); margin-bottom: 1rem; }
+.lede { font-size: 1.2rem; color: var(--ink); }
+.small { font-size: 0.9rem; }
+strong { color: var(--ink); font-weight: 600; }
+section { margin-top: 3.5rem; }
+
+a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
+a:hover { color: var(--orange); }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+
+ol, ul { list-style: none; }
+ol { counter-reset: step; }
+ol li, ul li { position: relative; padding-left: 2.4rem; margin-bottom: 1rem; color: var(--muted); }
+ol li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  font-family: "Architects Daughter", cursive; font-weight: 700;
+  font-size: 1.5rem; line-height: 1.4; color: var(--orange);
+}
+ul li::before {
+  content: ""; position: absolute; left: 0.5rem; top: 0.75em;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--orange);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0.75rem 1.6rem;
+  background: var(--orange); color: #000;
+  font-weight: 700; font-size: 1.05rem; text-decoration: none;
+  border-radius: 10px; border: 2px solid var(--orange);
+}
+.btn:hover { color: #000; background: #fb8a3c; border-color: #fb8a3c; }
+.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.cta p { margin-top: 0.8rem; }
+
+footer { max-width: 800px; width: 100%; margin: 0 auto; padding: 2rem 1.5rem 2.5rem; border-top: 1px solid #222; color: var(--muted); font-size: 0.9rem; }
+footer p { max-width: 65ch; margin: 0; }
+
+@media (max-width: 600px) {
+  main { margin-left: 0; padding: 2.5rem 1.25rem 1.5rem; }
+  .btn { width: 100%; }
+  footer { padding: 1.5rem 1.25rem 2rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="/">
+      <img src="apple-touch-icon.png" alt="" class="logo-mark" />
+      <span class="logo display">lucastang.dev</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <h1 class="display">TypeSense</h1>
+  <p class="lede">A high school science fair study on how typing rhythm relates to focus, stress, and energy.</p>
+  <p><strong>Adults 18+, US only.</strong></p>
+
+  <section>
+    <h2 class="display">How it works</h2>
+    <ol>
+      <li>Read and sign the consent form.</li>
+      <li>I email you a passcode and setup steps.</li>
+      <li>Run the small app for 3 weeks. About every 20 minutes, answer a short mood check-in: stress, focus, and energy, each rated 1 to 7.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 class="display">What it records</h2>
+    <p>Typing timing only: how long keys are held and the gaps between them. It also saves your check-in answers.</p>
+    <p>It never records what you type. Keys are converted to category numbers before anything is saved.</p>
+    <p>The source code is public: <a href="https://github.com/ricewas-mis-taken/TypeSense">TypeSense source code on GitHub</a>.</p>
+  </section>
+
+  <section>
+    <h2 class="display">Who can join</h2>
+    <ul>
+      <li>You are 18 or older.</li>
+      <li>You live in the US.</li>
+      <li>You use a personal Windows PC, not a work or school computer.</li>
+    </ul>
+    <p>It is unpaid and voluntary. You can stop at any time.</p>
+  </section>
+
+  <section class="cta">
+    <a class="btn" href="https://forms.gle/D12FQR5QusawhWtN7" target="_blank" rel="noopener noreferrer">Read and sign the consent form</a>
+    <p class="small">After you sign, I'll email you the passcode and setup steps.</p>
+  </section>
+</main>
+
+<footer>
+  <p>A student project for the Greater San Diego Science and Engineering Fair. Questions: <a href="mailto:help.type_sense@lucastang.dev">help.type_sense@lucastang.dev</a></p>
+</footer>
+
+</body>
+</html>
