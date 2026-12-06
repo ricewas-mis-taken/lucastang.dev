@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Page not found</title>
+<script>
+// GitHub Pages paths are case-sensitive. Send any casing of /TypeSense to the real pages.
+(function () {
+  var p = location.pathname.toLowerCase().replace(/\/+$/, "");
+  var to = p === "/typesense" ? "/TypeSense/" : p === "/typesense/instructions" ? "/TypeSense/instructions/" : null;
+  if (to && location.pathname !== to) location.replace(to + location.search + location.hash);
+})();
+</script>
+<style>
+body { font-family: system-ui, sans-serif; background: #000; color: #ccc; padding: 3rem 1.5rem; line-height: 1.6; }
+a { color: #fff; }
+</style>
+</head>
+<body>
+<h1 style="color:#fff">Page not found</h1>
+<p><a href="/">Go to lucastang.dev</a></p>
+</body>
+</html>
