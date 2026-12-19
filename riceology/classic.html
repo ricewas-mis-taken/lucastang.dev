@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riceology</title>
+<link rel="icon" href="../favicon.ico">
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #1a1d24;
+    --card-hover: #23272f;
+    --text: #e8e8e8;
+    --muted: #8b8f98;
+    --accent: #6c9bff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 2rem 1.5rem 4rem;
+  }
+  header {
+    max-width: 1100px;
+    margin: 0 auto 2rem;
+  }
+  h1 {
+    margin: 0 0 0.25rem;
+    font-size: 1.8rem;
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+  }
+  #search {
+    max-width: 1100px;
+    margin: 0 auto 1.5rem;
+    display: block;
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #2c303a;
+    background: var(--card);
+    color: var(--text);
+    font-size: 1rem;
+  }
+  #search:focus { outline: 2px solid var(--accent); }
+  .grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.9rem;
+  }
+  button.game {
+    all: unset;
+    cursor: pointer;
+    background: var(--card);
+    border: 1px solid #2c303a;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    transition: background 0.12s ease, transform 0.12s ease;
+  }
+  button.game:hover {
+    background: var(--card-hover);
+    transform: translateY(-2px);
+  }
+  button.game:active { transform: translateY(0); }
+  .game-thumb {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    background: #000;
+  }
+  .game-name {
+    display: block;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Riceology</h1>
+  <p>Click a game to play it fullscreen in its own window.</p>
+</header>
+
+<input id="search" type="text" placeholder="Search games…" oninput="filterGames()">
+<div class="grid" id="grid"></div>
+
+<script>
+const GAMES_BASE = "https://games.lucastang.dev/";
+
+const games = [
+  {
+    "name": "celeste classic",
+    "url": "celeste/index.html",
+    "thumb": "thumbnails/celeste.png"
+  },
+  {
+    "name": "doom",
+    "url": "doom/index.html",
+    "thumb": "thumbnails/doom.png"
+  },
+  {
+    "name": "fnaf1",
+    "url": "fnaf1/index.html",
+    "thumb": "thumbnails/fnaf1.png"
+  },
+  {
+    "name": "jump king",
+    "url": "jumpking/index.html",
+    "thumb": "thumbnails/jumpking.png"
+  },
+  {
+    "name": "vex 5",
+    "url": "vex5/index.html",
+    "thumb": "thumbnails/vex5.png"
+  },
+  {
+    "name": "tetris",
+    "url": "tetris/index.html",
+    "thumb": "thumbnails/tetris.png"
+  },
+  {
+    "name": "temple run 2",
+    "url": "templerun2/index.html",
+    "thumb": "thumbnails/templerun2.png"
+  },
+  {
+    "name": "slope",
+    "url": "slope/index.html",
+    "thumb": "thumbnails/slope.png"
+  },
+  {
+    "name": "fnaf4",
+    "url": "fnaf4/index.html",
+    "thumb": "thumbnails/fnaf4.png"
+  },
+  {
+    "name": "retro bowl",
+    "url": "retrobowl/index.html",
+    "thumb": "thumbnails/retrobowl.jpg"
+  },
+  {
+    "name": "vex6",
+    "url": "vex6/index.html",
+    "thumb": "thumbnails/vex6.png"
+  },
+  {
+    "name": "run3",
+    "url": "run3/index.html",
+    "thumb": "thumbnails/run3.png"
+  },
+  {
+    "name": "bitlife",
+    "url": "bitlife/index.html",
+    "thumb": "thumbnails/bitlife.png"
+  },
+  {
+    "name": "subway surfers",
+    "url": "subway/index.html",
+    "thumb": "thumbnails/subway.png"
+  },
+  {
+    "name": "vex7",
+    "url": "vex7/index.html",
+    "thumb": "thumbnails/vex7.png"
+  },
+  {
+    "name": "portal 2d",
+    "url": "portal2d/index.html",
+    "thumb": "thumbnails/portal2d.png"
+  },
+  {
+    "name": "basketball stars",
+    "url": "basketballstars/index.html",
+    "thumb": "thumbnails/basketballstars.png"
+  },
+  {
+    "name": "meat boy",
+    "url": "meatboy/index.html",
+    "thumb": "thumbnails/meatboy.png"
+  },
+  {
+    "name": "binding of issac",
+    "url": "bindingofissac/index.html",
+    "thumb": "thumbnails/bindingofissac.png"
+  },
+  {
+    "name": "boxing random",
+    "url": "boxing-random/index.html",
+    "thumb": "thumbnails/boxing-random.png"
+  },
+  {
+    "name": "ngon",
+    "url": "n-gon/index.html",
+    "thumb": "thumbnails/n-gon.png"
+  },
+  {
+    "name": "friday night funkin'",
+    "url": "fridaynightfunkin/index.html",
+    "thumb": "thumbnails/fridaynightfunkin.jpg"
+  },
+  {
+    "name": "super mario 64",
+    "url": "sm64/index.html",
+    "thumb": "thumbnails/sm64.png"
+  },
+  {
+    "name": "basket random",
+    "url": "basketrandom/index.html",
+    "thumb": "thumbnails/basketrandom.png"
+  },
+  {
+    "name": "worlds hardest game",
+    "url": "worldshardestgame/index.html",
+    "thumb": "thumbnails/worldshardestgame.png"
+  },
+  {
+    "name": "monkey mart",
+    "url": "monkeymart/index.html",
+    "thumb": "thumbnails/monkeymart.png"
+  },
+  {
+    "name": "a dark room",
+    "url": "adarkroom/index.html",
+    "thumb": "thumbnails/adarkroom.png"
+  },
+  {
+    "name": "crossy road",
+    "url": "crossyroad/index.html",
+    "thumb": "thumbnails/crossyroad.png"
+  },
+  {
+    "name": "big tower tiny square",
+    "url": "bigtowertinysquare/index.html",
+    "thumb": "thumbnails/bigtowertinysquare.png"
+  },
+  {
+    "name": "ovo",
+    "url": "ovo/game.html",
+    "thumb": "thumbnails/ovo.png"
+  },
+  {
+    "name": "cut the rope",
+    "url": "cuttherope/index.html",
+    "thumb": "thumbnails/cuttherope.png"
+  },
+  {
+    "name": "doodle jump",
+    "url": "doodle-jump/index.html",
+    "thumb": "thumbnails/doodle-jump.png"
+  },
+  {
+    "name": "basket bros",
+    "url": "basketbros/index.html",
+    "thumb": "thumbnails/basketbros.jpeg"
+  },
+  {
+    "name": "rooftop snipers",
+    "url": "rooftop-snipers/index.html",
+    "thumb": "thumbnails/rooftop-snipers.png"
+  }
+];
+
+function playGame(url) {
+  const win = window.open(
+    "",
+    "_blank",
+    "toolbar=no,location=no,menubar=no,scrollbars=no,resizable=yes"
+  );
+  if (!win) {
+    alert("Popup blocked — allow popups for this site to play.");
+    return;
+  }
+  win.document.title = "";
+  win.document.body.style.margin = "0";
+  win.document.body.style.background = "#000";
+
+  const iframe = win.document.createElement("iframe");
+  iframe.src = GAMES_BASE + url;
+  iframe.style.border = "none";
+  iframe.style.width = "100vw";
+  iframe.style.height = "100vh";
+  iframe.allow = "fullscreen; autoplay; gamepad; pointer-lock";
+  iframe.setAttribute("allowfullscreen", "true");
+  win.document.body.appendChild(iframe);
+
+  iframe.addEventListener("load", () => {
+    iframe.requestFullscreen?.().catch(() => {});
+  });
+}
+
+function renderGrid(list) {
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  for (const g of list) {
+    const btn = document.createElement("button");
+    btn.className = "game";
+    btn.onclick = () => playGame(g.url);
+
+    const img = document.createElement("img");
+    img.className = "game-thumb";
+    img.loading = "lazy";
+    img.alt = g.name;
+    img.src = g.thumb;
+    btn.appendChild(img);
+
+    const label = document.createElement("span");
+    label.className = "game-name";
+    label.textContent = g.name;
+    btn.appendChild(label);
+
+    grid.appendChild(btn);
+  }
+}
+
+function filterGames() {
+  const q = document.getElementById("search").value.toLowerCase();
+  renderGrid(games.filter(g => g.name.toLowerCase().includes(q)));
+}
+
+renderGrid(games);
+</script>
+</body>
+</html>

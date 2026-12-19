@@ -1,331 +1,241 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Riceology</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riceology Ultimate</title>
+<meta name="description" content="Riceology Ultimate: a games library that also works offline from a folder on your device, with accounts, cloud saves and school chat.">
 <link rel="icon" href="../favicon.ico">
 <style>
-  :root {
-    --bg: #0f1115;
-    --card: #1a1d24;
-    --card-hover: #23272f;
-    --text: #e8e8e8;
-    --muted: #8b8f98;
-    --accent: #6c9bff;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    padding: 2rem 1.5rem 4rem;
-  }
-  header {
-    max-width: 1100px;
-    margin: 0 auto 2rem;
-  }
-  h1 {
-    margin: 0 0 0.25rem;
-    font-size: 1.8rem;
-  }
-  header p {
-    margin: 0;
-    color: var(--muted);
-  }
-  #search {
-    max-width: 1100px;
-    margin: 0 auto 1.5rem;
-    display: block;
-    width: 100%;
-    padding: 0.7rem 1rem;
-    border-radius: 8px;
-    border: 1px solid #2c303a;
-    background: var(--card);
-    color: var(--text);
-    font-size: 1rem;
-  }
-  #search:focus { outline: 2px solid var(--accent); }
-  .grid {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 0.9rem;
-  }
-  button.game {
-    all: unset;
-    cursor: pointer;
-    background: var(--card);
-    border: 1px solid #2c303a;
-    border-radius: 10px;
-    overflow: hidden;
-    text-align: center;
-    transition: background 0.12s ease, transform 0.12s ease;
-  }
-  button.game:hover {
-    background: var(--card-hover);
-    transform: translateY(-2px);
-  }
-  button.game:active { transform: translateY(0); }
-  .game-thumb {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    display: block;
-    background: #000;
-  }
-  .game-name {
-    display: block;
-    padding: 0.65rem 0.75rem;
-    font-size: 0.95rem;
-  }
+:root{--paper:#fcfcfa;--ink:#111;--smoke:#55554f;--mist:#ecece6;--display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:inherit}
+.mast{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.mast svg{display:block;width:100%;height:150px}
+.mast .t{position:absolute;inset:0 0 auto 0;padding:1.6rem 1.5rem 0}
+.in{max-width:1000px;margin:0 auto}
+.mast h1{margin:0;font:800 clamp(2rem,6vw,3.4rem)/1 var(--display)}.mast p{margin:.4rem 0 0;color:#d8d8d2;max-width:34rem}
+.mast .terr{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease forwards;animation-delay:calc(var(--i)*.35s)}
+@keyframes draw{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.mast .terr{animation:none;stroke-dashoffset:0}}
+nav.bar{border-bottom:3px solid var(--ink);background:var(--paper);position:sticky;top:0;z-index:5}
+nav.bar .in{display:flex;gap:.5rem;align-items:center;padding:.6rem 1.2rem;flex-wrap:wrap}
+nav.bar a.nl{font:700 .95rem var(--display);text-decoration:none;padding:.3rem .5rem}nav.bar a.nl:hover{text-decoration:underline}
+nav.bar .sp{flex:1}
+.btn{display:inline-block;font:700 .98rem var(--display);border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:.55rem 1rem;border-radius:0;cursor:pointer;text-decoration:none}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}.btn.solid{background:var(--ink);color:var(--paper)}
+main{max-width:1000px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h2{font:800 1.7rem var(--display);margin:2.6rem 0 .6rem;padding-top:.4rem}h2:first-child{margin-top:0}
+.lead{font-size:1.2rem;max-width:40rem}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.2rem 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.card{border:3px solid var(--ink);padding:1rem 1.1rem;background:var(--paper)}.card h3{margin:0 0 .3rem;font:800 1.1rem var(--display)}.card p{margin:.2rem 0 0;color:var(--smoke)}
+ul.tick{list-style:none;padding:0;margin:.4rem 0}ul.tick li{padding:.18rem 0 .18rem 1.5rem;position:relative}ul.tick li:before{content:"\2713";position:absolute;left:0;font-weight:800}
+table{border-collapse:collapse;width:100%;margin:.6rem 0}th,td{border:2px solid var(--ink);padding:.5rem .7rem;text-align:left;vertical-align:top}th{background:var(--ink);color:var(--paper);font-family:var(--display)}
+.rel{border:3px solid var(--ink);padding:1rem 1.2rem;margin:0 0 1rem}.rel h3{margin:0;font:800 1.15rem var(--display)}.rel .d{color:var(--smoke);font-size:.9rem}.rel ul{margin:.5rem 0 0;padding-left:1.2rem}.rel li{margin:.2rem 0}
+.chip{display:inline-block;border:2px solid var(--ink);padding:0 .45rem;font:800 .78rem var(--display);text-transform:uppercase;letter-spacing:.04em;margin-left:.4rem}
+footer{border-top:3px solid var(--ink);padding:1.4rem 1.2rem 3rem;color:var(--smoke);font-size:.92rem}footer .in{display:flex;gap:1.2rem;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<header>
-  <h1>Riceology</h1>
-  <p>Click a game to play it fullscreen in its own window.</p>
+<header class="mast">
+<svg viewBox="0 0 1800 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<circle cx="1480" cy="46" r="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+<g fill="none" stroke="var(--paper)" stroke-width="2.5" stroke-linecap="round">
+<path class="terr" style="--i:0" d="M0 136q90 -14 180 0t180 0t180 0t180 0t180 0t180 0t180 0t180 0t180 0t180 0"/>
+<path class="terr" style="--i:1" d="M0 116q120 -12 240 0t240 0t240 0t240 0t240 0t240 0t240 0t240 0"/>
+<path class="terr" style="--i:2" d="M0 96q150 -10 300 0t300 0t300 0t300 0t300 0t300 0"/></g></svg>
+<div class="t"><div class="in"><h1>Riceology Ultimate</h1><p>Games that keep working when the Wi-Fi doesn't.</p></div></div>
 </header>
+<nav class="bar"><div class="in">
+<a class="nl" href="#features">Features</a><a class="nl" href="#plans">Plans</a><a class="nl" href="#new">What's new</a><a class="nl" href="#about">About</a><span class="sp"></span>
+<button class="btn" id="signin" type="button">Sign in</button><button class="btn solid" id="account" type="button" hidden>Account</button>
+</div></nav>
+<main>
+<h2 id="start">Pick a game. It just runs.</h2>
+<p class="lead">Riceology is a library of more than 280 games you can play in the browser, plus a copy that lives in a folder on your device and works with no connection at all. Make an account and your progress follows you.</p>
+<div class="cta"><a class="btn solid" href="play.html">Play now</a><button class="btn" id="signup" type="button">Create an account</button></div>
 
-<input id="search" type="text" placeholder="Search games…" oninput="filterGames()">
-<div class="grid" id="grid"></div>
+<h2 id="features">What you get</h2>
+<div class="grid">
+<div class="card"><h3>Offline copy</h3><p>Choose your games in the Game picker and download one folder. Put it in Google Drive or the Files app and open it any time, with or without internet.</p></div>
+<div class="card"><h3>Saves that stay</h3><p>Progress is stored on your device. Back it up to your account and restore it on any other device.</p></div>
+<div class="card"><h3>School chat</h3><p>Chat with your class. It uses the same account as the launcher, with moderators and clear rules.</p></div>
+<div class="card"><h3>Emulator</h3><p>Play Game Boy, Game Boy Advance, NES, Super Nintendo, Genesis and Nintendo 64 files you own, plus a free homebrew shelf.</p></div>
+<div class="card"><h3>Music player and reader</h3><p>Play any audio or video file. Read comics, books, PDFs and text, even offline.</p></div>
+<div class="card"><h3>Kept up to date</h3><p>Each release lists what changed. Offline copies tell you when a newer version is available.</p></div>
+</div>
 
+<h2 id="plans">Accounts and plans</h2>
+<table>
+<tr><th></th><th>Member (free)</th><th>Barley</th></tr>
+<tr><td>Play online</td><td>Every game</td><td>Every game</td></tr>
+<tr><td>Offline download size</td><td>Up to 300 MB at a time, 1 GB a day</td><td>No limit</td></tr>
+<tr><td>Save backups</td><td>200 MB</td><td>2 GB</td></tr>
+<tr><td>Chat</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Discord link</td><td>Yes</td><td>Yes</td></tr>
+</table>
+<p>Barley is the supporter tier. It is given by the owner for now; ask in the Discord server. Large games such as Cuphead or Inscryption are over the free limit, so they need Barley to download.</p>
+<ul class="tick"><li>Change your username or password any time.</li><li>Link your Discord name so your backups also appear in the Riceology server.</li><li>Delete your account whenever you like; your saved backups go with it.</li></ul>
+
+<h2 id="new">What's new</h2>
+<div id="changelog"><p>Loading…</p></div>
+
+<h2 id="about">About</h2>
+<p>Riceology is made by one person, Lucas Tang, and runs on free-tier hosting. It has no ads. Riceology counts anonymous opens (what was opened, plus a random code kept in your browser) so the project can see how many people use it. It never sees your IP address or anything you type. You can switch it off in the launcher's About panel.</p>
+<p>The emulator uses <a href="https://emulatorjs.org" rel="noopener">EmulatorJS</a> (GPL-3.0). Games belong to their makers.</p>
+</main>
+<footer><div class="in"><span>© Riceology</span><a href="play.html">Launcher</a><a href="classic.html">Classic game list</a><a href="#new">Changelog</a><a href="https://board.lucastang.dev/support.html" rel="noopener">Support</a></div></footer>
 <script>
-const GAMES_BASE = "https://games.lucastang.dev/";
-
-const games = [
-  {
-    "name": "celeste classic",
-    "url": "celeste/index.html",
-    "thumb": "thumbnails/celeste.png"
-  },
-  {
-    "name": "doom",
-    "url": "doom/index.html",
-    "thumb": "thumbnails/doom.png"
-  },
-  {
-    "name": "fnaf1",
-    "url": "fnaf1/index.html",
-    "thumb": "thumbnails/fnaf1.png"
-  },
-  {
-    "name": "jump king",
-    "url": "jumpking/index.html",
-    "thumb": "thumbnails/jumpking.png"
-  },
-  {
-    "name": "vex 5",
-    "url": "vex5/index.html",
-    "thumb": "thumbnails/vex5.png"
-  },
-  {
-    "name": "tetris",
-    "url": "tetris/index.html",
-    "thumb": "thumbnails/tetris.png"
-  },
-  {
-    "name": "temple run 2",
-    "url": "templerun2/index.html",
-    "thumb": "thumbnails/templerun2.png"
-  },
-  {
-    "name": "slope",
-    "url": "slope/index.html",
-    "thumb": "thumbnails/slope.png"
-  },
-  {
-    "name": "fnaf4",
-    "url": "fnaf4/index.html",
-    "thumb": "thumbnails/fnaf4.png"
-  },
-  {
-    "name": "retro bowl",
-    "url": "retrobowl/index.html",
-    "thumb": "thumbnails/retrobowl.jpg"
-  },
-  {
-    "name": "vex6",
-    "url": "vex6/index.html",
-    "thumb": "thumbnails/vex6.png"
-  },
-  {
-    "name": "run3",
-    "url": "run3/index.html",
-    "thumb": "thumbnails/run3.png"
-  },
-  {
-    "name": "bitlife",
-    "url": "bitlife/index.html",
-    "thumb": "thumbnails/bitlife.png"
-  },
-  {
-    "name": "subway surfers",
-    "url": "subway/index.html",
-    "thumb": "thumbnails/subway.png"
-  },
-  {
-    "name": "vex7",
-    "url": "vex7/index.html",
-    "thumb": "thumbnails/vex7.png"
-  },
-  {
-    "name": "portal 2d",
-    "url": "portal2d/index.html",
-    "thumb": "thumbnails/portal2d.png"
-  },
-  {
-    "name": "basketball stars",
-    "url": "basketballstars/index.html",
-    "thumb": "thumbnails/basketballstars.png"
-  },
-  {
-    "name": "meat boy",
-    "url": "meatboy/index.html",
-    "thumb": "thumbnails/meatboy.png"
-  },
-  {
-    "name": "binding of issac",
-    "url": "bindingofissac/index.html",
-    "thumb": "thumbnails/bindingofissac.png"
-  },
-  {
-    "name": "boxing random",
-    "url": "boxing-random/index.html",
-    "thumb": "thumbnails/boxing-random.png"
-  },
-  {
-    "name": "ngon",
-    "url": "n-gon/index.html",
-    "thumb": "thumbnails/n-gon.png"
-  },
-  {
-    "name": "friday night funkin'",
-    "url": "fridaynightfunkin/index.html",
-    "thumb": "thumbnails/fridaynightfunkin.jpg"
-  },
-  {
-    "name": "super mario 64",
-    "url": "sm64/index.html",
-    "thumb": "thumbnails/sm64.png"
-  },
-  {
-    "name": "basket random",
-    "url": "basketrandom/index.html",
-    "thumb": "thumbnails/basketrandom.png"
-  },
-  {
-    "name": "worlds hardest game",
-    "url": "worldshardestgame/index.html",
-    "thumb": "thumbnails/worldshardestgame.png"
-  },
-  {
-    "name": "monkey mart",
-    "url": "monkeymart/index.html",
-    "thumb": "thumbnails/monkeymart.png"
-  },
-  {
-    "name": "a dark room",
-    "url": "adarkroom/index.html",
-    "thumb": "thumbnails/adarkroom.png"
-  },
-  {
-    "name": "crossy road",
-    "url": "crossyroad/index.html",
-    "thumb": "thumbnails/crossyroad.png"
-  },
-  {
-    "name": "big tower tiny square",
-    "url": "bigtowertinysquare/index.html",
-    "thumb": "thumbnails/bigtowertinysquare.png"
-  },
-  {
-    "name": "ovo",
-    "url": "ovo/game.html",
-    "thumb": "thumbnails/ovo.png"
-  },
-  {
-    "name": "cut the rope",
-    "url": "cuttherope/index.html",
-    "thumb": "thumbnails/cuttherope.png"
-  },
-  {
-    "name": "doodle jump",
-    "url": "doodle-jump/index.html",
-    "thumb": "thumbnails/doodle-jump.png"
-  },
-  {
-    "name": "basket bros",
-    "url": "basketbros/index.html",
-    "thumb": "thumbnails/basketbros.jpeg"
-  },
-  {
-    "name": "rooftop snipers",
-    "url": "rooftop-snipers/index.html",
-    "thumb": "thumbnails/rooftop-snipers.png"
+/* Riceology account panel. One account for the launcher, the website and chat.
+   RiceAcct.init({ chat, games, exportSaves?, importSaves?, adminUrl? }); RiceAcct.session(); RiceAcct.signIn(name, pw); RiceAcct.register(name, pw); RiceAcct.signOut(); RiceAcct.openPanel(); */
+(function () {
+  var KEY = "rice-acct", cfg = {}, S = null, listeners = [];
+  function $(t, a, kids) { var e = document.createElement(t); a = a || {}; for (var k in a) { if (k === "class") e.className = a[k]; else if (k === "text") e.textContent = a[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), a[k]); else e.setAttribute(k, a[k]); } (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; }
+  function load() { try { S = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { S = null; } }
+  function save() { try { if (S) localStorage.setItem(KEY, JSON.stringify(S)); else localStorage.removeItem(KEY); } catch (e) {} }
+  function emit() { listeners.forEach(function (f) { try { f(S); } catch (e) {} }); }
+  function post(path, body) {
+    function go(base) { return fetch(base + "api/" + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
+    return go(cfg.chat).catch(function (e) { if (!cfg.alt || cfg.alt === cfg.chat) throw e; return go(cfg.alt).then(function (r) { cfg.chat = cfg.alt; return r; }); });   // primary address unreachable: try the backup address
   }
-];
-
-function playGame(url) {
-  const win = window.open(
-    "",
-    "_blank",
-    "toolbar=no,location=no,menubar=no,scrollbars=no,resizable=yes"
-  );
-  if (!win) {
-    alert("Popup blocked — allow popups for this site to play.");
-    return;
+  function mb(n) { return n >= 1048576 ? (n / 1048576).toFixed(n >= 10485760 ? 0 : 1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
+  function roleLabel(r) { return r === "admin" ? "Admin" : r === "barley" ? "Barley" : "Member"; }
+  var A = {
+    init: function (c) { cfg = c; if (!cfg.chat.endsWith("/")) cfg.chat += "/"; load(); injectCss(); },
+    setChat: function (u, alt) { if (u) cfg.chat = u.endsWith("/") ? u : u + "/"; if (alt) cfg.alt = alt.endsWith("/") ? alt : alt + "/"; },
+    setHooks: function (h) { Object.assign(cfg, h); },
+    session: function () { return S; },
+    signedIn: function () { return !!(S && S.token); },
+    onChange: function (f) { listeners.push(f); },
+    signIn: function (name, password) { return post("login", { name: name, password: password }).then(function (r) { if (!r.ok) throw new Error(r.msg || "Sign-in failed."); S = { token: r.token, name: r.name, role: r.role || "user" }; save(); emit(); return S; }); },
+    register: function (name, password) { return post("register", { name: name, password: password }).then(function (r) { if (!r.ok) throw new Error(r.msg || "Couldn't create the account."); S = { token: r.token, name: r.name, role: "user" }; save(); emit(); return S; }); },
+    refresh: function () { if (!S) return Promise.resolve(null); return post("whoami", { token: S.token }).then(function (r) { if (!r.ok) { if (r.err === "auth") { S = null; save(); emit(); } return null; } S.name = r.name; S.role = r.role; save(); emit(); return r; }).catch(function () { return null; }); },
+    signOut: function () { var t = S && S.token; S = null; save(); emit(); if (t) post("logout", { token: t }).catch(function () {}); },
+    chatHash: function () { return S ? "#st=" + encodeURIComponent(S.token) : ""; },
+    openPanel: function () { openPanel(); }
+  };
+  function injectCss() {
+    if (document.getElementById("acct-css")) return;
+    var s = document.createElement("style"); s.id = "acct-css";
+    s.textContent = "#acct-back{position:fixed;inset:0;z-index:99999;background:rgba(17,17,17,.55);display:grid;place-items:start center;overflow:auto;padding:2rem 1rem}" +
+      "#acct{background:var(--paper,#fcfcfa);color:var(--ink,#111);border:3px solid var(--ink,#111);width:min(560px,100%);box-shadow:8px 8px 0 var(--ink,#111);font:16px/1.5 var(--body,system-ui,sans-serif)}" +
+      "#acct header{display:flex;align-items:center;gap:.7rem;padding:1rem 1.2rem;border-bottom:3px solid var(--ink,#111)}#acct header h2{margin:0;font:800 1.5rem var(--display,Georgia,serif);flex:1}" +
+      "#acct .body{padding:1rem 1.2rem 1.4rem;display:flex;flex-direction:column;gap:1rem}#acct h3{margin:0 0 .4rem;font:800 1.05rem var(--display,Georgia,serif)}" +
+      "#acct .chip{display:inline-block;border:2px solid var(--ink,#111);padding:0 .5rem;font:800 .8rem var(--display,Georgia,serif);text-transform:uppercase;letter-spacing:.04em}#acct .chip.barley{background:var(--ink,#111);color:var(--paper,#fcfcfa)}" +
+      "#acct .box{border:2px solid var(--ink,#111);padding:.8rem}#acct .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}" +
+      "#acct input{font:inherit;border:2px solid var(--ink,#111);background:var(--paper,#fcfcfa);color:var(--ink,#111);padding:.5rem .6rem;border-radius:0;min-width:0;flex:1}" +
+      "#acct button{font:700 .95rem var(--display,Georgia,serif);border:2px solid var(--ink,#111);background:var(--paper,#fcfcfa);color:var(--ink,#111);padding:.5rem .9rem;border-radius:0;cursor:pointer}#acct button:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink,#111)}" +
+      "#acct button.solid{background:var(--ink,#111);color:var(--paper,#fcfcfa)}#acct button.danger{border-style:dashed}#acct .note{color:var(--smoke,#555);font-size:.9rem;margin:.3rem 0 0}#acct .msg{min-height:1.3em;font-weight:700;font-size:.92rem}#acct .msg.bad:before{content:'\\2715  '}#acct .msg.good:before{content:'\\2713  '}" +
+      "#acct table{width:100%;border-collapse:collapse;font-size:.9rem}#acct td,#acct th{border-bottom:1px solid var(--ink,#111);padding:.25rem .3rem;text-align:left}" +
+      "#acct .meter{height:10px;border:2px solid var(--ink,#111);margin:.3rem 0}#acct .meter i{display:block;height:100%;background:var(--ink,#111)}";
+    document.head.appendChild(s);
   }
-  win.document.title = "";
-  win.document.body.style.margin = "0";
-  win.document.body.style.background = "#000";
-
-  const iframe = win.document.createElement("iframe");
-  iframe.src = GAMES_BASE + url;
-  iframe.style.border = "none";
-  iframe.style.width = "100vw";
-  iframe.style.height = "100vh";
-  iframe.allow = "fullscreen; autoplay; gamepad; pointer-lock";
-  iframe.setAttribute("allowfullscreen", "true");
-  win.document.body.appendChild(iframe);
-
-  iframe.addEventListener("load", () => {
-    iframe.requestFullscreen?.().catch(() => {});
-  });
-}
-
-function renderGrid(list) {
-  const grid = document.getElementById("grid");
-  grid.innerHTML = "";
-  for (const g of list) {
-    const btn = document.createElement("button");
-    btn.className = "game";
-    btn.onclick = () => playGame(g.url);
-
-    const img = document.createElement("img");
-    img.className = "game-thumb";
-    img.loading = "lazy";
-    img.alt = g.name;
-    img.src = g.thumb;
-    btn.appendChild(img);
-
-    const label = document.createElement("span");
-    label.className = "game-name";
-    label.textContent = g.name;
-    btn.appendChild(label);
-
-    grid.appendChild(btn);
+  function openPanel() {
+    if (!S) return;
+    var back = $("div", { id: "acct-back" }), box = $("div", { id: "acct", role: "dialog", "aria-modal": "true", "aria-label": "Account" }), body = $("div", { class: "body" });
+    back.addEventListener("click", function (e) { if (e.target === back) back.remove(); });
+    box.appendChild($("header", {}, [$("h2", { text: "Account" }), $("button", { text: "Close", onclick: function () { back.remove(); } })])); box.appendChild(body); back.appendChild(box); document.body.appendChild(back);
+    var head = $("div", { class: "box" }), dl = $("div", { class: "box" });
+    body.appendChild(head); body.appendChild(dl);
+    function msgEl() { return $("div", { class: "msg", role: "status" }); }
+    function say(el, ok, t) { el.className = "msg " + (ok ? "good" : "bad"); el.textContent = t; }
+    function form(title, fields, btn, fn, note) {
+      var m = msgEl(), inputs = fields.map(function (f) { return $("input", { type: f[1], placeholder: f[0], "aria-label": f[0], autocomplete: f[2] || "off" }); });
+      var b = $("button", { class: "solid", type: "button", text: btn, onclick: function () { b.disabled = true; fn(inputs.map(function (i) { return i.value; }), m).then(function () { inputs.forEach(function (i) { i.value = ""; }); }).catch(function (e) { say(m, false, e.message); }).then(function () { b.disabled = false; }); } });
+      var d = $("div", { class: "box" }, [$("h3", { text: title }), $("div", { class: "row" }, inputs.concat([b])), note ? $("p", { class: "note", text: note }) : null, m]); body.appendChild(d); return d;
+    }
+    function fill(p) {
+      head.textContent = "";
+      head.appendChild($("div", { class: "row" }, [$("b", { text: p.name, style: "font-size:1.2rem" }), $("span", { class: "chip " + p.role, text: roleLabel(p.role) })]));
+      head.appendChild($("p", { class: "note", text: "Member since " + new Date(p.created).toLocaleDateString() + (p.discord ? " · Discord: " + p.discord : "") }));
+      dl.textContent = ""; dl.appendChild($("h3", { text: "Downloads" }));
+      if (p.limits.unlimited) dl.appendChild($("p", { text: "No download limit. Any game, any size." }));
+      else {
+        var pct = Math.min(100, Math.round(p.usedToday / 1048576 / p.limits.dayMB * 100));
+        dl.appendChild($("p", { text: "Used today: " + mb(p.usedToday) + " of " + p.limits.dayMB + " MB. Single files up to " + p.limits.fileMB + " MB." }));
+        dl.appendChild($("div", { class: "meter" }, [$("i", { style: "width:" + pct + "%" })]));
+        dl.appendChild($("p", { class: "note", text: "Barley members have no limits. Ask the owner about Barley." }));
+      }
+    }
+    A.refresh().then(function (p) { if (!p) { body.insertBefore($("p", { class: "msg bad", text: "Couldn't reach the server. Showing what is saved on this device." }), body.firstChild); p = { name: S.name, role: S.role, created: Date.now(), discord: "", limits: { unlimited: S.role !== "user", fileMB: 300, dayMB: 1024 }, usedToday: 0, saves: { count: 0, bytes: 0, max: 0 } }; } fill(p);
+      form("Change username", [["New username", "text", "username"], ["Your password", "password", "current-password"]], "Change", function (v, m) { return post("account-rename", { token: S.token, newName: v[0], password: v[1] }).then(function (r) { if (!r.ok) throw new Error(r.msg); S.name = r.name; save(); emit(); say(m, true, "You are now " + r.name + "."); p.name = r.name; fill(p); }); }, "Once a day. Chat shows your new name straight away.");
+      form("Change password", [["Current password", "password", "current-password"], ["New password (6+ characters)", "password", "new-password"]], "Change", function (v, m) { return post("account-password", { token: S.token, oldPassword: v[0], newPassword: v[1] }).then(function (r) { if (!r.ok) throw new Error(r.msg); say(m, true, "Password changed. Your other devices were signed out."); }); });
+      var dform = form("Discord", [["Your Discord username", "text"]], "Save", function (v, m) { return post("account-discord", { token: S.token, discord: v[0] }).then(function (r) { if (!r.ok) throw new Error(r.msg); say(m, true, r.discord ? "Linked to " + r.discord + "." + (r.webhook ? " Your saves will be posted to the Riceology server." : "") : "Unlinked."); }); }, "Link your Discord name if you are in the Riceology server. Saves you back up are also posted there, so you can find them if you lose this device. Leave it empty to unlink.");
+      if (p.discord) dform.querySelector("input").placeholder = "Linked: " + p.discord + " (type a new one or leave empty to unlink)";
+      // saves
+      var sm = msgEl(), sb = $("div", { class: "box" }, [$("h3", { text: "Saves in your account" })]);
+      var list = $("div"); sb.appendChild(list);
+      function authFetch(path, init) { init = init || {}; init.headers = Object.assign({ authorization: "Bearer " + S.token }, init.headers || {}); return fetch(cfg.chat + "api/" + path, init); }
+      function loadSaves() {
+        authFetch("saves").then(function (r) { return r.json(); }).then(function (r) {
+          list.textContent = ""; if (!r.ok) { list.appendChild($("p", { class: "note", text: r.msg || "Saves are not available right now." })); return; }
+          list.appendChild($("p", { class: "note", text: r.count + " save" + (r.count === 1 ? "" : "s") + " · " + mb(r.bytes) + " of " + mb(r.max) }));
+          if (r.saves.length) { var t = $("table", {}, [$("tr", {}, [$("th", { text: "Game" }), $("th", { text: "Name" }), $("th", { text: "Size" }), $("th", { text: "Saved" }), $("th")])]);
+            r.saves.forEach(function (x) { t.appendChild($("tr", {}, [$("td", { text: x.slug }), $("td", { text: x.name }), $("td", { text: mb(x.size) }), $("td", { text: new Date(x.ts).toLocaleString() }), $("td", {}, [$("button", { text: "Delete", onclick: function () { authFetch("saves/" + x.slug + "/" + encodeURIComponent(x.name), { method: "DELETE" }).then(loadSaves); } })])])); });
+            list.appendChild(t); }
+        }).catch(function () { list.textContent = "Couldn't load saves."; });
+      }
+      if (cfg.exportSaves) {
+        sb.appendChild($("div", { class: "row" }, [
+          $("button", { class: "solid", text: "Back up my saves", onclick: function () { say(sm, true, "Backing up…"); cfg.exportSaves().then(function (txt) { var buf = new TextEncoder().encode(txt); return authFetch("saves/account/launcher-backup", { method: "PUT", body: buf }).then(function (r) { return r.json(); }); }).then(function (r) { if (!r.ok) throw new Error(r.msg || "Backup failed."); say(sm, true, "Saved " + mb(r.size) + " to your account."); loadSaves(); }).catch(function (e) { say(sm, false, e.message); }); } }),
+          $("button", { text: "Restore from my account", onclick: function () { if (!confirm("Replace the saves on this device with the backup in your account?")) return; say(sm, true, "Restoring…"); authFetch("saves/account/launcher-backup").then(function (r) { if (!r.ok) throw new Error("There is no backup in your account yet."); return r.arrayBuffer(); }).then(function (b) { return cfg.importSaves(new TextDecoder().decode(b)); }).then(function () { say(sm, true, "Restored. Open a game to continue."); }).catch(function (e) { say(sm, false, e.message); }); } })]));
+        sb.appendChild($("p", { class: "note", text: "A backup holds the progress of every game on this device. The newest backup replaces the one before it." }));
+      } else sb.appendChild($("p", { class: "note", text: "Open the launcher to back up or restore your game progress." }));
+      sb.appendChild(sm); body.appendChild(sb); loadSaves();
+      if (p.role === "admin") {
+        var ab = $("div", { class: "box" }, [$("h3", { text: "Admin" })]), am = msgEl(); ab.appendChild(am); body.appendChild(ab);
+        post("admin-summary", { token: S.token }).then(function (r) { if (!r.ok) return; ab.insertBefore($("p", { text: r.total + " accounts · " + (r.byRole.map(function (x) { return x.n + " " + x.role; }).join(", ")) + " · " + r.active7 + " active this week · " + r.discordLinked + " with Discord · " + (r.sumCheck ? "counts add up" : "COUNTS DO NOT ADD UP") }), am); });
+        if (cfg.adminUrl) ab.appendChild($("div", { class: "row" }, [$("button", { class: "solid", text: "Open admin tools", onclick: function () { window.open(cfg.adminUrl, "_blank", "noopener"); } })]));
+      }
+      form("Delete account", [["Your password", "password", "current-password"]], "Delete forever", function (v, m) { if (!confirm("Delete this account and its saved backups? This can't be undone.")) return Promise.resolve(); return post("account-delete", { token: S.token, password: v[0] }).then(function (r) { if (!r.ok) throw new Error(r.msg); A.signOut(); back.remove(); }); }, "Removes your sign-in and the saves stored in your account. Your chat messages stay but show as a deleted user.").querySelector("button").classList.add("danger");
+      body.appendChild($("div", { class: "row" }, [$("button", { text: "Sign out", onclick: function () { A.signOut(); back.remove(); } })]));
+    });
   }
-}
+  // "What's new" list. entries: [{v, date, title, items[]}], newest first.
+  A.showChangelog = function (entries, heading) {
+    injectCss();
+    var back = $("div", { id: "acct-back" }), box = $("div", { id: "acct", role: "dialog", "aria-modal": "true", "aria-label": heading || "What's new" }), body = $("div", { class: "body" });
+    back.addEventListener("click", function (e) { if (e.target === back) back.remove(); });
+    box.appendChild($("header", {}, [$("h2", { text: heading || "What's new" }), $("button", { text: "Close", onclick: function () { back.remove(); } })])); box.appendChild(body);
+    entries.forEach(function (e) { var ul = $("ul", { style: "margin:.3rem 0 0;padding-left:1.2rem" }, e.items.map(function (t) { return $("li", { text: t, style: "margin:.2rem 0" }); }));
+      body.appendChild($("div", { class: "box" }, [$("div", { class: "row" }, [$("b", { text: "Version " + e.v, style: "font-size:1.1rem" }), $("span", { class: "chip", text: e.title }), $("span", { class: "note", text: e.date })]), ul])); });
+    if (!entries.length) body.appendChild($("p", { text: "Nothing new to show." }));
+    back.appendChild(box); document.body.appendChild(back);
+  };
+  // Sign in / create account dialog (the launcher has its own full-page gate; the website uses this).
+  A.openSignIn = function (done) {
+    injectCss();
+    var mode = "in", back = $("div", { id: "acct-back" }), box = $("div", { id: "acct", role: "dialog", "aria-modal": "true", "aria-label": "Sign in" }), body = $("div", { class: "body" });
+    back.addEventListener("click", function (e) { if (e.target === back) back.remove(); });
+    var name = $("input", { type: "text", placeholder: "Username", "aria-label": "Username", autocomplete: "username", autocapitalize: "off", spellcheck: "false" }), pw = $("input", { type: "password", placeholder: "Password", "aria-label": "Password", autocomplete: "current-password" }), m = $("div", { class: "msg", role: "alert" });
+    var tin = $("button", { type: "button", class: "solid", text: "Sign in" }), tup = $("button", { type: "button", text: "Create account" }), go = $("button", { type: "button", class: "solid", text: "Sign in" });
+    function set(x) { mode = x; tin.className = x === "in" ? "solid" : ""; tup.className = x === "up" ? "solid" : ""; go.textContent = x === "in" ? "Sign in" : "Create account"; pw.autocomplete = x === "up" ? "new-password" : "current-password"; m.textContent = ""; }
+    tin.onclick = function () { set("in"); }; tup.onclick = function () { set("up"); };
+    function submit() { if (!name.value.trim() || !pw.value) { m.className = "msg bad"; m.textContent = "Type a username and password."; return; } go.disabled = true;
+      (mode === "up" ? A.register : A.signIn)(name.value.trim(), pw.value).then(function () { back.remove(); if (done) done(S); }).catch(function (e) { m.className = "msg bad"; m.textContent = /failed to fetch|networkerror|load failed/i.test(e.message) ? "Couldn't reach the server. Try again." : e.message; pw.value = ""; }).then(function () { go.disabled = false; }); }
+    go.onclick = submit; pw.addEventListener("keydown", function (e) { if (e.key === "Enter") submit(); }); name.addEventListener("keydown", function (e) { if (e.key === "Enter") pw.focus(); });
+    box.appendChild($("header", {}, [$("h2", { text: "Riceology account" }), $("button", { text: "Close", onclick: function () { back.remove(); } })]));
+    body.appendChild($("div", { class: "row" }, [tin, tup])); body.appendChild($("p", { class: "note", text: "One account for the launcher, the website and school chat." })); body.appendChild(name); body.appendChild(pw); body.appendChild(go); body.appendChild(m);
+    box.appendChild(body); back.appendChild(box); document.body.appendChild(back); name.focus();
+  };
+  window.RiceAcct = A;
+})();
 
-function filterGames() {
-  const q = document.getElementById("search").value.toLowerCase();
-  renderGrid(games.filter(g => g.name.toLowerCase().includes(q)));
-}
-
-renderGrid(games);
+(function(){
+var CHAT="https://board.lucastang.dev/",ALT="https://riceology-chat.lucastang.workers.dev/";
+RiceAcct.init({chat:CHAT,alt:ALT,adminUrl:CHAT+"mod.html"});
+var $=function(i){return document.getElementById(i)};
+function paint(){var on=RiceAcct.signedIn();$("signin").hidden=on;$("signup").hidden=on;$("account").hidden=!on;if(on)$("account").textContent=RiceAcct.session().name}
+RiceAcct.onChange(paint);paint();if(RiceAcct.signedIn())RiceAcct.refresh();
+$("signin").onclick=function(){RiceAcct.openSignIn()};
+$("signup").onclick=function(){RiceAcct.openSignIn()};
+$("account").onclick=function(){RiceAcct.openPanel()};
+var FALLBACK=[{"v": "3.5.0", "date": "2026-12-19", "title": "Accounts and Barley", "items": ["Sign in with a username and password. The same account works in school chat.", "New Account panel: change username or password, link Discord, delete your account.", "Back up your game progress to your account and restore it on any device.", "Barley tier: no download size limit. Free accounts can download up to 300 MB at a time and 1 GB a day.", "Download limits are shown in the Game picker, with a clear message when one applies. Barley-only games are marked.", "32 new games from wasm.rip, such as Cuphead, Fez, RimWorld, Inscryption and The Stanley Parable. 19 also work offline; the 13 largest are online only.", "This What's new panel: it appears after each update and lists what changed.", "Moderator console now accepts admin accounts, and has an Accounts tab."]}, {"v": "3.4.0", "date": "2026-12-19", "title": "Emulator", "items": ["New Emulator app: Game Boy, Game Boy Advance, NES, Super Nintendo, Genesis and Nintendo 64 files you own.", "Free homebrew shelf, starting with Dino Advance.", "Everything runs offline and saves stay on your device."]}, {"v": "3.3.0", "date": "2026-12-19", "title": "Reader, music and counts", "items": ["Music player redesigned: cover art, visualizer, folders, any audio or video file your browser can play.", "Reader now opens comics (.cbz), books (.epub), PDFs, text files and folders of images.", "Anonymous usage counts so the project can see how many people use it. Turn off with Don't count me in About."]}, {"v": "3.2.4", "date": "2026-12-03", "title": "Chat reliability", "items": ["Chat falls back to a second address if the first is unreachable.", "Chat data can be backed up by the owner.", "Vex 6 fixed in the offline copy."]}];
+function render(list){var box=$("changelog");box.textContent="";list.forEach(function(e){var d=document.createElement("div");d.className="rel";var h=document.createElement("h3");h.textContent="Version "+e.v;var c=document.createElement("span");c.className="chip";c.textContent=e.title;h.appendChild(c);var dt=document.createElement("div");dt.className="d";dt.textContent=e.date;var ul=document.createElement("ul");e.items.forEach(function(t){var li=document.createElement("li");li.textContent=t;ul.appendChild(li)});d.appendChild(h);d.appendChild(dt);d.appendChild(ul);box.appendChild(d)})}
+render(FALLBACK);
+fetch("https://games.lucastang.dev/_meta/changelog.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(l){if(l&&l.length)render(l)}).catch(function(){});
+})();
 </script>
 </body>
 </html>
