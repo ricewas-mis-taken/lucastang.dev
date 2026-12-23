@@ -214,6 +214,9 @@
   <button id="save-toggle-btn" class="header-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18c0 5-3.6 8-9 8s-9-3-9-8z"/><path d="M8 7.5c0-1.3 1-1.7 1-3M12 7.5c0-1.3 1-1.7 1-3M16 7.5c0-1.3 1-1.7 1-3"/></svg>Manage save</button>
   <button id="chat-btn" class="header-btn solid" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/><ellipse cx="12" cy="10.5" rx="1.6" ry="3" transform="rotate(60 12 10.5)"/></svg>Chat</button>
   <button id="picker-btn" class="header-btn" type="button" title="Choose games and get your own offline download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>Game picker</button>
+  <button id="tool-emulator-btn" class="header-btn" type="button" data-tool="emulator/index.html" title="Play your own game files, plus a few free ones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="3"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11" r="1"/><circle cx="18.5" cy="14" r="1"/></svg>Emulator</button>
+  <button id="tool-music-btn" class="header-btn" type="button" data-tool="music-player/index.html" title="Play your own songs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Music</button>
+  <button id="tool-comic-btn" class="header-btn" type="button" data-tool="comic-reader/index.html" title="Read your own comic files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v13H9l-5 4z"/></svg>Comics</button>
   <button id="report-btn" class="header-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20l5-5"/><path d="M10 15c-5-1-7-6-4-10 1 3 4 5 8 5 3 0 5-2 6-4-1 6-5 10-10 9z"/></svg>Report problem</button>
   <span class="sp"></span>
   <button id="whatsnew-btn" class="header-btn" type="button" title="What changed in each version">What's new</button>
@@ -260,7 +263,7 @@
 // Old copies keep working either way \u2014 the passkey/token check is version-
 // independent; this whole mechanism is only informational, never a gate.
 // ============================================================================
-const LAUNCHER_VERSION = "3.5.0";
+const LAUNCHER_VERSION = "3.5.1";
 
 // Paste your Google Form link here (the "Send" -> link one, https://forms.gle/... or
 // https://docs.google.com/forms/d/e/.../viewform). Until it's set the button just
@@ -443,6 +446,7 @@ const games = [
   {
     "name": "Comic reader",
     "url": "comic-reader/index.html",
+    "tool": true,
     "thumb": "https://games.lucastang.dev/thumbnails/comic-reader.jpg"
   },
   {
@@ -463,11 +467,13 @@ const games = [
   {
     "name": "Emulator",
     "url": "emulator/index.html",
+    "tool": true,
     "thumb": "https://games.lucastang.dev/thumbnails/emulator.jpg"
   },
   {
     "name": "Music player",
     "url": "music-player/index.html",
+    "tool": true,
     "thumb": "https://games.lucastang.dev/thumbnails/music-player.jpg"
   },
   {
@@ -1859,7 +1865,7 @@ const GAMES_ORIGIN = new URL(GAMES_BASE).origin;
 // page (and /thumbnails/*) without a valid token in the query string.
 let gamesToken = null;
 let gamesRole = "guest";
-const CHANGELOG = [{"v": "3.5.0", "date": "2026-12-19", "title": "Accounts and Barley", "items": ["Sign in with a username and password. The same account works in school chat.", "New Account panel: change username or password, link Discord, delete your account.", "Back up your game progress to your account and restore it on any device.", "Barley tier: no download size limit. Free accounts can download up to 300 MB at a time and 1 GB a day.", "Download limits are shown in the Game picker, with a clear message when one applies. Barley-only games are marked.", "32 new games from wasm.rip, such as Cuphead, Fez, RimWorld, Inscryption and The Stanley Parable. 19 also work offline; the 13 largest are online only.", "This What's new panel: it appears after each update and lists what changed.", "Moderator console now accepts admin accounts, and has an Accounts tab."]}, {"v": "3.4.0", "date": "2026-12-19", "title": "Emulator", "items": ["New Emulator app: Game Boy, Game Boy Advance, NES, Super Nintendo, Genesis and Nintendo 64 files you own.", "Free homebrew shelf, starting with Dino Advance.", "Everything runs offline and saves stay on your device."]}, {"v": "3.3.0", "date": "2026-12-19", "title": "Reader, music and counts", "items": ["Music player redesigned: cover art, visualizer, folders, any audio or video file your browser can play.", "Reader now opens comics (.cbz), books (.epub), PDFs, text files and folders of images.", "Anonymous usage counts so the project can see how many people use it. Turn off with Don't count me in About."]}, {"v": "3.2.4", "date": "2026-12-03", "title": "Chat reliability", "items": ["Chat falls back to a second address if the first is unreachable.", "Chat data can be backed up by the owner.", "Vex 6 fixed in the offline copy."]}];
+const CHANGELOG = [{"v": "3.5.1", "date": "2026-12-23", "title": "Tools", "items": ["Emulator, Music and Comics are now buttons at the top instead of game tiles.", "Fixed the Emulator not starting in the offline download. Its stylesheet was being blocked.", "The three tools open from the offline Riceology.html, and can still be picked for a custom download.", "Game counts no longer include the tools."]}, {"v": "3.5.0", "date": "2026-12-19", "title": "Accounts and Barley", "items": ["Sign in with a username and password. The same account works in school chat.", "New Account panel: change username or password, link Discord, delete your account.", "Back up your game progress to your account and restore it on any device.", "Barley tier: no download size limit. Free accounts can download up to 300 MB at a time and 1 GB a day.", "Download limits are shown in the Game picker, with a clear message when one applies. Barley-only games are marked.", "32 new games from wasm.rip, such as Cuphead, Fez, RimWorld, Inscryption and The Stanley Parable. 19 also work offline; the 13 largest are online only.", "This What's new panel: it appears after each update and lists what changed.", "Moderator console now accepts admin accounts, and has an Accounts tab."]}, {"v": "3.4.0", "date": "2026-12-19", "title": "Emulator", "items": ["New Emulator app: Game Boy, Game Boy Advance, NES, Super Nintendo, Genesis and Nintendo 64 files you own.", "Free homebrew shelf, starting with Dino Advance.", "Everything runs offline and saves stay on your device."]}, {"v": "3.3.0", "date": "2026-12-19", "title": "Reader, music and counts", "items": ["Music player redesigned: cover art, visualizer, folders, any audio or video file your browser can play.", "Reader now opens comics (.cbz), books (.epub), PDFs, text files and folders of images.", "Anonymous usage counts so the project can see how many people use it. Turn off with Don't count me in About."]}, {"v": "3.2.4", "date": "2026-12-03", "title": "Chat reliability", "items": ["Chat falls back to a second address if the first is unreachable.", "Chat data can be backed up by the owner.", "Vex 6 fixed in the offline copy."]}];
 
 // ---- Offline: games the player chose to keep on this device (each game's own page tells us when it is saved or removed).
 const OFFLINE_KEY = "rice_offline";
@@ -2072,6 +2078,7 @@ function saveSet(key, set) { try { localStorage.setItem(key, JSON.stringify([...
 const played = loadSet("rice_played");          // games opened from this launcher (so Export knows where to look)
 const migrated = loadSet("rice_migrated");      // games whose old shared-address progress has been checked/moved
 const pendingRestore = new Set();               // imported saves not yet written into their game
+const toolGames = () => games.filter((g) => g.tool);
 const knownSlugs = () => new Set(games.filter((g) => g.url).map((g) => slugFromUrl(g.url)));
 
 // Loads a helper page in a hidden iframe, sends it one request, resolves with its answer.
@@ -2256,8 +2263,9 @@ function makeCard(g) {
 // searching=false: pinned games get their own "Top" section above the rest.
 // searching=true: one flat list of matches (badges still show).
 function renderGrid(list, searching) {
+  list = list.filter(g => !g.tool);
   const countEl = document.getElementById("game-count");
-  if (countEl) countEl.textContent = searching ? (list.length === 1 ? "1 game matches." : `${list.length} games match.`) : `${games.length} games`;
+  if (countEl) countEl.textContent = searching ? (list.length === 1 ? "1 game matches." : `${list.length} games match.`) : `${games.filter(g => !g.tool).length} games`;
   const grid = document.getElementById("grid");
   const topWrap = document.getElementById("top-wrap");
   const topGrid = document.getElementById("top-grid");
@@ -2367,6 +2375,11 @@ function openProxy2() {
   if (!confirm("Proxy 2 is a third-party site we don't run. Don't log in to any accounts through it. Continue?")) return;
   openInBlank(PROXY2_URL, "#000");
 }
+document.querySelectorAll("[data-tool]").forEach((b) => b.addEventListener("click", () => {
+  const u = b.dataset.tool;
+  if (offlineMode && !offlineSlugs.has(slugFromUrl(u))) { alert("Open this tool once while connected and press Offline in its top bar to keep it on this device."); return; }
+  playGame(u);
+}));
 document.getElementById("chat-btn").addEventListener("click", openChat);
 document.getElementById("proxy2-btn").addEventListener("click", () => { if (PROXIES_ENABLED) openProxy2(); });
 
