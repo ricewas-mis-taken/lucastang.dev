@@ -103,6 +103,28 @@ footer p { margin: 0; }
 .bar-text { color: var(--muted); font-size: 0.9rem; }
 .bar-text strong { color: var(--ink); }
 
+/* ── Tabs ── */
+.tabs { display: flex; gap: 0.3rem; margin-top: 2.2rem; border-bottom: 1px solid #333; }
+.tabs a { padding: 0.7rem 1rem; min-height: 44px; color: var(--muted); font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs a[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--orange); }
+.panel[hidden] { display: none; }
+.panel:focus-visible { outline: 2px solid var(--orange); outline-offset: 6px; }
+h3 { font-size: 1rem; color: var(--ink); margin-bottom: 0.5rem; }
+.blurb p { color: var(--ink); }
+.refs li { overflow-wrap: anywhere; }
+.todo { color: #000; background: #facc15; font-weight: 700; padding: 0 0.3rem; border-radius: 3px; }
+
+@media print {
+  :root { --bg: #fff; --ink: #000; --muted: #222; --orange: #9a3412; }
+  body { padding-bottom: 0; min-height: 0; }
+  .links, .tabs, .rhythm, .bar { display: none; }
+  .panel[hidden] { display: block; }
+  .panel + .panel { break-before: page; }
+  h2 { break-after: avoid; }
+  .btn { display: inline; background: none; border: 0; padding: 0; color: #000; min-height: 0; }
+  .btn::after, main a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; overflow-wrap: anywhere; }
+}
+
 @media (max-width: 640px) {
   .nav { padding: 0.75rem 1rem; gap: 0.5rem; }
   .links { gap: 0.9rem; }
@@ -150,6 +172,23 @@ footer p { margin: 0; }
     </div>
   </div>
 
+  <div class="tabs" role="tablist" aria-label="Page version">
+    <a role="tab" id="tab-overview" href="#overview" aria-controls="panel-overview" aria-selected="true">Overview</a>
+    <a role="tab" id="tab-researchers" href="#researchers" aria-controls="panel-researchers" aria-selected="false">For researchers</a>
+  </div>
+
+  <div class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+  <section class="blurb">
+    <p>This is a high school science fair study that examines whether typing rhythm is related to self-reported ratings. You run a small app on your own Windows PC for 3 weeks and tap a quick 1&ndash;7 rating about every 20 minutes. It records your typing rhythm and your ratings, never what you type. To join, you must be 18 or older, live in the US, and use a personal Windows PC; it is unpaid, and you can quit anytime.</p>
+    <h2 class="display">TL;DR</h2>
+    <ul>
+      <li><strong>What it is:</strong> a high school science fair study.</li>
+      <li><strong>What you do:</strong> run a small app on your own Windows PC for 3 weeks and tap a 1&ndash;7 rating about every 20 minutes.</li>
+      <li><strong>What it records:</strong> typing rhythm and your ratings, never what you type.</li>
+      <li><strong>Rules:</strong> 18+, US, personal Windows PC, unpaid, quit anytime.</li>
+    </ul>
+  </section>
+
   <section>
     <h2 class="display">How it works</h2>
     <ol>
@@ -180,6 +219,94 @@ footer p { margin: 0; }
     <a class="btn" href="https://forms.gle/D12FQR5QusawhWtN7" target="_blank" rel="noopener noreferrer">Read and sign the consent form</a>
     <p class="small">After you sign, I'll email you the passcode and setup steps.</p>
   </section>
+  </div>
+
+  <div class="panel" id="panel-researchers" role="tabpanel" aria-labelledby="tab-researchers" tabindex="0">
+  <section>
+    <h2 class="display">Summary</h2>
+    <p>TypeSense is a high school science fair study that examines whether typing rhythm is related to self-reported ratings of stress, focus, and energy. Adult volunteers run a logger on their own Windows PCs for about 3 weeks and answer a brief check-in about every 20 minutes. The logger saves key timing and key category numbers, not typed content.</p>
+  </section>
+
+  <section>
+    <h2 class="display">Background and rationale</h2>
+    <p><strong>Keystroke dynamics</strong> is the study of the timing patterns in how a person types. Timing data from ordinary keyboards has been used to compare methods for telling typists apart (Killourhy &amp; Maxion, 2009). A large online study also documented wide variation in how people type (Dhakal et al., 2018).</p>
+    <p><strong>Affect</strong> means a person's experienced feelings. Epp et al. (2011) collected keystrokes and self-reports of emotional states in a field study and explored whether typing features could classify those reports.</p>
+    <p><strong>Ecological momentary assessment</strong> (EMA) is repeated sampling of people's current experiences in their everyday surroundings. It aims to reduce errors from remembering events later (Shiffman et al., 2008). This study uses that approach for its ratings.</p>
+  </section>
+
+  <section>
+    <h2 class="display">Research question</h2>
+    <p>Within the same person, is typing rhythm related to self-reported ratings of stress, focus, and energy?</p>
+  </section>
+
+  <section>
+    <h2 class="display">Design</h2>
+    <p>The study uses a <strong>within-person repeated measures</strong> design: each participant is measured many times, and those measurements are compared with one another.</p>
+    <p>Each participant takes part for about 3 weeks. Keystroke timing is collected passively, meaning during normal computer use with no typing task.</p>
+    <p>About every 20 minutes, a check-in asks for a <strong>self-report</strong>, the participant's own rating. Stress, focus, and energy are each rated from 1 to 7.</p>
+  </section>
+
+  <section>
+    <h2 class="display">Measures</h2>
+    <ul>
+      <li><strong>Key hold time:</strong> how long a key stays pressed.</li>
+      <li><strong>Inter-key latency:</strong> the time between one keystroke and the next.</li>
+      <li><strong>Ratings:</strong> stress, focus, and energy, each from 1 to 7.</li>
+    </ul>
+    <p>Each key is converted to a category number, such as one number for any letter, before it is saved. No typed content is ever stored.</p>
+  </section>
+
+  <section>
+    <h2 class="display">Participants and recruitment</h2>
+    <p>Participants are adults aged 18 or older who live in the US and use a personal Windows PC, not a work or school computer. They are unpaid volunteers.</p>
+    <p>Recruitment channels and target sample size: <span class="todo">[TODO]</span></p>
+  </section>
+
+  <section>
+    <h2 class="display">Planned analysis</h2>
+    <p>The planned method is <strong>linear mixed-effects models</strong>, which estimate overall relationships while accounting for repeated observations from the same person (Bates et al., 2015).</p>
+    <p>A <strong>random intercept</strong> for each participant will allow each person a different baseline. <strong>Within-person centering</strong> will express each value as a difference from that person's own average.</p>
+    <p>Results will be reported as <strong>effect sizes</strong> (how large a relationship is) with <strong>confidence intervals</strong> (ranges that show the uncertainty of an estimate).</p>
+  </section>
+
+  <section>
+    <h2 class="display">Limitations</h2>
+    <ul>
+      <li>The sample is expected to be small and self-selected, so it may not represent other people.</li>
+      <li>Each rating is a single item, which limits how reliably it can be measured.</li>
+      <li>Typing may differ with the keyboard, computer, or task, which can confound (mix up) a relationship.</li>
+      <li>The design is observational and cannot support causal claims.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="display">Privacy and data handling</h2>
+    <p>The study records key timing, key category numbers, and check-in answers. It never records what you type.</p>
+    <p>Where data is stored and who can access it: <span class="todo">[TODO]</span></p>
+    <p>How long data is kept and how to ask for deletion: <span class="todo">[TODO]</span></p>
+  </section>
+
+  <section>
+    <h2 class="display">Ethics</h2>
+    <p>The study was approved by the fair's Scientific Review Committee on Nov 19, 2026. Participation is voluntary, requires informed consent (agreeing after reading what the study involves), and can be stopped at any time.</p>
+  </section>
+
+  <section>
+    <h2 class="display">Open source</h2>
+    <p><a href="https://github.com/ricewas-mis-taken/TypeSense">TypeSense source code on GitHub</a></p>
+  </section>
+
+  <section>
+    <h2 class="display">References</h2>
+    <ul class="refs">
+      <li>Bates, D., M&auml;chler, M., Bolker, B., &amp; Walker, S. (2015). Fitting linear mixed-effects models using lme4. <em>Journal of Statistical Software</em>, 67(1). <a href="https://doi.org/10.18637/jss.v067.i01">doi:10.18637/jss.v067.i01</a></li>
+      <li>Dhakal, V., Feit, A. M., Kristensson, P. O., &amp; Oulasvirta, A. (2018). Observations on typing from 136 million keystrokes. <em>CHI 2018</em>. <a href="https://doi.org/10.1145/3173574.3174220">doi:10.1145/3173574.3174220</a></li>
+      <li>Epp, C., Lippold, M., &amp; Mandryk, R. L. (2011). Identifying emotional states using keystroke dynamics. <em>CHI 2011</em>, 715&ndash;724. <a href="https://doi.org/10.1145/1978942.1979046">doi:10.1145/1978942.1979046</a></li>
+      <li>Killourhy, K. S., &amp; Maxion, R. A. (2009). Comparing anomaly-detection algorithms for keystroke dynamics. <em>DSN 2009</em>, 125&ndash;134. <a href="https://doi.org/10.1109/DSN.2009.5270346">doi:10.1109/DSN.2009.5270346</a></li>
+      <li>Shiffman, S., Stone, A. A., &amp; Hufford, M. R. (2008). Ecological momentary assessment. <em>Annual Review of Clinical Psychology</em>, 4, 1&ndash;32. <a href="https://doi.org/10.1146/annurev.clinpsy.3.022806.091415">doi:10.1146/annurev.clinpsy.3.022806.091415</a></li>
+    </ul>
+  </section>
+  </div>
 </main>
 
 <footer>
@@ -190,6 +317,43 @@ footer p { margin: 0; }
   <span class="bar-text"><strong>TypeSense</strong> · Adults 18+, US only</span>
   <a class="btn" href="https://forms.gle/D12FQR5QusawhWtN7" target="_blank" rel="noopener noreferrer">Read and sign the consent form</a>
 </div>
+
+<script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+  function show(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  function fromHash() { show(location.hash === '#researchers' ? tabs[1] : tabs[0]); }
+  function go(tab) {
+    if (location.hash !== tab.hash) history.pushState(null, '', tab.hash);
+    show(tab);
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      go(tab);
+    });
+    tab.addEventListener('keydown', function (e) {
+      var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1, ' ': i }[e.key];
+      if (n === undefined) return;
+      e.preventDefault();
+      var next = tabs[(n + tabs.length) % tabs.length];
+      next.focus();
+      go(next);
+    });
+  });
+  window.addEventListener('popstate', fromHash);
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
 
 </body>
 </html>
