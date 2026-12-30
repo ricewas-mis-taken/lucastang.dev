@@ -1,0 +1,46 @@
+name = "riceology-games-gateway"
+main = "src/index.js"
+compatibility_date = "2026-08-09"
+
+[[r2_buckets]]
+binding = "GAMES_BUCKET"
+bucket_name = "riceology-games"
+
+# Private link to the chat worker (accounts): who is this token, may they download this many bytes. Deploy the chat worker first.
+[[services]]
+binding = "CHAT"
+service = "riceology-chat"
+entrypoint = "GatewayRPC"
+
+[[routes]]
+pattern = "games.lucastang.dev"
+custom_domain = true
+
+# Per-game hostnames: every game <slug> is also served at https://<slug>-rice.lucastang.dev, so each game's
+# browser storage (its saves) is private to it. See riceology/games/_shared/rice-vault.js.
+# One wildcard route covers them all (Cloudflare allows only 100 custom domains per zone, far fewer than the games).
+# It needs ONE DNS record in the Cloudflare dashboard, added by hand (wrangler cannot create DNS records):
+#     Type AAAA   Name *   IPv6 address 100::   Proxy status: Proxied
+# Until that record exists these hostnames do not resolve and the launcher keeps using games.lucastang.dev.
+[[routes]]
+pattern = "*-rice.lucastang.dev/*"
+zone_name = "lucastang.dev"
+
+# Kept as a real custom domain (has its own DNS record) so one game can be checked end to end before the wildcard record exists.
+[[routes]]
+pattern = "2048-rice.lucastang.dev"
+custom_domain = true
+
+# Required secrets (never committed):
+#   wrangler secret put PASSKEY        -- the passkey users type into launcher.html
+#   wrangler secret put TOKEN_SECRET   -- random string used to HMAC-sign issued tokens
+#
+# This worker fronts the riceology-games R2 bucket. It does NOT gate every
+# request (each game's own internal assets — scripts, images, audio, json —
+# are served unauthenticated, same as before) — only each game's top-level
+# entry document (index.html / game.html) and /thumbnails/* require a valid
+# token, obtained via POST /_auth with the correct passkey. This stops a
+# casually-rehosted/edited copy of launcher.html from being able to load any
+# game or thumbnail at all, without requiring a cookie (blocked third-party
+# in Safari) or a service-worker request-rewriting layer (risks conflicting
+# with games that install their own service worker).

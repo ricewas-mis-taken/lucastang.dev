@@ -1,0 +1,107 @@
+<!doctype html><meta charset="utf-8"><title>seed</title>
+<script>
+// Test-only page. Writes a deliberately nasty dataset into THIS origin's storage and can describe
+// whatever is stored, using its own code (shares nothing with rice-vault.js), so the vault is checked independently.
+(function () {
+  function fnv(str, seed) { var h = seed >>> 0; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; }
+  function bytesDesc(u8) { var a = 0, x = 0, f = 2166136261; for (var i = 0; i < u8.length; i++) { a = (a + u8[i] * (i % 251 + 1)) >>> 0; x ^= u8[i] << (i % 24); f = Math.imul(f ^ u8[i], 16777619) >>> 0; } return u8.length + ":" + a + ":" + (x >>> 0) + ":" + f; }
+  async function desc(v) {
+    if (v === undefined) return "undef";
+    if (v === null) return "null";
+    var t = Object.prototype.toString.call(v).slice(8, -1);
+    if (t === "Number") return "num(" + (Object.is(v, -0) ? "-0" : String(v)) + ")";
+    if (t === "String") return "str(" + v.length + ":" + fnv(v, 7) + ")";
+    if (t === "Boolean") return "bool(" + v + ")";
+    if (t === "BigInt") return "big(" + v + ")";
+    if (t === "Date") return "date(" + v.getTime() + ")";
+    if (t === "RegExp") return "re(" + v.source + "/" + v.flags + ")";
+    if (t === "ArrayBuffer") return "ab(" + bytesDesc(new Uint8Array(v)) + ")";
+    if (ArrayBuffer.isView(v)) return t + "[" + v.byteLength + "](" + bytesDesc(new Uint8Array(v.buffer, v.byteOffset, v.byteLength)) + ")";
+    if (t === "File") return "file(" + v.name + "|" + v.type + "|" + v.lastModified + "|" + bytesDesc(new Uint8Array(await v.arrayBuffer())) + ")";
+    if (t === "Blob") return "blob(" + v.type + "|" + bytesDesc(new Uint8Array(await v.arrayBuffer())) + ")";
+    if (t === "Map") { var m = []; for (var e of v) m.push((await desc(e[0])) + "=>" + (await desc(e[1]))); return "map{" + m.join(",") + "}"; }
+    if (t === "Set") { var s = []; for (var x of v) s.push(await desc(x)); return "set{" + s.join(",") + "}"; }
+    if (Array.isArray(v)) { var a = []; for (var i = 0; i < v.length; i++) a.push(await desc(v[i])); return "arr[" + a.join(",") + "]"; }
+    var ks = Object.keys(v).sort(), o = []; for (var k of ks) o.push(JSON.stringify(k) + ":" + (await desc(v[k]))); return "obj{" + o.join(",") + "}";
+  }
+  function rq(r) { return new Promise(function (res, rej) { r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); }; }); }
+  async function describe() {
+    var lines = [], counts = { ls: 0, dbs: 0, records: 0 };
+    var keys = []; for (var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+    keys.filter(function (k) { return k.indexOf("__rice_") !== 0; }).sort().forEach(function (k) { lines.push("LS " + JSON.stringify(k) + " = " + localStorage.getItem(k).length + ":" + fnv(localStorage.getItem(k), 3)); counts.ls++; });
+    var dbs = (await indexedDB.databases()).map(function (d) { return d.name; }).sort();
+    for (var name of dbs) {
+      var db = await rq(indexedDB.open(name)); counts.dbs++;
+      lines.push("DB " + name + " v" + db.version);
+      for (var sn of Array.from(db.objectStoreNames).sort()) {
+        var tx = db.transaction(sn, "readonly"), st = tx.objectStore(sn);
+        var ix = Array.from(st.indexNames).sort().map(function (n) { var x = st.index(n); return n + "|" + JSON.stringify(x.keyPath) + "|" + x.unique + "|" + x.multiEntry; });
+        lines.push(" STORE " + sn + " kp=" + JSON.stringify(st.keyPath) + " ai=" + st.autoIncrement + " ix=[" + ix.join(";") + "]");
+        var ks = await rq(st.getAllKeys()), vs = await rq(st.getAll());
+        for (var j = 0; j < ks.length; j++) { lines.push("  " + (await desc(ks[j])) + " -> " + (await desc(vs[j]))); counts.records++; }
+      }
+      db.close();
+    }
+    var ck = (document.cookie || "").split(/;\s*/).filter(Boolean).sort(); lines.push("COOKIES " + ck.join("&"));
+    var text = lines.join("\n");
+    return { digest: fnv(text, 2166136261) + "-" + fnv(text, 40503) + "-" + text.length, counts: counts, cookies: ck.length, sample: lines.slice(0, 6) };
+  }
+  function rnd(n, seed) { var u = new Uint8Array(n), x = seed >>> 0; for (var i = 0; i < n; i++) { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; u[i] = x >>> 24; } return u; }
+  async function seed(tag) {
+    localStorage.setItem("plain", "value-" + tag);
+    localStorage.setItem("", "empty key");
+    localStorage.setItem("empty value", "");
+    localStorage.setItem("unicode é中🍚 key", "üñî 🍚 \u0000 nul inside");
+    localStorage.setItem("json", JSON.stringify({ level: 7, coins: 1234, tag: tag, nested: { a: [1, 2, 3] } }));
+    localStorage.setItem("big", "x".repeat(200000) + tag);
+    localStorage["assigned as property"] = "set without setItem";          // the old save code could not see this kind of write
+    for (var i = 0; i < 40; i++) localStorage.setItem("k" + i, "v" + i + tag);
+    document.cookie = "testcookie=" + tag + "; path=/; max-age=3600";
+    var a = await new Promise(function (res, rej) { var r = indexedDB.open("alpha", 3); r.onupgradeneeded = function () { var d = r.result;
+      d.createObjectStore("kv");
+      var s = d.createObjectStore("inline", { keyPath: "id", autoIncrement: true }); s.createIndex("byName", "name", { unique: true }); s.createIndex("byTags", "tags", { multiEntry: true }); s.createIndex("compound", ["group", "name"]);
+      d.createObjectStore("compoundKey", { keyPath: ["a", "b"] });
+      d.createObjectStore("emptyStore", { autoIncrement: true }); }; r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); }; });
+    var tx = a.transaction(["kv", "inline", "compoundKey"], "readwrite"), kv = tx.objectStore("kv");
+    var f32 = new Float32Array([1.5, -2.25, 3e10]), shared = rnd(64, 9).buffer;
+    kv.put({ s: "str " + tag, n: 42, f: 0.1, neg0: -0, nan: NaN, inf: Infinity, ninf: -Infinity, u: undefined, nul: null, t: true, big: 12345678901234567890n,
+      date: new Date(1700000000123), badDate: new Date(NaN), re: /ab+c/gi, map: new Map([["k", { deep: new Set([1, "two", new Date(5)]) }], [3, new Uint8Array([1, 2, 3])]]),
+      set: new Set([1, 2, 3]), arr: [1, , 3, undefined, [[]]], "$": "a key literally named dollar", obj: { "$": "u", v: 1 },
+      u8: rnd(1000, 1), i8: new Int8Array([-1, 0, 127]), u8c: new Uint8ClampedArray([0, 255]), i16: new Int16Array([-32768, 32767]), u16: new Uint16Array([65535]), i32: new Int32Array([-2147483648]), u32: new Uint32Array([4294967295]),
+      f32: f32, f64: new Float64Array([Math.PI, -0]), b64: new BigInt64Array([-5n]), bu64: new BigUint64Array([18446744073709551615n]), dv: new DataView(rnd(16, 2).buffer),
+      sub: new Uint8Array(shared, 8, 16), ab: rnd(300, 3).buffer, blob: new Blob([rnd(5000, 4)], { type: "application/x-test" }), file: new File(["file body " + tag], "save.dat", { type: "text/plain", lastModified: 1690000000000 }),
+      emptyAb: new ArrayBuffer(0), emptyBlob: new Blob([]), str0: "" }, "everything");
+    kv.put("string value", 1); kv.put(2, "number value"); kv.put([1, 2], new Date(86400000)); kv.put(rnd(10, 5), ["array", "key", 3]); kv.put("binary key", rnd(8, 6).buffer); kv.put(null, "null value"); kv.put(-1.5, -1.5);
+    var inl = tx.objectStore("inline"); for (var j = 0; j < 30; j++) inl.put({ name: "item" + j, group: j % 3, tags: ["t" + (j % 4), "all"], payload: rnd(50, j) });
+    inl.put({ id: 500, name: "explicit id", group: 9, tags: [] });
+    var ck = tx.objectStore("compoundKey"); ck.put({ a: 1, b: "x", v: 1 }); ck.put({ a: 1, b: "y", v: 2 }); ck.put({ a: 2, b: "x", v: new Date(7) });
+    await new Promise(function (res, rej) { tx.oncomplete = res; tx.onerror = tx.onabort = function () { rej(tx.error); }; }); a.close();
+    // Shaped exactly like Emscripten/Unity IDBFS: this is where Unity games keep PlayerPrefs and save files.
+    var fs = await new Promise(function (res, rej) { var r = indexedDB.open("/idbfs", 21); r.onupgradeneeded = function () { var s = r.result.createObjectStore("FILE_DATA"); s.createIndex("timestamp", "timestamp", { unique: false }); }; r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); }; });
+    var t2 = fs.transaction("FILE_DATA", "readwrite"), fd = t2.objectStore("FILE_DATA");
+    fd.put({ timestamp: new Date(1700000001000), mode: 16893 }, "/idbfs/0f3a9c");
+    fd.put({ timestamp: new Date(1700000002000), mode: 33206, contents: rnd(180000, 11) }, "/idbfs/0f3a9c/PlayerPrefs");
+    fd.put({ timestamp: new Date(1700000003000), mode: 33206, contents: new Int8Array(rnd(4096, 12).buffer) }, "/idbfs/0f3a9c/save_" + tag + ".dat");
+    for (var q = 0; q < 1200; q++) fd.put({ timestamp: new Date(1700000100000 + q), mode: 33206, contents: rnd(64, q) }, "/idbfs/0f3a9c/chunks/" + q);
+    await new Promise(function (res, rej) { t2.oncomplete = res; t2.onerror = t2.onabort = function () { rej(t2.error); }; }); fs.close();
+    var e = await new Promise(function (res) { var r = indexedDB.open("no stores at all", 4); r.onsuccess = function () { res(r.result); }; }); e.close();
+    return true;
+  }
+  async function mutate() {       // simulates "kept playing after the save": changes, additions and deletions everywhere
+    localStorage.setItem("plain", "CHANGED"); localStorage.removeItem("k3"); localStorage.setItem("added later", "1");
+    var a = await rq(indexedDB.open("alpha")); var tx = a.transaction(["kv", "inline"], "readwrite"); tx.objectStore("kv").put("overwritten", "everything"); tx.objectStore("kv").delete(1); tx.objectStore("inline").put({ name: "new", group: 1, tags: [] });
+    await new Promise(function (res) { tx.oncomplete = res; }); a.close();
+    var n = await new Promise(function (res) { var r = indexedDB.open("created after save", 1); r.onupgradeneeded = function () { r.result.createObjectStore("s").put(1, 1); }; r.onsuccess = function () { res(r.result); }; }); n.close();
+    return true;
+  }
+  window.addEventListener("message", async function (ev) {
+    var m = ev.data; if (!m || m.type !== "seed") return;
+    try { var r;
+      if (m.cmd === "hold") { window.__held = await rq(indexedDB.open("alpha")); r = true; }
+      else if (m.cmd === "release") { if (window.__held) window.__held.close(); r = true; }
+      else r = m.cmd === "seed" ? await seed(m.tag) : m.cmd === "mutate" ? await mutate() : await describe(); ev.source.postMessage({ type: "seed:reply", id: m.id, result: r }, "*"); }
+    catch (e) { ev.source.postMessage({ type: "seed:reply", id: m.id, error: String(e && e.stack || e) }, "*"); }
+  });
+  parent.postMessage({ type: "seed:ready" }, "*");
+})();
+</script>

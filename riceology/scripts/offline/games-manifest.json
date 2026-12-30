@@ -1,0 +1,1920 @@
+{
+ "celeste": {
+  "name": "celeste classic",
+  "mb": 4.0,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "comic-reader": {
+  "name": "Comic reader",
+  "mb": 0.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "doom": {
+  "name": "doom",
+  "mb": 278.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "fnaf1": {
+  "name": "fnaf1",
+  "mb": 86.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "jumpking": {
+  "name": "jump king",
+  "mb": 37.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "emulator": {
+  "name": "Emulator",
+  "mb": 19.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "music-player": {
+  "name": "Music player",
+  "mb": 0.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "vex5": {
+  "name": "vex 5",
+  "mb": 17.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "eaglercraft": {
+  "name": "eaglercraft (minecraft 1.8)",
+  "mb": 35.8,
+  "net": "partial",
+  "rec": false,
+  "warn": ""
+ },
+ "tetris": {
+  "name": "tetris",
+  "mb": 0.1,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "templerun2": {
+  "name": "temple run 2",
+  "mb": 27.5,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "slope": {
+  "name": "slope",
+  "mb": 30.6,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "fnaf4": {
+  "name": "fnaf4",
+  "mb": 69.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "retrobowl": {
+  "name": "retro bowl",
+  "mb": 40.2,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "vex6": {
+  "name": "vex6",
+  "mb": 28.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "run3": {
+  "name": "run3",
+  "mb": 32.6,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "bitlife": {
+  "name": "bitlife",
+  "mb": 26.8,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "subway": {
+  "name": "subway surfers",
+  "mb": 70.7,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "vex7": {
+  "name": "vex7",
+  "mb": 39.2,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "portal2d": {
+  "name": "portal 2d",
+  "mb": 147.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "basketballstars": {
+  "name": "basketball stars",
+  "mb": 18.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "meatboy": {
+  "name": "meat boy",
+  "mb": 15.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bindingofissac": {
+  "name": "binding of issac",
+  "mb": 59.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "boxing-random": {
+  "name": "boxing random",
+  "mb": 6.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "n-gon": {
+  "name": "ngon",
+  "mb": 19.6,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "fridaynightfunkin": {
+  "name": "friday night funkin'",
+  "mb": 344.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "sm64": {
+  "name": "super mario 64",
+  "mb": 22.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "basketrandom": {
+  "name": "basket random",
+  "mb": 3.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "worldshardestgame": {
+  "name": "worlds hardest game",
+  "mb": 7.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "monkeymart": {
+  "name": "monkey mart",
+  "mb": 11.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "adarkroom": {
+  "name": "a dark room",
+  "mb": 7.9,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "crossyroad": {
+  "name": "crossy road",
+  "mb": 8.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bigtowertinysquare": {
+  "name": "big tower tiny square",
+  "mb": 8.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "ovo": {
+  "name": "ovo",
+  "mb": 53.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "cuttherope": {
+  "name": "cut the rope",
+  "mb": 37.2,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "doodle-jump": {
+  "name": "doodle jump",
+  "mb": 0.3,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "basketbros": {
+  "name": "basket bros",
+  "mb": 6.6,
+  "net": "online",
+  "rec": false,
+  "warn": ""
+ },
+ "rooftop-snipers": {
+  "name": "rooftop snipers",
+  "mb": 10.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "1-on-1-soccer": {
+  "name": "1 on 1 soccer",
+  "mb": 6.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "1-on-1-tennis": {
+  "name": "1 on 1 tennis",
+  "mb": 7.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "eaglercraft-1-12": {
+  "name": "eaglercraft 1.12",
+  "mb": 32.2,
+  "net": "partial",
+  "rec": false,
+  "warn": ""
+ },
+ "eaglercraft-1-12-wasm": {
+  "name": "eaglercraft 1.12 wasm",
+  "mb": 23.9,
+  "net": "partial",
+  "rec": false,
+  "warn": ""
+ },
+ "eaglercraft-1-5": {
+  "name": "eaglercraft 1.5 (extra build)",
+  "mb": 15.8,
+  "net": "partial",
+  "rec": false,
+  "warn": ""
+ },
+ "eaglercraft-1-8-archmc": {
+  "name": "eaglercraft 1.8 (archmc build)",
+  "mb": 17.6,
+  "net": "partial",
+  "rec": false,
+  "warn": ""
+ },
+ "eaglercraft-1-8-wasm": {
+  "name": "eaglercraft 1.8 wasm (extra build)",
+  "mb": 14.4,
+  "net": "partial",
+  "rec": true,
+  "warn": ""
+ },
+ "10-minutes-till-dawn": {
+  "name": "10 minutes till dawn",
+  "mb": 31.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "12-mini-battles": {
+  "name": "12 mini battles",
+  "mb": 11.2,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "1v1-lol": {
+  "name": "1v1.lol",
+  "mb": 36.8,
+  "net": "online",
+  "rec": false,
+  "warn": ""
+ },
+ "2048-cupcakes": {
+  "name": "2048 cupcakes",
+  "mb": 2.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "2048": {
+  "name": "2048",
+  "mb": 0.1,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "3d-flight-simulator": {
+  "name": "3D flight simulator",
+  "mb": 41.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "3d-free-kick": {
+  "name": "3D free kick",
+  "mb": 8.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "8-ball-classic": {
+  "name": "8 ball classic",
+  "mb": 8.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "agar-io-lite": {
+  "name": "agar io lite",
+  "mb": 0.1,
+  "net": "online",
+  "rec": false,
+  "warn": ""
+ },
+ "age-of-war-2": {
+  "name": "age of war 2",
+  "mb": 21.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "age-of-war": {
+  "name": "age of war",
+  "mb": 11.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "ages-of-conflict": {
+  "name": "ages of conflict",
+  "mb": 15.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "among-us": {
+  "name": "among us",
+  "mb": 7.5,
+  "net": "online",
+  "rec": false,
+  "warn": ""
+ },
+ "angry-birds-showdown": {
+  "name": "angry birds showdown",
+  "mb": 24.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "angry-birds-space": {
+  "name": "angry birds space",
+  "mb": 20.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "angry-birds": {
+  "name": "angry birds",
+  "mb": 13.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "awesome-tanks-2": {
+  "name": "awesome tanks 2",
+  "mb": 12.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "awesome-tanks": {
+  "name": "awesome tanks",
+  "mb": 9.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "backrooms": {
+  "name": "backrooms",
+  "mb": 23.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bacon-may-die": {
+  "name": "bacon may die",
+  "mb": 5.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bad-ice-cream-2": {
+  "name": "bad ice cream 2",
+  "mb": 4.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bad-ice-cream-3": {
+  "name": "bad ice cream 3",
+  "mb": 4.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bad-ice-cream": {
+  "name": "bad ice cream",
+  "mb": 8.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bad-piggies": {
+  "name": "bad piggies",
+  "mb": 9.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bank-robbery-2": {
+  "name": "bank robbery 2",
+  "mb": 37.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bank-robbery-3": {
+  "name": "bank robbery 3",
+  "mb": 39.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "baseball-bros": {
+  "name": "baseball bros",
+  "mb": 19.9,
+  "net": "online",
+  "rec": false,
+  "warn": ""
+ },
+ "basketball-legends": {
+  "name": "basketball legends",
+  "mb": 7.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "big-ice-tower-tiny-square": {
+  "name": "big ice tower tiny square",
+  "mb": 2.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "big-neon-tower-tiny-square": {
+  "name": "big neon tower tiny square",
+  "mb": 4.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "big-tower-tiny-square-2": {
+  "name": "big tower tiny square 2",
+  "mb": 5.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bit-planes": {
+  "name": "bit planes",
+  "mb": 0.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bloons-td-2": {
+  "name": "bloons TD 2",
+  "mb": 7.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bloons-td-3": {
+  "name": "bloons TD 3",
+  "mb": 8.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bloons-td-4": {
+  "name": "bloons TD 4",
+  "mb": 10.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bloons-td-5": {
+  "name": "bloons TD 5",
+  "mb": 20.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bloons-td": {
+  "name": "bloons TD",
+  "mb": 7.2,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "bloxorz": {
+  "name": "bloxorz",
+  "mb": 9.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "blumgi-racers": {
+  "name": "blumgi racers",
+  "mb": 4.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "blumgi-rocket": {
+  "name": "blumgi rocket",
+  "mb": 3.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bob-the-robber-2": {
+  "name": "bob the robber 2",
+  "mb": 11.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bob-the-robber-5": {
+  "name": "bob the robber 5",
+  "mb": 11.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "boxel-rebound": {
+  "name": "boxel rebound",
+  "mb": 2.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "breaking-the-bank": {
+  "name": "breaking the bank",
+  "mb": 10.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "bubble-shooter": {
+  "name": "bubble shooter",
+  "mb": 6.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "capybara-clicker": {
+  "name": "capybara clicker",
+  "mb": 12.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "car-drawing": {
+  "name": "car drawing",
+  "mb": 17.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "car-king-arena": {
+  "name": "car king arena",
+  "mb": 15.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "chess": {
+  "name": "chess",
+  "mb": 6.6,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "clash-of-vikings": {
+  "name": "clash of vikings",
+  "mb": 3.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "cleanup-io": {
+  "name": "cleanup io",
+  "mb": 17.1,
+  "net": "online",
+  "rec": false,
+  "warn": ""
+ },
+ "cluster-rush": {
+  "name": "cluster rush",
+  "mb": 15.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "cookie-clicker": {
+  "name": "cookie clicker",
+  "mb": 7.3,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "coreball": {
+  "name": "coreball",
+  "mb": 0.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "crazy-cars": {
+  "name": "crazy cars",
+  "mb": 13.2,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "crazy-cattle-3d": {
+  "name": "crazy cattle 3D",
+  "mb": 49.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "crazy-crash-landing": {
+  "name": "crazy crash landing",
+  "mb": 31.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "crazy-motorcycle": {
+  "name": "crazy motorcycle",
+  "mb": 15.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "cut-the-rope-2": {
+  "name": "cut the rope 2",
+  "mb": 26.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "cut-the-rope-holiday-gift": {
+  "name": "cut the rope holiday gift",
+  "mb": 10.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "cut-the-rope-time-travel": {
+  "name": "cut the rope time travel",
+  "mb": 28.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "deadly-descent": {
+  "name": "deadly descent",
+  "mb": 25.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "death-chase": {
+  "name": "death chase",
+  "mb": 31.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "death-run-3d": {
+  "name": "death run 3D",
+  "mb": 8.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "demolition-derby-crash-racing": {
+  "name": "demolition derby crash racing",
+  "mb": 27.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "draw-climber": {
+  "name": "draw climber",
+  "mb": 1.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "drift-boss": {
+  "name": "drift boss",
+  "mb": 8.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "drift-hunters-pro": {
+  "name": "drift hunters pro",
+  "mb": 54.2,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "drive-mad": {
+  "name": "drive mad",
+  "mb": 4.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "duck-life-2": {
+  "name": "duck life 2",
+  "mb": 9.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "duck-life-3": {
+  "name": "duck life 3",
+  "mb": 14.2,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "duck-life-4": {
+  "name": "duck life 4",
+  "mb": 17.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "duck-life-5": {
+  "name": "duck life 5",
+  "mb": 13.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "duck-life": {
+  "name": "duck life",
+  "mb": 8.2,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "ducklings-io": {
+  "name": "ducklings io",
+  "mb": 9.5,
+  "net": "online",
+  "rec": false,
+  "warn": ""
+ },
+ "eagle-ride": {
+  "name": "eagle ride",
+  "mb": 13.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "earn-to-die-2": {
+  "name": "earn to die 2",
+  "mb": 16.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "earn-to-die": {
+  "name": "earn to die",
+  "mb": 11.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "eggy-car": {
+  "name": "eggy car",
+  "mb": 6.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "escape-road-2": {
+  "name": "escape road 2",
+  "mb": 32.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "escape-road-3": {
+  "name": "escape road 3",
+  "mb": 39.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "escape-road": {
+  "name": "escape road",
+  "mb": 35.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "escaping-the-prison": {
+  "name": "escaping the prison",
+  "mb": 18.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "fireblob": {
+  "name": "fireblob",
+  "mb": 1.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "fireboy-and-watergirl-2": {
+  "name": "fireboy and watergirl 2",
+  "mb": 9.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "fireboy-and-watergirl-3": {
+  "name": "fireboy and watergirl 3",
+  "mb": 9.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "fireboy-and-watergirl-4": {
+  "name": "fireboy and watergirl 4",
+  "mb": 8.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "fireboy-and-watergirl": {
+  "name": "fireboy and watergirl",
+  "mb": 8.9,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "flappy-bird": {
+  "name": "flappy bird",
+  "mb": 4.1,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "fleeing-the-complex": {
+  "name": "fleeing the complex",
+  "mb": 47.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "fnaf-2": {
+  "name": "fnaf 2",
+  "mb": 25.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "fnaf-3": {
+  "name": "fnaf 3",
+  "mb": 25.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "fnaf-sister-location": {
+  "name": "fnaf sister location",
+  "mb": 55.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "football-bros": {
+  "name": "football bros",
+  "mb": 16.1,
+  "net": "online",
+  "rec": false,
+  "warn": ""
+ },
+ "football-legends": {
+  "name": "football legends",
+  "mb": 3.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "fruit-ninja": {
+  "name": "fruit ninja",
+  "mb": 8.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "funny-battle-2": {
+  "name": "funny battle 2",
+  "mb": 14.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "funny-battle": {
+  "name": "funny battle",
+  "mb": 10.2,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "funny-mad-racing": {
+  "name": "funny mad racing",
+  "mb": 53.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "funny-shooter-2": {
+  "name": "funny shooter 2",
+  "mb": 44.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "geometry-dash-lite": {
+  "name": "geometry dash lite",
+  "mb": 54.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "geometry-dash": {
+  "name": "geometry dash",
+  "mb": 12.8,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "get-on-top": {
+  "name": "get on top",
+  "mb": 1.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "getaway-shootout": {
+  "name": "getaway shootout",
+  "mb": 8.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "gladi-hoppers": {
+  "name": "gladi hoppers",
+  "mb": 35.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "google-baseball": {
+  "name": "google baseball",
+  "mb": 2.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "granny-2": {
+  "name": "granny 2",
+  "mb": 56.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "granny": {
+  "name": "granny",
+  "mb": 55.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "guess-their-answer": {
+  "name": "guess their answer",
+  "mb": 13.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "happy-wheels": {
+  "name": "happy wheels",
+  "mb": 12.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "helix-jump": {
+  "name": "helix jump",
+  "mb": 10.0,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "highway-traffic": {
+  "name": "highway traffic",
+  "mb": 35.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "hill-climb-racing-lite": {
+  "name": "hill climb racing lite",
+  "mb": 8.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "hole-io": {
+  "name": "hole io",
+  "mb": 23.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "house-of-hazards": {
+  "name": "house of hazards",
+  "mb": 16.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "idle-breakout": {
+  "name": "idle breakout",
+  "mb": 2.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "infiltrating-the-airship": {
+  "name": "infiltrating the airship",
+  "mb": 44.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "jetpack-joyride": {
+  "name": "jetpack joyride",
+  "mb": 21.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "johnny-trigger": {
+  "name": "johnny trigger",
+  "mb": 1.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "karate-bros": {
+  "name": "karate bros",
+  "mb": 10.2,
+  "net": "online",
+  "rec": false,
+  "warn": ""
+ },
+ "melon-playground": {
+  "name": "melon playground",
+  "mb": 20.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "merge-round-racers": {
+  "name": "merge round racers",
+  "mb": 4.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "minesweeper": {
+  "name": "minesweeper",
+  "mb": 1.2,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "moto-x3m-2": {
+  "name": "moto x3m 2",
+  "mb": 9.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "moto-x3m-3": {
+  "name": "moto x3m 3",
+  "mb": 10.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "moto-x3m-pool-party": {
+  "name": "moto x3m pool party",
+  "mb": 4.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "moto-x3m-spooky-land": {
+  "name": "moto x3m spooky land",
+  "mb": 5.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "moto-x3m-winter": {
+  "name": "moto x3m winter",
+  "mb": 7.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "moto-x3m": {
+  "name": "moto x3m",
+  "mb": 11.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "murder": {
+  "name": "murder",
+  "mb": 15.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "noob-miner": {
+  "name": "noob miner",
+  "mb": 2.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "ovo-2": {
+  "name": "ovo 2",
+  "mb": 2.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "pac-man": {
+  "name": "pac man",
+  "mb": 3.2,
+  "net": "offline",
+  "rec": true,
+  "warn": ""
+ },
+ "papas-bakeria": {
+  "name": "papas bakeria",
+  "mb": 24.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "papas-burgeria": {
+  "name": "papas burgeria",
+  "mb": 11.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "papas-cheeseria": {
+  "name": "papas cheeseria",
+  "mb": 22.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "papas-cupcakeria": {
+  "name": "papas cupcakeria",
+  "mb": 17.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "papas-donuteria": {
+  "name": "papas donuteria",
+  "mb": 22.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "papas-freezeria": {
+  "name": "papas freezeria",
+  "mb": 13.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "papas-hot-doggeria": {
+  "name": "papas hot doggeria",
+  "mb": 17.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "papas-pancakeria": {
+  "name": "papas pancakeria",
+  "mb": 14.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "papas-pastaria": {
+  "name": "papas pastaria",
+  "mb": 20.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "papas-pizzeria": {
+  "name": "papas pizzeria",
+  "mb": 10.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "papas-scooperia": {
+  "name": "papas scooperia",
+  "mb": 32.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "papas-sushiria": {
+  "name": "papas sushiria",
+  "mb": 26.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "papas-taco-mia": {
+  "name": "papas taco mia",
+  "mb": 13.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "papas-wingeria": {
+  "name": "papas wingeria",
+  "mb": 16.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "paper-io-2": {
+  "name": "paper io 2",
+  "mb": 0.6,
+  "net": "online",
+  "rec": false,
+  "warn": ""
+ },
+ "parking-fury-2": {
+  "name": "parking fury 2",
+  "mb": 8.2,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "parking-fury-3": {
+  "name": "parking fury 3",
+  "mb": 8.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "parking-fury": {
+  "name": "parking fury",
+  "mb": 6.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "ping-pong-chaos": {
+  "name": "ping pong chaos",
+  "mb": 10.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "pixel-speedrun": {
+  "name": "pixel speedrun",
+  "mb": 1.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "plants-vs-zombies": {
+  "name": "plants vs zombies",
+  "mb": 20.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "polytrack": {
+  "name": "polytrack",
+  "mb": 9.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "poor-bunny": {
+  "name": "poor bunny",
+  "mb": 5.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "ragdoll-archers": {
+  "name": "ragdoll archers",
+  "mb": 9.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "ragdoll-hit": {
+  "name": "ragdoll hit",
+  "mb": 18.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "ragdoll-soccer": {
+  "name": "ragdoll soccer",
+  "mb": 21.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "retro-bowl-college": {
+  "name": "retro bowl college",
+  "mb": 7.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "retro-highway": {
+  "name": "retro highway",
+  "mb": 4.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "retro-ping-pong": {
+  "name": "retro ping pong",
+  "mb": 3.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "rocket-soccer-derby": {
+  "name": "rocket soccer derby",
+  "mb": 36.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "rooftop-run": {
+  "name": "rooftop run",
+  "mb": 28.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "rooftop-snipers-2": {
+  "name": "rooftop snipers 2",
+  "mb": 13.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "run-2": {
+  "name": "run 2",
+  "mb": 7.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "run": {
+  "name": "run",
+  "mb": 8.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "slope-2-player": {
+  "name": "slope 2 player",
+  "mb": 9.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "slope-3": {
+  "name": "slope 3",
+  "mb": 32.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "snow-rider": {
+  "name": "snow rider",
+  "mb": 18.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "soccer-bros": {
+  "name": "soccer bros",
+  "mb": 11.9,
+  "net": "online",
+  "rec": false,
+  "warn": ""
+ },
+ "soccer-random": {
+  "name": "soccer random",
+  "mb": 2.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "spacebar-clicker": {
+  "name": "spacebar clicker",
+  "mb": 0.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "stealing-the-diamond": {
+  "name": "stealing the diamond",
+  "mb": 25.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "stick-archers-battle": {
+  "name": "stick archers battle",
+  "mb": 4.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "stick-fighter": {
+  "name": "stick fighter",
+  "mb": 5.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "stick-merge": {
+  "name": "stick merge",
+  "mb": 7.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "stickman-hook": {
+  "name": "stickman hook",
+  "mb": 4.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "subway-surfers-beijing": {
+  "name": "subway surfers beijing",
+  "mb": 35.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "subway-surfers-havana": {
+  "name": "subway surfers havana",
+  "mb": 33.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "subway-surfers-san-francisco": {
+  "name": "subway surfers san francisco",
+  "mb": 33.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "tag": {
+  "name": "tag",
+  "mb": 4.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "territorial-io": {
+  "name": "territorial io",
+  "mb": 1.3,
+  "net": "online",
+  "rec": false,
+  "warn": ""
+ },
+ "time-shooter-2": {
+  "name": "time shooter 2",
+  "mb": 12.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "time-shooter-3": {
+  "name": "time shooter 3",
+  "mb": 11.2,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "tiny-fishing": {
+  "name": "tiny fishing",
+  "mb": 2.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "vex-4": {
+  "name": "vex 4",
+  "mb": 13.2,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "vex-8": {
+  "name": "vex 8",
+  "mb": 16.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "vex-x3m-2": {
+  "name": "vex x3m 2",
+  "mb": 12.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "vex-x3m": {
+  "name": "vex x3m",
+  "mb": 9.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "volley-random": {
+  "name": "volley random",
+  "mb": 3.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "war-the-knights": {
+  "name": "war the knights",
+  "mb": 29.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wordle-unlimited": {
+  "name": "wordle unlimited",
+  "mb": 0.2,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "worlds-hardest-game-2": {
+  "name": "worlds hardest game 2",
+  "mb": 9.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "worlds-hardest-game-3": {
+  "name": "worlds hardest game 3",
+  "mb": 8.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wrestle-bros": {
+  "name": "wrestle bros",
+  "mb": 11.1,
+  "net": "online",
+  "rec": false,
+  "warn": ""
+ },
+ "yohoho-io": {
+  "name": "yohoho io",
+  "mb": 8.1,
+  "net": "online",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-superflight": {
+  "name": "Superflight",
+  "mb": 29.0,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-papers-please": {
+  "name": "Papers, Please",
+  "mb": 32.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-boil-noodles": {
+  "name": "Boil Noodles at Night",
+  "mb": 41.4,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-baldis-birthday-bash": {
+  "name": "Baldi's Basics Birthday Bash",
+  "mb": 57.9,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-message-from-deep-space": {
+  "name": "The Message From Deep Space",
+  "mb": 82.2,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-happy-room": {
+  "name": "Happy Room",
+  "mb": 108.2,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-helltaker": {
+  "name": "Helltaker",
+  "mb": 128.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-miside": {
+  "name": "MiSide",
+  "mb": 143.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-ages-of-conflict": {
+  "name": "Ages of Conflict",
+  "mb": 161.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-beatblock": {
+  "name": "Beatblock",
+  "mb": 163.7,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-cheese-rolling": {
+  "name": "Cheese Rolling",
+  "mb": 164.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-while-true-learn": {
+  "name": "While True: Learn()",
+  "mb": 205.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-man-from-the-window-2": {
+  "name": "The Man From The Window 2",
+  "mb": 222.6,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-dude-stop": {
+  "name": "Dude, Stop",
+  "mb": 224.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-toasterball": {
+  "name": "Toasterball",
+  "mb": 260.3,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-there-is-no-game-wd": {
+  "name": "There Is No Game: Wrong Dimension",
+  "mb": 292.1,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-plague-inc": {
+  "name": "Plague Inc",
+  "mb": 432.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-granny-3": {
+  "name": "Granny 3",
+  "mb": 399.9,
+  "net": "big",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-fez": {
+  "name": "Fez",
+  "mb": 411.7,
+  "net": "big",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-rimworld": {
+  "name": "Rimworld",
+  "mb": 435.5,
+  "net": "big",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-brotato-paws": {
+  "name": "Brotato: Paws n' Claws",
+  "mb": 143.8,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-bendy": {
+  "name": "Bendy and the Ink Machine",
+  "mb": 605.9,
+  "net": "big",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-crashout-crew": {
+  "name": "Crashout Crew",
+  "mb": 589.2,
+  "net": "big",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-gta3": {
+  "name": "GTA 3",
+  "mb": 736.4,
+  "net": "big",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-lobotomy-corp": {
+  "name": "Lobotomy Corporation",
+  "mb": 1161.8,
+  "net": "big",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-cuphead": {
+  "name": "Cuphead",
+  "mb": 1295.1,
+  "net": "big",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-bloons-td6": {
+  "name": "Bloons TD 6",
+  "mb": 1386.9,
+  "net": "big",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-oneshot": {
+  "name": "One Shot: World Machine Edition",
+  "mb": 1473.3,
+  "net": "big",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-inscryption": {
+  "name": "Inscryption",
+  "mb": 1614.7,
+  "net": "big",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-stanley-parable": {
+  "name": "The Stanley Parable: Ultra Deluxe",
+  "mb": 4496.8,
+  "net": "big",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-mouthwashing": {
+  "name": "Mouthwashing",
+  "mb": 2381.3,
+  "net": "big",
+  "rec": false,
+  "warn": ""
+ },
+ "wr-pdta3d": {
+  "name": "Please, Don't Touch Anything 3D",
+  "mb": 269.5,
+  "net": "offline",
+  "rec": false,
+  "warn": ""
+ }
+}
