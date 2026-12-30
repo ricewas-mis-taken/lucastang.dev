@@ -1,0 +1,1 @@
+# One download ID per line (the code in the zip name, e.g. AAWFDC). Then run upload_offline.py.

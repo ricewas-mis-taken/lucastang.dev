@@ -1,0 +1,76 @@
+<!doctype html><meta charset="utf-8"><title>vault engine test</title>
+<style>body{font:14px/1.5 ui-monospace,monospace;background:#000;color:#eee;padding:16px}.p{color:#7fd67f}.f{color:#ff7b7b;font-weight:700}iframe{width:1px;height:1px;border:0;opacity:0}</style>
+<h3>Riceology save vault: engine test</h3><pre id="out"></pre>
+<script>
+(async function () {
+  var PORT = location.port, out = document.getElementById("out"), R = window.__results = { pass: 0, fail: 0, lines: [], done: false };
+  function log(ok, msg) { R[ok ? "pass" : "fail"]++; R.lines.push((ok ? "PASS " : "FAIL ") + msg); var s = document.createElement("div"); s.className = ok ? "p" : "f"; s.textContent = (ok ? "PASS " : "FAIL ") + msg; out.append(s); }
+  var n = 0, waiters = {};
+  window.addEventListener("message", function (ev) { var m = ev.data; if (m && m.id && waiters[m.id]) { var w = waiters[m.id]; delete waiters[m.id]; m.error ? w.rej(new Error(m.error)) : w.res(m.result); } });
+  function frame(url, readyType) { return new Promise(function (res) { var f = document.createElement("iframe"); function on(ev) { if (ev.source === f.contentWindow && ev.data && ev.data.type === readyType) { removeEventListener("message", on); res(f); } } addEventListener("message", on); f.src = url; document.body.append(f); }); }
+  function call(f, type, body) { return new Promise(function (res, rej) { var id = "c" + (++n); waiters[id] = { res: res, rej: rej }; body.type = type; body.id = id; f.contentWindow.postMessage(body, "*"); setTimeout(function () { if (waiters[id]) { delete waiters[id]; rej(new Error("timeout: " + body.cmd)); } }, 60000); }); }
+  function origin(name) { return "http://" + name + "-rice.localhost:" + PORT; }
+  try {
+    var o1 = origin("vt1"), o2 = origin("vt2");
+    var seed1 = await frame(o1 + "/__test/seed.html", "seed:ready"), vault1 = await frame(o1 + "/_shared/rice-vault.html", "rice-vault:ready");
+    var seed2 = await frame(o2 + "/__test/seed.html", "seed:ready"), vault2 = await frame(o2 + "/_shared/rice-vault.html", "rice-vault:ready");
+    var S = function (f, cmd, tag) { return call(f, "seed", { cmd: cmd, tag: tag }); }, V = function (f, cmd, dump) { return call(f, "rice-vault", { cmd: cmd, dump: dump }); };
+
+    var w = await V(vault1, "wipe"); await V(vault2, "wipe");
+    var d0 = await S(seed1, "describe");
+    log(w.ok && d0.counts.ls === 0 && d0.counts.dbs === 0, "wipe leaves the origin empty (independent check: " + JSON.stringify(d0.counts) + ")");
+
+    await S(seed1, "seed", "A");
+    var D1 = await S(seed1, "describe");
+    log(D1.counts.ls >= 46 && D1.counts.dbs === 3 && D1.counts.records > 1240, "seeded a hard dataset: " + JSON.stringify(D1.counts) + ", cookies visible: " + D1.cookies);
+
+    var t0 = performance.now(), dumpA = await V(vault1, "dump"), tDump = Math.round(performance.now() - t0);
+    log(dumpA.problems.length === 0, "dump reports no problems" + (dumpA.problems.length ? ": " + dumpA.problems.join("; ") : ""));
+    log(dumpA.stats.lsKeys === D1.counts.ls && dumpA.stats.dbs === D1.counts.dbs && dumpA.stats.records === D1.counts.records, "dump saw everything the independent reader saw: " + JSON.stringify(dumpA.stats) + " in " + tDump + " ms");
+    log(dumpA.ls["assigned as property"] === "set without setItem", "captures localStorage written by property assignment (old engine missed these)");
+    var dumpA2 = await V(vault1, "dump"); log(dumpA2.fp === dumpA.fp && /^[0-9a-f]{64}$/.test(dumpA.fp), "fingerprint is stable across two dumps of unchanged storage");
+
+    await S(seed1, "mutate"); var Dm = await S(seed1, "describe");
+    log(Dm.digest !== D1.digest, "after more 'play' the storage really is different");
+    var dumpM = await V(vault1, "dump"); log(dumpM.fp !== dumpA.fp, "fingerprint changes when storage changes");
+
+    t0 = performance.now(); var r1 = await V(vault1, "restore", dumpA), tRes = Math.round(performance.now() - t0);
+    log(r1.ok && r1.verified, "restore over CHANGED storage reports ok + verified in " + tRes + " ms" + (r1.problems.length ? " problems: " + r1.problems.join("; ") : ""));
+    var D2 = await S(seed1, "describe"); log(D2.digest === D1.digest, "independent reader: storage is byte-identical to the save point (changes, additions and deletions all undone)");
+
+    await V(vault1, "wipe"); var De = await S(seed1, "describe"); log(De.counts.ls === 0 && De.counts.dbs === 0, "wiped again (fresh browser simulation)");
+    var r2 = await V(vault1, "restore", dumpA); var D3 = await S(seed1, "describe");
+    log(r2.ok && D3.digest === D1.digest, "restore into an EMPTY origin is byte-identical too");
+
+    var r3 = await V(vault2, "restore", dumpA); var D4 = await S(seed2, "describe");
+    log(r3.ok && D4.digest === D1.digest, "restore into a DIFFERENT origin (another device/host) is byte-identical");
+
+    // tamper: flip one byte deep inside a binary record but keep the old fingerprint
+    var bad = structuredClone(dumpA), flipped = false;
+    (function walk(v) { if (flipped) return; if (v instanceof Uint8Array && v.length > 1000) { v[500] ^= 255; flipped = true; return; } if (v && typeof v === "object") for (var k in v) walk(v[k]); })(bad.idb);
+    var before4 = await S(seed2, "describe"), r4 = await V(vault2, "restore", bad), after4 = await S(seed2, "describe");
+    log(flipped && !r4.ok && !r4.verified && before4.digest === after4.digest, "a save with one corrupted byte is REJECTED and the existing data is left untouched (" + (r4.problems[0] || "") + ")");
+    var r5 = await V(vault2, "restore", { hello: 1, v: 3 }).then(function (r) { return r; }, function (e) { return { ok: false, problems: [e.message] }; });
+    log(!r5.ok, "garbage input is rejected, not applied (" + (r5.problems[0] || "") + ")");
+
+    // database held open elsewhere: must be reported, never silently skipped
+    await V(vault1, "restore", dumpA); await S(seed1, "hold");
+    var r6 = await V(vault1, "restore", dumpA); log(!r6.ok && /open in another window|in use/.test(r6.problems.join(" ")), "restore while the game holds its database open FAILS LOUDLY: " + (r6.problems[0] || "(no message)"));
+    await S(seed1, "release"); var r7 = await V(vault1, "restore", dumpA); var D5 = await S(seed1, "describe"); log(r7.ok && D5.digest === D1.digest, "after the other window lets go, restore works again and is identical");
+
+    // old (v1) save format still loads
+    var v1 = { ls: { old: "save", level: "9" }, idb: [{ name: "legacy", version: 2, stores: [{ name: "s", keyPath: null, autoIncrement: false, indexes: [], entries: [{ key: "a", value: { t: new Date(99), b: new Uint8Array([9, 8, 7]) } }, { key: 2, value: "two" }] }] }] };
+    await V(vault2, "wipe"); var r8 = await V(vault2, "restore", v1); var D6 = await S(seed2, "describe");
+    log(r8.ok && D6.counts.ls === 2 && D6.counts.dbs === 1 && D6.counts.records === 2, "an old-format (v1) save restores and verifies: " + JSON.stringify(D6.counts));
+
+    // through a JSON + binary pool round trip, like the launcher's export text
+    function pack(v, pool) { if (v instanceof Uint8Array) { pool.push(v); return { __b: pool.length - 1 }; } if (Array.isArray(v)) return v.map(function (x) { return pack(x, pool); }); if (v && typeof v === "object") { var o = {}; for (var k in v) o[k] = pack(v[k], pool); return o; } return v; }
+    function unpack(v, pool) { if (v && typeof v === "object") { if ("__b" in v) return pool[v.__b]; if (Array.isArray(v)) return v.map(function (x) { return unpack(x, pool); }); var o = {}; for (var k in v) o[k] = unpack(v[k], pool); return o; } return v; }
+    var pool = [], text = JSON.stringify(pack(dumpA, pool)), back = unpack(JSON.parse(text), pool.map(function (u) { var big = new Uint8Array(u.length + 10); big.set(u, 5); return big.subarray(5, 5 + u.length); }));
+    await V(vault2, "wipe"); var r9 = await V(vault2, "restore", back); var D7 = await S(seed2, "describe");
+    log(r9.ok && D7.digest === D1.digest, "survives being turned into text and back (export/import path), still byte-identical");
+    await V(vault1, "wipe"); await V(vault2, "wipe");
+  } catch (e) { log(false, "test crashed: " + (e && e.stack || e)); }
+  R.done = true; var s = document.createElement("h3"); s.textContent = R.pass + " passed, " + R.fail + " failed"; out.append(s);
+})();
+</script>

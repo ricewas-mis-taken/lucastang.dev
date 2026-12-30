@@ -1,0 +1,127 @@
+<!doctype html><meta charset="utf-8"><title>Riceology game validation</title>
+<style>
+body{margin:0;background:#111;color:#eee;font:12px/1.4 ui-monospace,monospace}
+#bar{padding:6px 10px;position:sticky;top:0;background:#000;z-index:5;border-bottom:1px solid #444}
+#grid{display:grid;gap:6px;padding:6px}
+.cell{position:relative;background:#000;border:1px solid #555;overflow:hidden}
+.cell iframe{border:0;width:960px;height:600px;transform-origin:0 0;background:#000}
+.cell .tag{position:absolute;left:0;bottom:0;background:rgba(0,0,0,.85);color:#fff;padding:1px 6px;font-size:11px;z-index:2;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.util{position:absolute;width:1px;height:1px;opacity:0;border:0}
+</style>
+<div id="bar">starting…</div><div id="grid"></div>
+<script src="/__test/timers.js"></script>
+<script>
+/* Validation harness (test only; served by scripts/dev-server.py).
+   ?mode=full     boot -> scripted play -> save -> wipe -> verified restore -> reboot -> compare   (default)
+   ?mode=gallery  just boot + a little play, many at once, for looking at screenshots
+   &only=a,b,c    restrict to these slugs      &from=0&count=20   slice of the list
+   &conc=3        games in parallel            &run=name          results file name (scripts/tests/results/name.jsonl)
+   &rounds=6      scripted play rounds         &cols=4            grid columns */
+(async function () {
+  var Q = new URLSearchParams(location.search), PORT = location.port, MODE = Q.get("mode") || "full", RUN = Q.get("run") || "run", CONC = +(Q.get("conc") || 3), ROUNDS = +(Q.get("rounds") || 6), COLS = +(Q.get("cols") || 3);
+  var bar = document.getElementById("bar"), grid = document.getElementById("grid");
+  grid.style.gridTemplateColumns = "repeat(" + COLS + ",1fr)";
+  var all = await (await fetch("/__test/games.json")).json();
+  var only = (Q.get("only") || "").split(",").filter(Boolean);
+  var list = only.length ? only.map(function (s) { return all.find(function (g) { return g.slug === s; }); }).filter(Boolean) : all.slice(+(Q.get("from") || 0), +(Q.get("from") || 0) + +(Q.get("count") || 9999));
+  var S = window.__run = { total: list.length, done: 0, results: [], finished: false, active: {} };
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var seq = 0, waiters = {};
+  addEventListener("message", function (ev) {
+    var m = ev.data; if (!m) return;
+    if (m.id && waiters[m.id]) { var w = waiters[m.id]; delete waiters[m.id]; m.error ? w.rej(new Error(m.error)) : w.res(m.result); return; }
+    for (var k in waiters) { var x = waiters[k]; if (x.ready && x.frame.contentWindow === ev.source && m.type === x.ready) { delete waiters[k]; x.res(true); } }
+  });
+  function waitReady(frame, type, ms) { return new Promise(function (res) { var id = "w" + (++seq); waiters[id] = { ready: type, frame: frame, res: res, rej: res }; setTimeout(function () { if (waiters[id]) { delete waiters[id]; res(false); } }, ms); }); }
+  function call(frame, type, body, ms) { return new Promise(function (res, rej) { var id = "c" + (++seq); waiters[id] = { res: res, rej: rej }; frame.contentWindow.postMessage(Object.assign({ type: type, id: id }, body), "*"); setTimeout(function () { if (waiters[id]) { delete waiters[id]; rej(new Error("timeout " + (body.cmd || ""))); } }, ms || 30000); }); }
+  async function vault(origin, cmd, dump) {
+    var f = document.createElement("iframe"); f.className = "util"; var rd = waitReady(f, "rice-vault:ready", 15000); f.src = origin + "/_shared/rice-vault.html"; document.body.append(f);
+    try { if (!(await rd)) throw new Error("vault page did not load"); return await call(f, "rice-vault", { cmd: cmd, dump: dump }, 90000); } finally { f.remove(); }
+  }
+  function cellFor(g) {
+    var c = document.createElement("div"); c.className = "cell"; var w = (innerWidth - 6 * (COLS + 1)) / COLS, sc = w / 960; c.style.height = Math.round(600 * sc) + "px";
+    var tag = document.createElement("div"); tag.className = "tag"; tag.textContent = g.slug; c.append(tag); grid.append(c);
+    return { el: c, tag: tag, scale: sc, say: function (t) { tag.textContent = g.slug + " · " + t; } };
+  }
+  async function boot(g, cell, origin) {
+    var f = document.createElement("iframe"); f.style.transform = "scale(" + cell.scale + ")"; f.allow = "autoplay; fullscreen; gamepad"; cell.el.prepend(f);
+    var rd = waitReady(f, "rt:ready", 60000); f.src = origin + "/" + g.url + (g.url.indexOf("?") < 0 ? "?" : "&") + "token=local";
+    var ready = await rd, info = null, alive = false, t0 = Date.now(), lastRaf = -1;
+    if (ready) {
+      for (var i = 0; i < 22 && Date.now() - t0 < 40000; i++) {                       // up to ~35-40 s for the game to show signs of life
+        await sleep(1500); if (cell.aborted) throw new Error("aborted");
+        try { info = await call(f, "rt", { cmd: "info" }, 4000); } catch (e) { continue; }
+        var raf = info.raf + info.kids.reduce(function (a, k) { return a + (k.raf || 0); }, 0), has = info.canvases > 0 || info.ruffle || info.kids.some(function (k) { return k.canvases > 0 || k.ruffle; });
+        if (has && lastRaf >= 0 && raf > lastRaf + 5) { alive = true; if (i >= 3) break; }
+        if (!has && i >= 4 && info.state === "complete" && info.text.length > 30) { alive = true; break; }      // plain-HTML games have no canvas
+        lastRaf = raf;
+      }
+    }
+    return { frame: f, ready: ready, info: info, alive: alive, ms: Date.now() - t0 };
+  }
+  function brief(i) { if (!i) return null; var k = i.kids || []; return { stage: i.stage, size: i.stageSize, canvases: i.canvases + k.reduce(function (a, x) { return a + x.canvases; }, 0), ruffle: i.ruffle || k.some(function (x) { return x.ruffle; }), unity: i.unity || k.some(function (x) { return x.unity; }), raf: i.raf + k.reduce(function (a, x) { return a + x.raf; }, 0), bar: i.bar, muted: i.muted && k.every(function (x) { return x.muted; }),
+    panic: i.panic || (k.find(function (x) { return x.panic; }) || {}).panic || "", errors: i.errors.concat.apply(i.errors, k.map(function (x) { return x.errors; })).slice(0, 8), netfail: i.netfail.concat.apply(i.netfail, k.map(function (x) { return x.netfail; })).slice(0, 8), text: i.text.slice(0, 80), kids: k.length }; }
+  function sig(v) { if (v instanceof Uint8Array) { var h = 2166136261; for (var i = 0; i < v.length; i++) h = Math.imul(h ^ v[i], 16777619) >>> 0; return "b" + v.length + ":" + h; } if (Array.isArray(v)) return "[" + v.map(sig).join(",") + "]"; if (v && typeof v === "object") return "{" + Object.keys(v).sort().map(function (k) { return k + ":" + sig(v[k]); }).join(",") + "}"; return JSON.stringify(v); }
+  function flat(d) { var m = {}; Object.keys(d.ls).forEach(function (k) { m["ls\u0001" + k] = d.ls[k]; }); d.idb.forEach(function (db) { db.stores.forEach(function (s) { s.entries.forEach(function (e) { m["idb\u0001" + db.name + "\u0001" + s.name + "\u0001" + sig(e[0])] = sig(e[1]); }); }); }); return m; }
+  async function post(r) { S.results.push(r); try { await fetch("/__test/result/" + RUN, { method: "POST", body: JSON.stringify(r) }); } catch (e) {} }
+
+  async function testGame(g, ctl) {
+    var origin = "http://" + g.slug + "-rice.localhost:" + PORT, cell = cellFor(g), R = { slug: g.slug, url: g.url, mode: MODE, at: new Date().toISOString() };
+    if (ctl) ctl.cell = cell;
+    var step = function (t) { if (cell.aborted) throw new Error("aborted"); cell.say(t); R.lastStep = t; };
+    S.active[g.slug] = 1;
+    try {
+      if (MODE === "full") { cell.say("clean"); var w0 = await vault(origin, "wipe"); R.cleanStart = w0.ok; }
+      step("booting"); var b = await boot(g, cell, origin);
+      R.ready = b.ready; R.alive = b.alive; R.bootMs = b.ms; R.boot = brief(b.info);
+      if (!b.ready) { R.verdict = "NOLOAD"; return R; }
+      step("playing");
+      for (var r = 0; r < (MODE === "gallery" ? 2 : ROUNDS); r++) { if (cell.aborted) throw new Error("aborted"); try { await call(b.frame, "rt", { cmd: "play", round: r }, 8000); } catch (e) {} await sleep(900); }
+      if (MODE === "gallery") { try { R.after = brief(await call(b.frame, "rt", { cmd: "info" }, 8000)); } catch (e) {} R.verdict = b.alive ? "SHOWN" : "QUIET"; cell.say(R.verdict + (R.after && R.after.errors.length ? " · " + R.after.errors.length + " err" : "")); return R; }
+      await sleep(1500);
+      try { R.afterPlay = brief(await call(b.frame, "rt", { cmd: "info" }, 8000)); } catch (e) { R.afterPlay = null; R.hungAfterPlay = true; }
+      step("saving"); var A; try { A = await vault(origin, "dump"); } catch (e) { R.dumpNeededGameClosed = true; b.frame.remove(); for (var tr = 0; tr < 4 && !A; tr++) { await sleep(5000); try { A = await vault(origin, "dump"); } catch (e2) { if (tr === 3) throw e2; } } }   // a few games hog the browser so hard their save page cannot load beside them        // exactly how the launcher's backup reads a game: from the vault page, while the game runs
+      R.save = { stats: A.stats, problems: A.problems, extra: A.extra, lsKeys: Object.keys(A.ls).slice(0, 25), dbs: A.idb.map(function (x) { return x.name + " [" + x.stores.map(function (s) { return s.name + "=" + s.entries.length; }).join(",") + "]"; }) };
+      b.frame.remove(); await sleep(400);
+      var has = A.stats.lsKeys + A.stats.records > 0;
+      if (!has) { R.verdict = b.alive ? "BOOTS-NODATA" : "QUIET-NODATA"; cell.say(R.verdict); return R; }
+      // CONTROL: an ordinary reload with nothing wiped. Whatever the game itself rewrites or deletes at start-up shows up here,
+      // so the restore below is judged against "what a normal reload does", not against a frozen copy.
+      step("control reload"); var bc = await boot(g, cell, origin), ctl = { changed: {}, missing: {} };
+      if (bc.ready) { await sleep(5000); try { var C = await vault(origin, "dump"), fa0 = flat(A), fc = flat(C); Object.keys(fa0).forEach(function (k) { if (!(k in fc)) ctl.missing[k] = 1; else if (fc[k] !== fa0[k]) ctl.changed[k] = 1; }); } catch (e) { R.controlError = e.message; } bc.frame.remove(); await sleep(400); }
+      R.control = { ready: bc.ready, changed: Object.keys(ctl.changed).length, missing: Object.keys(ctl.missing).length };
+      step("wipe+restore"); var w = await vault(origin, "wipe"); R.wiped = w.ok;
+      var rr = await vault(origin, "restore", A); R.restore = { ok: rr.ok, verified: rr.verified, problems: rr.problems, warnings: rr.warnings };
+      if (!rr.ok) { R.verdict = "RESTORE-FAILED"; cell.say(R.verdict); return R; }
+      step("rebooting"); var b2 = await boot(g, cell, origin); R.reboot = { ready: b2.ready, alive: b2.alive, ms: b2.ms, info: brief(b2.info) };
+      if (b2.ready) {
+        await sleep(5000);
+        try { var B = await vault(origin, "dump"); var fa = flat(A), fb = flat(B), same = 0, changed = [], missing = [];
+          Object.keys(fa).forEach(function (k) { if (!(k in fb)) missing.push(k); else if (fb[k] === fa[k]) same++; else changed.push(k); });
+          var unexpMissing = missing.filter(function (k) { return !ctl.missing[k]; }), unexpChanged = changed.filter(function (k) { return !ctl.changed[k] && !ctl.missing[k]; });
+          R.unexpected = { missing: unexpMissing.length, changed: unexpChanged.length, keys: unexpMissing.concat(unexpChanged).slice(0, 8).map(function (k) { return k.split("\u0001").slice(1).join("/").slice(0, 90); }) };
+          R.kept = { total: Object.keys(fa).length, same: same, changed: changed.length, missing: missing.length, added: Object.keys(fb).length - Object.keys(fa).length + missing.length, changedKeys: changed.slice(0, 8).map(function (k) { return k.split("\u0001").slice(1).join("/").slice(0, 70); }), missingKeys: missing.slice(0, 8).map(function (k) { return k.split("\u0001").slice(1).join("/").slice(0, 70); }) };
+        } catch (e) { R.kept = { error: e.message }; }
+        b2.frame.remove();
+      }
+      R.verdict = !b2.ready ? "RESTORED-BUT-NOLOAD" : !R.unexpected ? "COMPARE-FAILED" : R.unexpected.missing ? "DIFFERS-MISSING" : R.unexpected.changed ? "DIFFERS-CHANGED" : "PASS";
+      cell.say(R.verdict + " " + (R.kept ? R.kept.same + "/" + R.kept.total + " kept" : ""));
+      await sleep(300); try { await vault(origin, "wipe"); } catch (e) {}
+      return R;
+    } catch (e) { R.verdict = cell.aborted ? "TIMEOUT-4MIN" : "HARNESS-ERROR"; R.error = String(e && e.message || e); cell.say("error " + R.error); return R; }
+    finally {
+      delete S.active[g.slug]; S.done++; await post(R);
+      if (MODE !== "gallery") setTimeout(function () { cell.el.remove(); }, 1500);
+      bar.textContent = MODE + " · " + S.done + "/" + S.total + " done · active: " + Object.keys(S.active).join(", ");
+    }
+  }
+  function guarded(g) {                                 // own scope per game, so one game's 4-minute limit can never hit another game
+    var fin = false, ctl = {};
+    return Promise.race([testGame(g, ctl).then(function () { fin = true; }), sleep(240000).then(function () { if (!fin && ctl.cell) { ctl.cell.aborted = true; ctl.cell.el.querySelectorAll("iframe").forEach(function (x) { x.remove(); }); } })]);
+  }
+  var next = 0; async function worker() { while (next < list.length) { await guarded(list[next++]); } }
+  var ws = []; for (var i = 0; i < Math.min(CONC, list.length); i++) ws.push(worker());
+  await Promise.all(ws); S.finished = true; bar.textContent = MODE + " finished: " + S.done + "/" + S.total;
+  try { await fetch("/__test/result/" + RUN, { method: "POST", body: JSON.stringify({ finished: true, at: new Date().toISOString(), total: S.total }) }); } catch (e) {}
+})();
+</script>

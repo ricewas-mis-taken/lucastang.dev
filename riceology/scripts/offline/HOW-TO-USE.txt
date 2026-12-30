@@ -1,0 +1,33 @@
+RICEOLOGY ULTIMATE (offline)
+
+Every game in this folder runs straight from your device. No internet, no website, nothing to install.
+
+PUT IT ON YOUR CHROMEBOOK (once, while online)
+1. Upload this whole folder to your Google Drive.
+2. On the Chromebook, open the Files app and go to Google Drive.
+3. Right-click the folder and turn on "Available offline". Wait for it to finish.
+4. Optional: right-click the folder and choose "Pin to shelf".
+
+PLAY (online or offline)
+1. Open the folder in the Files app.
+2. Double-click "Riceology.html".
+3. Pick a game. Use the browser's Back button to return to the list.
+   Games are grouped: "Works offline", "Partly offline" and "Needs Wi-Fi".
+
+YOUR SAVES
+Press "Saves" at the top. "Download my saves" makes a backup file. "Restore from a save file" puts every game back exactly as it was.
+Saves live in Chrome on that device. Clearing browsing data erases them, so back up now and then.
+
+GET JUST THE GAMES YOU WANT
+Open Riceology online, unlock it, press "Game picker", choose games, and press "Make my download".
+You get a zip with only those games.
+
+UPDATES
+When you are online, this page checks quietly and shows a banner if any of your games have a newer version.
+It can't update itself, but refreshing is easy: open Riceology online, unlock it, press "Game picker" and drop your old zip (or its Riceology.html) onto the box.
+The same games are selected with their newest versions, you can add more, then press "Make my download".
+One zip holds about 3.7 GB; for more, make two downloads.
+
+GOOD TO KNOW
+- Open it from the Files app. Clicking it on the drive.google.com website only shows a preview.
+- Games marked "May stall" can get stuck on a loading screen.

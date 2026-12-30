@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CARMEN Privacy Policy | lucastang.dev</title>
+<meta content="Privacy policy for the CARMEN browser extension." name="description"/>
+<link href="/favicon.ico" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root { --bg:#000; --ink:#fff; --muted:#ccc; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"Inter",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; min-height:100vh; display:flex; flex-direction:column; }
+.display { font-family:"Architects Daughter",cursive; font-weight:700; }
+header { position:sticky; top:0; z-index:50; background:var(--bg); border-bottom:1px solid #222; }
+.nav { max-width:1000px; margin:0 auto; padding:1.1rem 1.5rem; display:flex; align-items:center; gap:0.6rem; }
+.logo-mark { width:32px; height:32px; border-radius:9px; object-fit:cover; }
+.logo { font-size:1.2rem; font-weight:700; letter-spacing:-0.01em; color:var(--ink); }
+main { flex:1; max-width:760px; margin:0 auto; padding:3rem 1.5rem; width:100%; }
+h1 { font-size:2rem; margin-bottom:0.3rem; }
+h2 { font-size:1.2rem; margin:2rem 0 0.6rem; }
+p, li { color:var(--muted); }
+p { margin-bottom:0.8rem; }
+ul { margin:0 0 0.8rem 1.3rem; }
+li { margin-bottom:0.4rem; }
+code { background:#1a1a1a; padding:0.1rem 0.35rem; border-radius:4px; font-size:0.9em; color:var(--ink); }
+a { color:var(--ink); }
+.meta { font-size:0.9rem; }
+footer { text-align:center; padding:2rem 1.5rem; color:var(--muted); font-size:0.9rem; border-top:1px solid #222; }
+</style>
+</head>
+<body>
+<header>
+<div class="nav">
+<a href="/" style="text-decoration:none; display:flex; align-items:center; gap:0.6rem;">
+<img src="/apple-touch-icon.png" alt="Avatar Logo" class="logo-mark" />
+<div class="logo display">lucastang.dev</div>
+</a>
+</div>
+</header>
+<main>
+<h1 class="display">CARMEN Privacy Policy</h1>
+<p class="meta">Effective date: November 9, 2026 · Operator: Lucas Tang · Contact: <a href="mailto:lucastangsd@gmail.com">lucastangsd@gmail.com</a></p>
+
+<p>In short: the CARMEN browser extension keeps everything on your device and sends nothing to any server on the internet.</p>
+
+<h2>1. What CARMEN does</h2>
+<p>CARMEN is a focus-session extension. You start a timed session with a list of allowed websites and a lock mode. While the session runs, CARMEN checks each tab against your allowed list. In soft lock it shows a warning overlay on pages that are off the list. In hard lock it sends you back or closes the tab. It keeps a log of violations, pauses, and the reasons you type when you allow extra sites. It can optionally talk to the CARMEN desktop app running on the same computer.</p>
+
+<h2>2. What data it touches, and why each permission</h2>
+<p>CARMEN handles: the URLs and titles of your open tabs, your allowed-site list, session timings, the violation log, and the free-text reasons you type when adding a site. Permissions it asks for:</p>
+<ul>
+<li><code>tabs</code>: read the URL and title of your tabs to compare them with the allowed list, only while a session is running.</li>
+<li><code>storage</code>: keep session state, settings, the violation log and session history in the browser's local storage on your device.</li>
+<li><code>scripting</code> plus all-sites access: inject the warning or blackout overlay into a page that is off the allowed list.</li>
+<li><code>alarms</code>: run the session timer.</li>
+<li><code>notifications</code>: tell you when a session ends or a rule is triggered.</li>
+<li>Access to <code>http://127.0.0.1:5847</code>: connect to the CARMEN desktop app on your own computer.</li>
+</ul>
+
+<h2>3. What leaves your device</h2>
+<p>Nothing, apart from the localhost link. The extension makes no network requests to any server on the internet. Its only network traffic is to the desktop app at <code>127.0.0.1</code> (the same computer), and only if that app is installed and running. CARMEN works without it.</p>
+<p>The extension has no analytics, telemetry, advertising, tracking, or crash reporting. It loads no remote code, does not sell or share data with third parties, and has no accounts. It is not directed at children under 13.</p>
+
+<h2>4. The CARMEN desktop app</h2>
+<p>The desktop app is a separate product with its own data handling. If you sign in to a cloud account in the desktop app, it can sync your tasks and sessions to that account. That is covered by the desktop app's own policy, not by this one. The extension does not sign you in, and it does not send data to the cloud itself.</p>
+
+<h2>5. Your choices and deleting your data</h2>
+<p>Your data stays in the browser's extension storage until you clear it, end or delete sessions, or uninstall the extension. Uninstalling the extension deletes its data. If you use the desktop app, data it holds is managed in that app.</p>
+
+<h2>6. Changes to this policy</h2>
+<p>If this policy changes, I will update the effective date above and publish the new version at this address.</p>
+
+<h2>7. Contact</h2>
+<p>Questions: <a href="mailto:lucastangsd@gmail.com">lucastangsd@gmail.com</a>.</p>
+</main>
+<footer>© 2026 lucastang.dev</footer>
+</body>
+</html>
