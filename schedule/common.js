@@ -50,14 +50,11 @@
       });
     }, function () { throw new Error("No connection. Nothing was sent."); });
   }
-  // Fills a day <select> with the next two weeks.
-  function fillDays(select) {
-    for (var i = 0; i < 14; i++) {
-      var d = addDays(today(), i), o = document.createElement("option");
-      o.value = d;
-      o.textContent = i === 0 ? "Today" : i === 1 ? "Tomorrow" : dayName(d, { weekday: "long", month: "short", day: "numeric" });
-      select.appendChild(o);
-    }
+  // Any day in the coming year.
+  function dayInput(input, value) {
+    input.min = today();
+    input.max = addDays(today(), 365);
+    input.value = value;
   }
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -67,5 +64,5 @@
   }
 
   window.Sched = { today: today, addDays: addDays, dayName: dayName, minutes: minutes, clock: clock,
-                   length: length, random: random, call: call, fillDays: fillDays, el: el };
+                   length: length, random: random, call: call, dayInput: dayInput, el: el };
 })();
