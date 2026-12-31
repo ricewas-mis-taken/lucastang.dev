@@ -37,7 +37,7 @@
     <h2>Schedule an appointment</h2>
     <form id="form">
       <label>Your name <input name="name" maxlength="40" required autocomplete="name"></label>
-      <label>Email, so Lucas can tell you if it moves <input type="email" name="email" maxlength="120" autocomplete="email" placeholder="Optional"></label>
+      <label>Email, for your confirmation <input type="email" name="email" maxlength="120" autocomplete="email" required></label>
       <label>Why <input name="what" maxlength="200" required placeholder="VC about something real"></label>
       <label>Which day <input type="date" name="date" id="date" required></label>
       <div class="two">
@@ -124,7 +124,7 @@
     S.call("book", "", body).then(function (data) {
       shown = body.date;
       draw();
-      say("Received. " + S.clock(S.minutes(body.start)) + " for " + S.length(body.minutes) + " is checked first, then Lucas says yes or no.");
+      say("Received. " + S.clock(S.minutes(body.start)) + " for " + S.length(body.minutes) + " is checked first, then Lucas says yes or no." + (data.emailed ? " A confirmation is in your email." : " The confirmation email did not send."));
       f.what.value = "";
     }).catch(function (e) { say(e.message, true); }).then(function () { $("send").disabled = false; });
   };
