@@ -6,3 +6,5 @@ calibrate-mobile.js
 
 # Game binaries — served from Cloudflare R2, not committed to git.
 riceology/games/
+.wrangler/
+.wt/
