@@ -107,7 +107,7 @@ export async function handleSchedule(request, env, url) {
 
   if (route === "POST answer") {
     if (!owner) return reply(request, { error: "forbidden" }, 403);
-    const entry = (await entries(env)).find((e) => e.id === body.id);
+    const entry = (await env.RSVP_ENTRIES.getWithMetadata("s:" + String(body.id))).metadata;
     if (!entry) return reply(request, { error: "not found" }, 404);
     const answered = { ...entry, status: body.accept === true ? "accepted" : "declined" };
     await save(env, answered);
