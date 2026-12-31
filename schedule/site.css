@@ -1,0 +1,40 @@
+/* The landing page's look (black, white, orange, Inter and Architects Daughter) for the two schedule pages. */
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font:16px/1.55 "Inter",system-ui,sans-serif; background:#000; color:#fff; }
+header { position:sticky; top:0; z-index:50; background:#000; border-bottom:1px solid #222; }
+.nav { max-width:1000px; margin:0 auto; padding:1.1rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.brand { display:flex; align-items:center; gap:.6rem; text-decoration:none; color:#fff; }
+.logo-mark { width:32px; height:32px; border-radius:9px; object-fit:cover; }
+.logo { font-family:"Architects Daughter",cursive; font-weight:700; font-size:1.2rem; }
+.links { display:flex; gap:1.5rem; }
+.links a { color:#fff; text-decoration:none; font-weight:600; font-size:.95rem; white-space:nowrap; }
+.links a:hover, .links a[aria-current] { color:#f97316; }
+main { max-width:1000px; margin:0 auto; padding:2.5rem 1.5rem 4rem; display:grid; gap:2rem; grid-template-columns:minmax(0,1fr) 340px; align-items:start; }
+.intro { grid-column:1/-1; }
+h1 { font-family:"Architects Daughter",cursive; font-size:clamp(2.2rem,6vw,3.2rem); line-height:1.1; }
+.intro p, .total { color:#ccc; margin-top:.4rem; }
+h2 { font-family:"Architects Daughter",cursive; font-size:1.5rem; margin-bottom:.9rem; }
+.days { display:flex; gap:.4rem; overflow-x:auto; padding-bottom:.6rem; scrollbar-width:none; }
+.days button { font:600 .95rem "Inter",sans-serif; border:1px solid #2a2a2a; background:#0a0a0a; color:#fff; border-radius:10px; padding:.55rem .9rem; cursor:pointer; white-space:nowrap; }
+.days button[aria-pressed="true"] { background:#f97316; border-color:#f97316; color:#000; }
+.jump { max-width:16rem; }
+.total { margin-bottom:.8rem; }
+ol { list-style:none; display:grid; gap:6px; margin-top:.6rem; }
+li { display:grid; grid-template-columns:5.6rem 1fr; gap:.8rem; }
+.time { color:#aaa; font-size:.9rem; text-align:right; padding-top:.75rem; font-variant-numeric:tabular-nums; }
+.block { border:1px solid #222; border-left:4px solid #555; background:#0a0a0a; border-radius:12px; padding:.7rem 1rem; display:flex; justify-content:space-between; gap:1rem; align-items:center; font-weight:600; }
+.block span { font-size:.9rem; font-weight:400; color:#ccc; white-space:nowrap; }
+aside { background:#0a0a0a; border:1px solid #222; border-radius:16px; padding:1.3rem; position:sticky; top:5rem; }
+label { display:block; font-size:.95rem; font-weight:600; margin-bottom:.8rem; }
+select,input { display:block; width:100%; margin-top:.3rem; font:16px "Inter",sans-serif; padding:.6rem .7rem; border:1px solid #555; border-radius:10px; background:#000; color:#fff; color-scheme:dark; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+.send { width:100%; font:700 1rem "Inter",sans-serif; color:#000; background:#f97316; border:0; border-radius:10px; padding:.85rem; cursor:pointer; }
+.send:hover { background:#ea5a08; }
+.send[disabled] { opacity:.55; cursor:default; }
+:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+.bot { margin-top:1rem; padding:.8rem 1rem; border-radius:14px 14px 14px 4px; background:#0f2a1b; color:#9ff0c0; }
+.bot.bad { background:#2f1012; color:#ffb4bb; }
+.bot:empty { display:none; }
+@media (max-width:820px) { main { grid-template-columns:minmax(0,1fr); padding:2rem 1rem 3rem; } aside { position:static; } }
+@media (max-width:640px) { .nav { padding:.75rem 1rem; gap:.5rem; } .logo-mark { width:26px; height:26px; } .logo { font-size:1rem; } .links { gap:.9rem; } .links a { font-size:.85rem; } }
+@media (max-width:480px) { .logo { display:none; } .links { gap:.75rem; } }
