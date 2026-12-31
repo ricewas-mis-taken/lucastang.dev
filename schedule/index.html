@@ -38,7 +38,7 @@
     <form id="form">
       <label>Your name <input name="name" maxlength="40" required autocomplete="name"></label>
       <label>Email, so Lucas can tell you if it moves <input type="email" name="email" maxlength="120" autocomplete="email" placeholder="Optional"></label>
-      <label>Why <input name="what" maxlength="200" required placeholder="VC about the science fair"></label>
+      <label>Why <input name="what" maxlength="200" required placeholder="VC about something real"></label>
       <label>Which day <input type="date" name="date" id="date" required></label>
       <div class="two">
         <label>Starts at <input type="time" name="start" value="16:00" required></label>
@@ -57,10 +57,13 @@
   var S = window.Sched, $ = function (id) { return document.getElementById(id); };
   var shown = S.today(), busy = [];
 
-  var FLEX = ["Bench press the whole gym", "Clutch a 1v5, stay humble about it", "Cold shower, zero screaming",
-    "Text mom back first, like a man", "Carry a stranger's groceries", "Deadlift the fridge to reach the snacks",
-    "Politely decline a third modeling offer", "Read one page of philosophy, nod wisely", "Teach the lobby to be nice",
-    "Flex at the mirror, mirror taps out", "Solve a USACO Platinum, casually", "Walk the dog, the dog is honored"];
+  var FLEX = ["Review board earnings", "Bench press the whole gym", "Call with the investors, mostly nodding",
+    "Cold shower, zero screaming", "Approve the quarterly budget", "Text mom back first, like a man",
+    "Sign things with an expensive pen", "Clutch a 1v5, stay humble about it", "Merger talks, holding firm",
+    "Carry a stranger's groceries", "Decline a seat on another board", "Deadlift the fridge to reach the snacks",
+    "Check the markets, frown slightly", "Politely decline a third modeling offer", "Prepare remarks for the shareholders",
+    "Walk the dog, the dog is honored", "Lawyer on line two", "Flex at the mirror, mirror taps out",
+    "Inbox zero, no survivors", "Read one page of philosophy, nod wisely", "Strategy offsite, location undisclosed"];
 
   // Wakes mid-afternoon, sleeps near dawn (minutes past midnight run over 1440).
   function plan(date) {
