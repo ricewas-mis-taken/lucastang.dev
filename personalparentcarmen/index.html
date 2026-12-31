@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Lucas's schedule</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --paper:#f3f5f9; --card:#fff; --ink:#0d1424; --soft:#475069; --line:#d8dce6; --blue:#2a44d4; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif; background:var(--paper); color:var(--ink); padding:2rem 1rem 4rem; }
+main { max-width:1040px; margin:0 auto; display:grid; gap:2rem; grid-template-columns:minmax(0,1fr) 340px; align-items:start; }
+header { grid-column:1/-1; }
+h1 { font-size:clamp(2rem,6vw,3rem); letter-spacing:-.03em; line-height:1.05; }
+header p { color:var(--soft); margin-top:.5rem; }
+h2 { font-size:1.25rem; margin-bottom:.8rem; letter-spacing:-.02em; }
+.days { display:flex; gap:.4rem; overflow-x:auto; padding-bottom:.6rem; margin-bottom:.6rem; scrollbar-width:none; }
+.days button { font:inherit; font-size:.95rem; font-weight:600; border:1px solid var(--line); background:var(--card); border-radius:10px; padding:.55rem .9rem; cursor:pointer; white-space:nowrap; }
+.days button[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:#fff; }
+.total { color:var(--soft); margin-bottom:.8rem; }
+ol { list-style:none; display:grid; gap:6px; }
+li { display:grid; grid-template-columns:6.2rem 1fr; gap:.8rem; }
+.time { color:var(--soft); font-size:.9rem; text-align:right; padding-top:.7rem; font-variant-numeric:tabular-nums; }
+.block { border-radius:12px; padding:.7rem 1rem; color:#fff; display:flex; justify-content:space-between; gap:1rem; align-items:center; }
+.block b { font-weight:700; } .block span { font-size:.9rem; white-space:nowrap; }
+.block.usaco { background:#2a44d4; } .block.carmen { background:#0f6e52; } .block.typesense { background:#8a3ab9; } .block.explora { background:#a8480f; }
+.meal .block { background:#ffe7a3; color:#4a3300; } .appointment .block { background:#fff; color:var(--ink); border:2px solid var(--ink); }
+.break .block { background:transparent; color:var(--soft); border:1px dashed var(--line); padding:.1rem 1rem; font-size:.9rem; }
+.break .time { padding-top:.1rem; }
+aside { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.3rem; position:sticky; top:1rem; }
+label { display:block; font-size:.95rem; font-weight:600; margin-bottom:.8rem; }
+select,input { display:block; width:100%; margin-top:.3rem; font:inherit; font-size:16px; padding:.6rem .7rem; border:1px solid #8a93a8; border-radius:10px; background:#fff; color:var(--ink); }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+.send { width:100%; font:inherit; font-weight:700; color:#fff; background:var(--blue); border:0; border-radius:10px; padding:.8rem; cursor:pointer; }
+.send[disabled] { opacity:.55; cursor:default; }
+:focus-visible { outline:3px solid #f0a500; outline-offset:2px; }
+.bot { margin-top:1rem; padding:.8rem 1rem; border-radius:14px 14px 14px 4px; background:#e5f4ec; color:#14603a; }
+.bot.bad { background:#fdecea; color:#9b231b; }
+.bot:empty { display:none; }
+@media (max-width:820px) { main { grid-template-columns:minmax(0,1fr); } aside { position:static; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Lucas's schedule</h1>
+    <p>What Lucas is working on. Add meals and appointments and they go into the plan.</p>
+  </header>
+  <section aria-label="Schedule">
+    <div class="days" id="days"></div>
+    <p class="total" id="total"></p>
+    <ol id="plan"></ol>
+  </section>
+  <aside>
+    <h2>Add to the schedule</h2>
+    <form id="form">
+      <label>What is it
+        <select name="type" id="type"><option value="dinner">Dinner</option><option value="lunch">Lunch</option><option value="breakfast">Breakfast</option><option value="appointment">Appointment</option></select>
+      </label>
+      <label>Note, if you like <input name="note" maxlength="80" placeholder="Dentist, grandma's house"></label>
+      <label>Day <select name="date" id="date"></select></label>
+      <div class="two">
+        <label>Starts at <input type="time" name="start" id="start" value="18:30" required></label>
+        <label>How long
+          <select name="minutes" id="minutes"><option value="15">15 min</option><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">1 hr</option><option value="90">1 hr 30</option><option value="120">2 hr</option><option value="180">3 hr</option></select>
+        </label>
+      </div>
+      <button class="send" id="send">Send</button>
+    </form>
+    <p class="bot" id="bot" role="status"></p>
+  </aside>
+</main>
+<script src="/schedule/common.js"></script>
+<script>
+(function () {
+  var S = window.Sched, $ = function (id) { return document.getElementById(id); };
+  var code = location.hash.slice(1) || localStorage.getItem("familyCode") || "";
+  if (location.hash.length > 1) localStorage.setItem("familyCode", code);
+  var shown = S.today(), added = [];
+  var WORK = [["usaco", "USACO practice"], ["carmen", "Carmen work"], ["typesense", "TypeSense work"], ["explora", "ExploraVision work"]];
+  var MEAL = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", appointment: "Appointment" };
+
+  // Meals and appointments are fixed; long work fills what is left, with very small breaks.
+  function plan(date) {
+    var rand = S.random("work" + date), rows = [], at = 7 * 60 + 30, last = -1;
+    var fixed = added.filter(function (e) { return e.date === date; }).map(function (e) {
+      return { from: S.minutes(e.start), to: S.minutes(e.start) + e.minutes, kind: e.type === "appointment" ? "appointment" : "meal",
+               label: MEAL[e.type] + (e.note ? ": " + e.note : "") };
+    }).sort(function (a, b) { return a.from - b.from; });
+    var queue = fixed.slice();
+    while (at < 23 * 60) {
+      while (queue.length && queue[0].to <= at) queue.shift();
+      var next = queue.length ? queue[0].from : 23 * 60;
+      if (next - at < 20) {
+        if (!queue.length) break;
+        at = Math.max(at, queue[0].to); queue.shift(); continue;
+      }
+      var long = 100 + Math.floor(rand() * 9) * 10, len = Math.min(long, next - at), pick = Math.floor(rand() * WORK.length);
+      if (pick === last) pick = (pick + 1) % WORK.length;
+      last = pick;
+      rows.push({ from: at, to: at + len, kind: WORK[pick][0], label: WORK[pick][1] });
+      at += len;
+      var rest = 3 + Math.floor(rand() * 3);
+      if (next - at >= rest + 20) { rows.push({ from: at, to: at + rest, kind: "break", label: "Break" }); at += rest; }
+    }
+    return rows.concat(fixed).sort(function (a, b) { return a.from - b.from; });
+  }
+
+  function draw() {
+    var days = $("days");
+    days.textContent = "";
+    for (var i = 0; i < 7; i++) {
+      (function (date, n) {
+        var b = S.el("button", "", n === 0 ? "Today" : S.dayName(date, { weekday: "short", day: "numeric" }));
+        b.type = "button";
+        b.setAttribute("aria-pressed", date === shown);
+        b.onclick = function () { shown = date; draw(); };
+        days.appendChild(b);
+      })(S.addDays(S.today(), i), i);
+    }
+    var list = $("plan"), work = 0;
+    list.textContent = "";
+    plan(shown).forEach(function (r) {
+      var li = S.el("li", r.kind), block = S.el("div", "block " + r.kind);
+      if (/usaco|carmen|typesense|explora/.test(r.kind)) work += r.to - r.from;
+      block.appendChild(S.el("b", "", r.label));
+      block.appendChild(S.el("span", "", S.length(r.to - r.from)));
+      li.appendChild(S.el("div", "time", S.clock(r.from)));
+      li.appendChild(block);
+      list.appendChild(li);
+    });
+    $("total").textContent = S.dayName(shown, { weekday: "long", month: "long", day: "numeric" }) + ": " + S.length(work) + " of work.";
+  }
+
+  function say(text, bad) {
+    $("bot").textContent = text;
+    $("bot").className = bad ? "bot bad" : "bot";
+  }
+
+  S.fillDays($("date"));
+  $("type").onchange = function () {
+    var usual = { breakfast: ["08:30", "30"], lunch: ["12:30", "45"], dinner: ["18:30", "45"], appointment: ["15:00", "60"] }[this.value];
+    $("start").value = usual[0];
+    $("minutes").value = usual[1];
+  };
+  $("form").onsubmit = function (event) {
+    event.preventDefault();
+    var f = event.target, body = { type: f.type.value, note: f.note.value, date: f.date.value, start: f.start.value, minutes: +f.minutes.value };
+    $("send").disabled = true;
+    say("Sending");
+    S.call("family", code, body).then(function (data) {
+      added.push(data.entry);
+      shown = body.date;
+      draw();
+      say("Received. " + MEAL[body.type] + " is at " + S.clock(S.minutes(body.start)) + " and the schedule is updated.");
+      f.note.value = "";
+    }).catch(function (e) { say(e.message, true); }).then(function () { $("send").disabled = false; });
+  };
+
+  draw();
+  S.call("family", code).then(function (data) { added = data.entries; draw(); })
+    .catch(function (e) { say(e.message === "wrong link" ? "Open the full link Lucas sent to add things." : e.message, true); });
+})();
+</script>
+</body>
+</html>
