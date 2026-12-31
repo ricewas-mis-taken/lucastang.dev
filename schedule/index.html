@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="/schedule/site.css" rel="stylesheet">
 <style>
-.val .block { border-left-color:#ff5d6c; } .flex .block { border-left-color:#f97316; background:#1a0f05; }
+.val .block { border-left-color:#ff5d6c; } .gym .block { border-left-color:#f97316; } .read .block { border-left-color:#b46ae0; }
 .pb .block { border-left-color:#c98a3d; } .dash .block { border-left-color:#ffd66b; }
 .sleep .block, .wake .block { border-style:dashed; } .booked .block { background:#fff; color:#000; } .booked .block span { color:#333; }
 </style>
@@ -57,35 +57,24 @@
   var S = window.Sched, $ = function (id) { return document.getElementById(id); };
   var shown = S.today(), busy = [];
 
-  var FLEX = ["Review board earnings", "Bench press the whole gym", "Call with the investors, mostly nodding",
-    "Cold shower, zero screaming", "Approve the quarterly budget", "Text mom back first, like a man",
-    "Sign things with an expensive pen", "Clutch a 1v5, stay humble about it", "Merger talks, holding firm",
-    "Carry a stranger's groceries", "Decline a seat on another board", "Deadlift the fridge to reach the snacks",
-    "Check the markets, frown slightly", "Politely decline a third modeling offer", "Prepare remarks for the shareholders",
-    "Walk the dog, the dog is honored", "Lawyer on line two", "Flex at the mirror, mirror taps out",
-    "Inbox zero, no survivors", "Read one page of philosophy, nod wisely", "Strategy offsite, location undisclosed"];
+  var ROTATION = [
+    { kind: "gym", label: "Gym", min: 60 }, { kind: "val", label: "VALORANT", min: 90 },
+    { kind: "read", label: "Read feminism", min: 40 }, { kind: "pb", label: "Eat peanut butter", min: 15 },
+    { kind: "dash", label: "Order DoorDash", min: 20 }
+  ];
 
   // Wakes mid-afternoon, sleeps near dawn (minutes past midnight run over 1440).
   function plan(date) {
     var rand = S.random("play" + date);
     var at = 14 * 60 + Math.floor(rand() * 9) * 10, bed = 29 * 60 + Math.floor(rand() * 7) * 10;
-    var rows = [{ from: at, to: at + 20, kind: "wake", label: "Wake up already jacked" }], since = 0, flex = FLEX.slice();
+    var rows = [{ from: at, to: at + 20, kind: "wake", label: "Wake up" }];
     at += 20;
-    while (at < bed) {
-      var row;
-      if (since >= 1 && rand() < 0.4) {
-        // the flex pile, taken in a shuffled order so a day never repeats itself
-        row = { kind: "flex", label: flex.splice(Math.floor(rand() * flex.length), 1)[0], len: 20 + Math.floor(rand() * 4) * 10 };
-        if (!flex.length) flex = FLEX.slice();
-      } else if (since >= 2 && rand() < 0.45) {
-        row = rand() < 0.5 ? { kind: "pb", label: "Eat peanut butter", len: 15 } : { kind: "dash", label: "Order DoorDash", len: 20 };
-        since = 0;
-      } else {
-        row = { kind: "val", label: "VALORANT", len: 80 + Math.floor(rand() * 8) * 10 };
-        since++;
-      }
-      var len = Math.min(row.len, bed - at);
-      rows.push({ from: at, to: at + len, kind: row.kind, label: row.label });
+    // the five take turns; each day starts somewhere else in the circle
+    for (var turn = Math.floor(rand() * ROTATION.length); at < bed; turn++) {
+      var next = ROTATION[turn % ROTATION.length];
+      var extra = next.kind === "gym" || next.kind === "val" ? Math.floor(rand() * 4) * 10 : 0;
+      var len = Math.min(next.min + extra, bed - at);
+      rows.push({ from: at, to: at + len, kind: next.kind, label: next.label });
       at += len;
     }
     rows.push({ from: bed, to: bed, kind: "sleep", label: "Sleep" });
