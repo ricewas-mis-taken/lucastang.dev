@@ -139,10 +139,15 @@ export async function handleSchedule(request, env, url) {
     if (all.some((e) => e.from === "public" && e.status === "accepted" && span(e)[0] < to && from < span(e)[1])) {
       return reply(request, { error: "That time is already booked." }, 409);
     }
-    Object.assign(entry, { from: "public", status: "pending", name, what });
+    const email = text(body.email, 120);
+    if (email && !/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(email)) {
+      return reply(request, { error: "That email does not look right." }, 400);
+    }
+    Object.assign(entry, { from: "public", status: "pending", name, what, email });
   }
   await save(env, entry);
-  return reply(request, { entry });
+  const { email: _private, ...shown } = entry;
+  return reply(request, { entry: shown });
 }
 
 function span(e) {

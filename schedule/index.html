@@ -8,49 +8,26 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="/schedule/site.css" rel="stylesheet">
 <style>
-:root { --night:#141b3c; --deep:#1f2a57; --moon:#ffd66b; --text:#f4f1ff; --dim:#b9c0e8; --red:#ff5d6c; }
-* { box-sizing:border-box; margin:0; padding:0; }
-body { font:17px/1.5 "Bricolage Grotesque",system-ui,sans-serif; background:var(--night); color:var(--text); padding:2rem 1rem 4rem; }
-main { max-width:1040px; margin:0 auto; display:grid; gap:2rem; grid-template-columns:minmax(0,1fr) 340px; align-items:start; }
-header { grid-column:1/-1; }
-h1 { font-size:clamp(2.4rem,9vw,5rem); font-weight:800; letter-spacing:-.04em; line-height:.98; max-width:14ch; }
-header p { color:var(--dim); margin-top:.8rem; }
-h2 { font-size:1.4rem; margin-bottom:.8rem; }
-.days { display:flex; gap:.4rem; overflow-x:auto; padding-bottom:.6rem; margin-bottom:1rem; scrollbar-width:none; }
-.days button { font:inherit; font-weight:700; font-size:.95rem; border:0; background:var(--deep); color:var(--text); border-radius:999px; padding:.55rem 1rem; cursor:pointer; white-space:nowrap; }
-.days button[aria-pressed="true"] { background:var(--moon); color:var(--night); }
-ol { list-style:none; display:grid; gap:6px; }
-li { display:grid; grid-template-columns:6.2rem 1fr; gap:.8rem; }
-.time { color:var(--dim); font-size:.9rem; text-align:right; padding-top:.75rem; font-variant-numeric:tabular-nums; }
-.block { border-radius:14px; padding:.75rem 1rem; display:flex; justify-content:space-between; gap:1rem; align-items:center; background:var(--deep); }
-.block span { font-size:.9rem; white-space:nowrap; }
-.val .block { background:var(--red); color:#2b0207; font-weight:800; }
-.pb .block { background:#c98a3d; color:#241300; } .dash .block { background:var(--moon); color:var(--night); }
-.sleep .block, .wake .block { background:transparent; border:1px dashed #5c69a8; }
-.booked .block { background:var(--text); color:var(--night); font-weight:700; }
-.jump { max-width:16rem; }
-aside { background:var(--deep); border-radius:20px; padding:1.3rem; position:sticky; top:1rem; }
-label { display:block; font-size:.95rem; font-weight:700; margin-bottom:.8rem; }
-select,input { display:block; width:100%; margin-top:.3rem; font:inherit; font-weight:500; font-size:16px; padding:.6rem .7rem; border:1px solid #7f8ac4; border-radius:10px; background:var(--night); color:var(--text); color-scheme:dark; }
-.two { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
-.send { width:100%; font:inherit; font-weight:800; color:var(--night); background:var(--moon); border:0; border-radius:999px; padding:.85rem; cursor:pointer; }
-.send[disabled] { opacity:.55; cursor:default; }
-:focus-visible { outline:3px solid var(--moon); outline-offset:2px; }
-.bot { margin-top:1rem; padding:.8rem 1rem; border-radius:14px 14px 14px 4px; background:#d8f7e6; color:#0c4d2c; }
-.bot.bad { background:#ffe1e4; color:#8c0f1c; }
-.bot:empty { display:none; }
-@media (max-width:820px) { main { grid-template-columns:minmax(0,1fr); } .jump { max-width:16rem; }
-aside { position:static; } }
+.val .block { border-left-color:#ff5d6c; } .flex .block { border-left-color:#f97316; background:#1a0f05; }
+.pb .block { border-left-color:#c98a3d; } .dash .block { border-left-color:#ffd66b; }
+.sleep .block, .wake .block { border-style:dashed; } .booked .block { background:#fff; color:#000; } .booked .block span { color:#333; }
 </style>
 </head>
 <body>
+<header>
+  <div class="nav">
+    <a href="/" class="brand"><img src="/apple-touch-icon.png" alt="" class="logo-mark"><span class="logo">lucastang.dev</span></a>
+    <nav class="links"><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/aboutme/">About Me</a><a href="/schedule/" aria-current="page">Schedule</a></nav>
+  </div>
+</header>
 <main>
-  <header>
-    <h1>Book a time with Lucas, if Lucas is awake</h1>
+  <div class="intro">
+    <h1>Book a time with Lucas, if he is not busy winning</h1>
     <p>Times are Pacific. Give a real reason. Lucas says yes or no.</p>
-  </header>
+  </div>
   <section aria-label="Lucas's day">
     <div class="days" id="days"></div>
     <label class="jump">Any other day <input type="date" id="jump"></label>
@@ -60,6 +37,7 @@ aside { position:static; } }
     <h2>Schedule an appointment</h2>
     <form id="form">
       <label>Your name <input name="name" maxlength="40" required autocomplete="name"></label>
+      <label>Email, so Lucas can tell you if it moves <input type="email" name="email" maxlength="120" autocomplete="email" placeholder="Optional"></label>
       <label>Why <input name="what" maxlength="200" required placeholder="VC about the science fair"></label>
       <label>Which day <input type="date" name="date" id="date" required></label>
       <div class="two">
@@ -79,15 +57,24 @@ aside { position:static; } }
   var S = window.Sched, $ = function (id) { return document.getElementById(id); };
   var shown = S.today(), busy = [];
 
+  var FLEX = ["Bench press the whole gym", "Clutch a 1v5, stay humble about it", "Cold shower, zero screaming",
+    "Text mom back first, like a man", "Carry a stranger's groceries", "Deadlift the fridge to reach the snacks",
+    "Politely decline a third modeling offer", "Read one page of philosophy, nod wisely", "Teach the lobby to be nice",
+    "Flex at the mirror, mirror taps out", "Solve a USACO Platinum, casually", "Walk the dog, the dog is honored"];
+
   // Wakes mid-afternoon, sleeps near dawn (minutes past midnight run over 1440).
   function plan(date) {
     var rand = S.random("play" + date);
     var at = 14 * 60 + Math.floor(rand() * 9) * 10, bed = 29 * 60 + Math.floor(rand() * 7) * 10;
-    var rows = [{ from: at, to: at + 20, kind: "wake", label: "Wake up" }], since = 0;
+    var rows = [{ from: at, to: at + 20, kind: "wake", label: "Wake up already jacked" }], since = 0, flex = FLEX.slice();
     at += 20;
     while (at < bed) {
       var row;
-      if (since >= 2 && rand() < 0.45) {
+      if (since >= 1 && rand() < 0.4) {
+        // the flex pile, taken in a shuffled order so a day never repeats itself
+        row = { kind: "flex", label: flex.splice(Math.floor(rand() * flex.length), 1)[0], len: 20 + Math.floor(rand() * 4) * 10 };
+        if (!flex.length) flex = FLEX.slice();
+      } else if (since >= 2 && rand() < 0.45) {
         row = rand() < 0.5 ? { kind: "pb", label: "Eat peanut butter", len: 15 } : { kind: "dash", label: "Order DoorDash", len: 20 };
         since = 0;
       } else {
@@ -139,7 +126,7 @@ aside { position:static; } }
   $("jump").onchange = function () { if (this.value) { shown = this.value; draw(); } };
   $("form").onsubmit = function (event) {
     event.preventDefault();
-    var f = event.target, body = { name: f.elements.name.value, what: f.what.value, date: f.date.value, start: f.start.value, minutes: +f.minutes.value };
+    var f = event.target, body = { name: f.elements.name.value, email: f.email.value, what: f.what.value, date: f.date.value, start: f.start.value, minutes: +f.minutes.value };
     $("send").disabled = true;
     say("Sending");
     S.call("book", "", body).then(function (data) {
