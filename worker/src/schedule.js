@@ -7,6 +7,67 @@ const OWNER_SHA = "c9fd6523416b5cb02215d0e5136d54b4ddf65d28dd5f10ae8ccbfe2a394fc
 const TYPES = ["breakfast", "lunch", "dinner", "appointment"];
 const PER_HOUR = 20;
 const MAX_WAITING = 60;
+const PER_ADDRESS_A_DAY = 5;
+const EMAIL = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/;
+
+// What each email says. Only the time goes in: text a stranger typed is never mailed to anyone.
+const MAIL = {
+  received: ["Got your request", "Your request is in.", "Lucas says yes or no, and you get another email then."],
+  accepted: ["You're on: Lucas said yes", "Lucas said yes.", "See you then."],
+  moved: ["Your time was moved", "Lucas moved your time.", "This is the new time."],
+  declined: ["That time didn't work", "Lucas can't do that one.", "You can ask for another time on the site."],
+  cancelled: ["Your time was cancelled", "Lucas had to cancel.", "You can ask for another time on the site."],
+};
+
+function said(entry) {
+  const at = new Date(entry.date + "T" + entry.start + ":00Z");
+  const day = at.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const time = at.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "UTC" });
+  return { day, time, length: entry.minutes + " minutes" };
+}
+
+async function mail(env, entry, kind) {
+  if (!env.RESEND_API_KEY || !entry.email) return false;
+  const [subject, headline, after] = MAIL[kind];
+  const { day, time, length } = said(entry);
+  const html = `<!doctype html><html><body style="margin:0;background:#000000;padding:28px 12px;font-family:Inter,Segoe UI,Arial,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;margin:0 auto;background:#0a0a0a;border:1px solid #222222;border-radius:16px">
+<tr><td style="padding:28px 28px 0;color:#f97316;font-size:14px;font-weight:700">lucastang.dev</td></tr>
+<tr><td style="padding:10px 28px 0;color:#ffffff;font-size:26px;font-weight:700;line-height:1.2">${headline}</td></tr>
+<tr><td style="padding:20px 28px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#000000;border-left:4px solid #f97316;border-radius:10px">
+<tr><td style="padding:14px 18px;color:#ffffff;font-size:17px;font-weight:600;line-height:1.5">${day}<br>${time} Pacific, ${length}</td></tr></table></td></tr>
+<tr><td style="padding:18px 28px 0;color:#cccccc;font-size:15px;line-height:1.55">${after}</td></tr>
+<tr><td style="padding:22px 28px 28px"><a href="https://lucastang.dev/schedule/" style="display:inline-block;background:#f97316;color:#000000;font-weight:700;font-size:15px;text-decoration:none;padding:12px 22px;border-radius:10px">Open the schedule</a></td></tr>
+<tr><td style="padding:0 28px 24px;color:#888888;font-size:13px">This address does not take replies. If you did not ask for a time, ignore this.</td></tr>
+</table></body></html>`;
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: env.SCHEDULE_FROM || "Lucas Tang <schedule@lucastang.dev>",
+        to: [entry.email],
+        subject,
+        html,
+        text: `${headline}\n\n${day}\n${time} Pacific, ${length}\n\n${after}\nhttps://lucastang.dev/schedule/`,
+      }),
+    });
+    if (!res.ok) console.error("schedule email failed", res.status, await res.text());
+    return res.ok;
+  } catch (error) {
+    console.error("schedule email failed", error);
+    return false;
+  }
+}
+
+// Nobody can be flooded by someone else typing their address in.
+async function addressFull(env, email) {
+  const key = "sem:" + (await sha(email.toLowerCase())).slice(0, 24) + ":" + Math.floor(Date.now() / 86400000);
+  const used = Number(await env.RSVP_ENTRIES.get(key)) || 0;
+  if (used >= PER_ADDRESS_A_DAY) return true;
+  await env.RSVP_ENTRIES.put(key, String(used + 1), { expirationTtl: 86400 });
+  return false;
+}
 
 async function sha(text) {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -109,9 +170,18 @@ export async function handleSchedule(request, env, url) {
     if (!owner) return reply(request, { error: "forbidden" }, 403);
     const entry = (await env.RSVP_ENTRIES.getWithMetadata("s:" + String(body.id))).metadata;
     if (!entry) return reply(request, { error: "not found" }, 404);
-    const answered = { ...entry, status: body.accept === true ? "accepted" : "declined" };
+    const accept = body.accept === true;
+    let moved = null;
+    if (accept && body.date) {
+      moved = when(body);
+      if (!moved) return reply(request, { error: "Pick a day within a year, a time and a length." }, 400);
+    }
+    const answered = { ...entry, ...moved, status: accept ? "accepted" : "declined" };
     await save(env, answered);
-    return reply(request, { entry: answered });
+    const changed = moved && ["date", "start", "minutes"].some((k) => moved[k] !== entry[k]);
+    const kind = accept ? (changed ? "moved" : "accepted") : entry.status === "accepted" ? "cancelled" : "declined";
+    const emailed = await mail(env, answered, kind);
+    return reply(request, { entry: answered, emailed });
   }
 
   if (route !== "POST family" && route !== "POST book") return reply(request, { error: "not found" }, 404);
@@ -140,14 +210,16 @@ export async function handleSchedule(request, env, url) {
       return reply(request, { error: "That time is already booked." }, 409);
     }
     const email = text(body.email, 120);
-    if (email && !/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(email)) {
-      return reply(request, { error: "That email does not look right." }, 400);
-    }
+    if (!EMAIL.test(email)) return reply(request, { error: "An email that works is required." }, 400);
     Object.assign(entry, { from: "public", status: "pending", name, what, email });
   }
+  if (entry.email && (await addressFull(env, entry.email))) {
+    return reply(request, { error: "That email has asked enough for today." }, 429);
+  }
   await save(env, entry);
+  const emailed = await mail(env, entry, "received");
   const { email: _private, ...shown } = entry;
-  return reply(request, { entry: shown });
+  return reply(request, { entry: shown, emailed });
 }
 
 function span(e) {
