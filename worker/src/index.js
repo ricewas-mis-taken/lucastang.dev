@@ -1,3 +1,5 @@
+import { handleSchedule } from "./schedule.js";
+
 const ALLOWED_ORIGIN = "https://lucastang.dev";
 const REPO = "ricewas-mis-taken/lucastang.dev";
 const CACHE_TTL_SECONDS = 900; // 15 min
@@ -689,6 +691,10 @@ async function handleReferralGet(env, url) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    if (url.pathname.startsWith("/api/schedule/")) {
+      return handleSchedule(request, env, url);
+    }
 
     if (request.method === "OPTIONS") {
       return new Response(null, { headers: corsHeaders() });
