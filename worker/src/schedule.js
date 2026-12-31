@@ -5,7 +5,6 @@
 const FAMILY_SHA = "dc1495a2db67f18a4369b5def9e411579a4b18fa785bdd1500d1356b59a26593";
 const OWNER_SHA = "c9fd6523416b5cb02215d0e5136d54b4ddf65d28dd5f10ae8ccbfe2a394fcb06";
 const TYPES = ["breakfast", "lunch", "dinner", "appointment"];
-const KEEP_SECONDS = 45 * 24 * 3600;
 const PER_HOUR = 20;
 const MAX_WAITING = 60;
 
@@ -39,7 +38,8 @@ function when(body) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "") || !/^([01]\d|2[0-3]):[0-5]\d$/.test(start || "")) return null;
   if (!Number.isInteger(minutes) || minutes < 5 || minutes > 480) return null;
   const day = Date.parse(date + "T12:00:00Z");
-  if (!(Math.abs(day - Date.now()) < 40 * 24 * 3600 * 1000)) return null;
+  const ahead = (day - Date.now()) / 86400000;
+  if (!(ahead > -2 && ahead < 367)) return null;
   return { date, start, minutes };
 }
 
@@ -55,8 +55,12 @@ async function entries(env) {
   return found.sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
 }
 
+// Kept until a week after its day.
 const save = (env, entry) =>
-  env.RSVP_ENTRIES.put("s:" + entry.id, "1", { metadata: entry, expirationTtl: KEEP_SECONDS });
+  env.RSVP_ENTRIES.put("s:" + entry.id, "1", {
+    metadata: entry,
+    expiration: Math.floor(Math.max(Date.now(), Date.parse(entry.date + "T12:00:00Z")) / 1000) + 7 * 86400,
+  });
 
 async function tooMany(request, env) {
   const key = "srl:" + (await sha(request.headers.get("CF-Connecting-IP") || "local")).slice(0, 16) +
@@ -78,13 +82,13 @@ export async function handleSchedule(request, env, url) {
   if (route === "GET busy") {
     // Strangers see only that a time is taken, never who or why.
     const busy = (await entries(env))
-      .filter((e) => e.from === "public" && e.status !== "declined")
+      .filter((e) => e.from === "public" && e.status === "accepted")
       .map(({ date, start, minutes }) => ({ date, start, minutes }));
     return reply(request, { busy });
   }
   if (route === "GET family") {
     if (!family) return reply(request, { error: "wrong link" }, 403);
-    return reply(request, { entries: (await entries(env)).filter((e) => e.from === "family") });
+    return reply(request, { entries: (await entries(env)).filter((e) => e.from === "family" && e.status !== "declined") });
   }
   if (route === "GET inbox") {
     if (!owner) return reply(request, { error: "forbidden" }, 403);
@@ -113,22 +117,26 @@ export async function handleSchedule(request, env, url) {
   if (route !== "POST family" && route !== "POST book") return reply(request, { error: "not found" }, 404);
   if (route === "POST family" && !family) return reply(request, { error: "wrong link" }, 403);
   const time = when(body);
-  if (!time) return reply(request, { error: "Pick a day in the next month, a time and a length." }, 400);
+  if (!time) return reply(request, { error: "Pick a day within a year, a time and a length." }, 400);
   if (await tooMany(request, env)) return reply(request, { error: "Too many at once. Try again in an hour." }, 429);
   const entry = { id: crypto.randomUUID(), ...time };
   if (route === "POST family") {
     if (!TYPES.includes(body.type)) return reply(request, { error: "Pick what it is." }, 400);
-    Object.assign(entry, { from: "family", status: "accepted", type: body.type, note: text(body.note, 80) });
+    const why = text(body.why, 200);
+    if (why.length < 8) return reply(request, { error: "Say why, in a sentence." }, 400);
+    Object.assign(entry, { from: "family", status: "pending", type: body.type, what: why });
   } else {
     const name = text(body.name, 40);
-    const what = text(body.what, 80);
-    if (!name || !what) return reply(request, { error: "Say who you are and what it is for." }, 400);
+    const what = text(body.what, 200);
+    if (!name || (what.length < 8 && !/\bvc\b/i.test(what))) {
+      return reply(request, { error: "Say who you are and why, in a sentence." }, 400);
+    }
     const all = await entries(env);
     if (all.filter((e) => e.from === "public" && e.status === "pending").length >= MAX_WAITING) {
       return reply(request, { error: "Too many requests are waiting. Try later." }, 429);
     }
     const [from, to] = span(entry);
-    if (all.some((e) => e.from === "public" && e.status !== "declined" && span(e)[0] < to && from < span(e)[1])) {
+    if (all.some((e) => e.from === "public" && e.status === "accepted" && span(e)[0] < to && from < span(e)[1])) {
       return reply(request, { error: "That time is already booked." }, 409);
     }
     Object.assign(entry, { from: "public", status: "pending", name, what });

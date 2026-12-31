@@ -32,6 +32,7 @@ li { display:grid; grid-template-columns:6.2rem 1fr; gap:.8rem; }
 .meal .block { background:#ffe7a3; color:#4a3300; } .appointment .block { background:#fff; color:var(--ink); border:2px solid var(--ink); }
 .break .block { background:transparent; color:var(--soft); border:1px dashed var(--line); padding:.1rem 1rem; font-size:.9rem; }
 .break .time { padding-top:.1rem; }
+.jump { max-width:16rem; }
 aside { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.3rem; position:sticky; top:1rem; }
 label { display:block; font-size:.95rem; font-weight:600; margin-bottom:.8rem; }
 select,input { display:block; width:100%; margin-top:.3rem; font:inherit; font-size:16px; padding:.6rem .7rem; border:1px solid #8a93a8; border-radius:10px; background:#fff; color:var(--ink); }
@@ -42,18 +43,21 @@ select,input { display:block; width:100%; margin-top:.3rem; font:inherit; font-s
 .bot { margin-top:1rem; padding:.8rem 1rem; border-radius:14px 14px 14px 4px; background:#e5f4ec; color:#14603a; }
 .bot.bad { background:#fdecea; color:#9b231b; }
 .bot:empty { display:none; }
-@media (max-width:820px) { main { grid-template-columns:minmax(0,1fr); } aside { position:static; } }
+@media (max-width:820px) { main { grid-template-columns:minmax(0,1fr); } .jump { max-width:16rem; }
+aside { position:static; } }
 </style>
 </head>
 <body>
 <main>
   <header>
     <h1>Lucas's schedule</h1>
-    <p>What Lucas is working on. Add meals and appointments and they go into the plan.</p>
+    <p>What Lucas is working on. Ask to add meals and appointments, and say why.</p>
   </header>
   <section aria-label="Schedule">
     <div class="days" id="days"></div>
+    <label class="jump">Any other day <input type="date" id="jump"></label>
     <p class="total" id="total"></p>
+    <p class="total" id="waiting"></p>
     <ol id="plan"></ol>
   </section>
   <aside>
@@ -62,8 +66,8 @@ select,input { display:block; width:100%; margin-top:.3rem; font:inherit; font-s
       <label>What is it
         <select name="type" id="type"><option value="dinner">Dinner</option><option value="lunch">Lunch</option><option value="breakfast">Breakfast</option><option value="appointment">Appointment</option></select>
       </label>
-      <label>Note, if you like <input name="note" maxlength="80" placeholder="Dentist, grandma's house"></label>
-      <label>Day <select name="date" id="date"></select></label>
+      <label>Why <input name="why" maxlength="200" minlength="8" required placeholder="Dentist checkup at 3"></label>
+      <label>Day <input type="date" name="date" id="date" required></label>
       <div class="two">
         <label>Starts at <input type="time" name="start" id="start" value="18:30" required></label>
         <label>How long
@@ -88,9 +92,9 @@ select,input { display:block; width:100%; margin-top:.3rem; font:inherit; font-s
   // Meals and appointments are fixed; long work fills what is left, with very small breaks.
   function plan(date) {
     var rand = S.random("work" + date), rows = [], at = 7 * 60 + 30, last = -1;
-    var fixed = added.filter(function (e) { return e.date === date; }).map(function (e) {
+    var fixed = added.filter(function (e) { return e.date === date && e.status === "accepted"; }).map(function (e) {
       return { from: S.minutes(e.start), to: S.minutes(e.start) + e.minutes, kind: e.type === "appointment" ? "appointment" : "meal",
-               label: MEAL[e.type] + (e.note ? ": " + e.note : "") };
+               label: MEAL[e.type] + ": " + e.what };
     }).sort(function (a, b) { return a.from - b.from; });
     var queue = fixed.slice();
     while (at < 23 * 60) {
@@ -123,6 +127,10 @@ select,input { display:block; width:100%; margin-top:.3rem; font:inherit; font-s
         days.appendChild(b);
       })(S.addDays(S.today(), i), i);
     }
+    var waiting = added.filter(function (e) { return e.date === shown && e.status === "pending"; });
+    $("waiting").textContent = waiting.map(function (e) {
+      return "Waiting for a yes: " + MEAL[e.type] + " at " + S.clock(S.minutes(e.start)) + ".";
+    }).join(" ");
     var list = $("plan"), work = 0;
     list.textContent = "";
     plan(shown).forEach(function (r) {
@@ -142,7 +150,9 @@ select,input { display:block; width:100%; margin-top:.3rem; font:inherit; font-s
     $("bot").className = bad ? "bot bad" : "bot";
   }
 
-  S.fillDays($("date"));
+  S.dayInput($("date"), S.today());
+  S.dayInput($("jump"), S.today());
+  $("jump").onchange = function () { if (this.value) { shown = this.value; draw(); } };
   $("type").onchange = function () {
     var usual = { breakfast: ["08:30", "30"], lunch: ["12:30", "45"], dinner: ["18:30", "45"], appointment: ["15:00", "60"] }[this.value];
     $("start").value = usual[0];
@@ -150,15 +160,15 @@ select,input { display:block; width:100%; margin-top:.3rem; font:inherit; font-s
   };
   $("form").onsubmit = function (event) {
     event.preventDefault();
-    var f = event.target, body = { type: f.type.value, note: f.note.value, date: f.date.value, start: f.start.value, minutes: +f.minutes.value };
+    var f = event.target, body = { type: f.type.value, why: f.why.value, date: f.date.value, start: f.start.value, minutes: +f.minutes.value };
     $("send").disabled = true;
     say("Sending");
     S.call("family", code, body).then(function (data) {
       added.push(data.entry);
       shown = body.date;
       draw();
-      say("Received. " + MEAL[body.type] + " is at " + S.clock(S.minutes(body.start)) + " and the schedule is updated.");
-      f.note.value = "";
+      say("Received. " + MEAL[body.type] + " at " + S.clock(S.minutes(body.start)) + " goes on the schedule once it is checked and Lucas says yes.");
+      f.why.value = "";
     }).catch(function (e) { say(e.message, true); }).then(function () { $("send").disabled = false; });
   };
 
