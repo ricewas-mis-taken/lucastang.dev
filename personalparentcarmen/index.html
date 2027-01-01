@@ -12,10 +12,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="/schedule/site.css" rel="stylesheet">
 <style>
-.block.usaco { border-left-color:#4f6bff; } .block.carmen { border-left-color:#22b58a; } .block.typesense { border-left-color:#b46ae0; } .block.explora { border-left-color:#f97316; }
-.meal .block { background:#2b2206; border-left-color:#ffd66b; } .appointment .block { background:#fff; color:#000; } .appointment .block span { color:#333; }
-.break .block { border:1px dashed #333; background:transparent; color:#aaa; padding:.1rem 1rem; font-size:.9rem; font-weight:400; }
-.break .time { padding-top:.1rem; }
+.intro { display:none; }
+.now { grid-column:1/-1; border:1px solid #2a2a2a; border-radius:20px; background:#0a0a0a; padding:1.6rem 1.8rem; }
+.now small { display:block; color:#aaa; font-size:.95rem; }
+.now h1 { margin:.35rem 0 .5rem; font-size:clamp(1.9rem,5.5vw,3rem); }
+.now p { color:#ccc; }
+.now .free { color:#f97316; font-weight:600; }
+.track { height:8px; border-radius:8px; background:#1c1c1c; margin:1.1rem 0 .9rem; overflow:hidden; }
+.track i { display:block; height:100%; width:0; background:#f97316; border-radius:8px; }
+.days button { min-width:4.4rem; }
+ol { gap:0; }
+li { grid-template-columns:5.6rem 1fr; gap:1.1rem; }
+.time { padding-top:.85rem; }
+.rail { border-left:2px solid #222; padding:0 0 .45rem 1.1rem; position:relative; }
+.rail::before { content:""; position:absolute; left:-6px; top:1.15rem; width:10px; height:10px; border-radius:50%; background:#333; }
+.block { border:0; border-radius:14px; background:#101010; padding:.85rem 1.1rem; }
+.block b { overflow-wrap:anywhere; }
+li.meal .block { background:#241d06; color:#ffe39a; } li.meal .rail::before { background:#ffd66b; }
+li.appointment .block { background:#fff; color:#000; } li.appointment .block span { color:#333; } li.appointment .rail::before { background:#fff; }
+li.break .block { background:transparent; color:#999; font-weight:400; padding:.15rem 1.1rem; }
+li.break .time { padding-top:.15rem; font-size:.9rem; } li.break .rail::before { top:.5rem; }
+li.past { opacity:.45; }
+li.on .block { background:#f97316; color:#000; } li.on .block span { color:#000; } li.on .rail::before { background:#f97316; box-shadow:0 0 0 5px rgba(249,115,22,.25); }
+#asked { display:grid; gap:.45rem; margin-top:1rem; }
+#asked p { display:flex; justify-content:space-between; gap:.8rem; border-top:1px solid #222; padding-top:.55rem; font-size:.95rem; }
+#asked .yes { color:#9ff0c0; } #asked .wait { color:#ffd66b; }
+@media (max-width:520px) { li { grid-template-columns:4.4rem 1fr; gap:.6rem; } .time { font-size:.85rem; } .now { padding:1.2rem; } .block { flex-direction:column; align-items:flex-start; gap:.1rem; } li.break .block { flex-direction:row; } }
 </style>
 </head>
 <body>
@@ -27,18 +49,21 @@
 </header>
 <main>
   <div class="intro">
-    <h1>Lucas's schedule</h1>
-    <p>What Lucas is working on. Ask to add meals and appointments, and say why.</p>
   </div>
+  <section class="now" aria-live="polite">
+    <small id="nowWhen">Lucas's schedule</small>
+    <h1 id="nowWhat">Loading</h1>
+    <div class="track" id="track"><i id="fill"></i></div>
+    <p id="nowNext"></p>
+  </section>
   <section aria-label="Schedule">
     <div class="days" id="days"></div>
     <label class="jump">Any other day <input type="date" id="jump"></label>
     <p class="total" id="total"></p>
-    <p class="total" id="waiting"></p>
     <ol id="plan"></ol>
   </section>
   <aside>
-    <h2>Add to the schedule</h2>
+    <h2>Ask for a time</h2>
     <form id="form">
       <label>What is it
         <select name="type" id="type"><option value="dinner">Dinner</option><option value="lunch">Lunch</option><option value="breakfast">Breakfast</option><option value="appointment">Appointment</option></select>
@@ -54,6 +79,7 @@
       <button class="send" id="send">Send</button>
     </form>
     <p class="bot" id="bot" role="status"></p>
+    <div id="asked"></div>
   </aside>
 </main>
 <script src="/schedule/common.js"></script>
@@ -75,7 +101,36 @@
     });
   }
 
+  function clockNow() {
+    var t = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Los_Angeles", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date());
+    return S.minutes(t);
+  }
+
+  // What he is doing this minute, and when he is next on a break or eating.
+  function now() {
+    var at = clockNow(), rows = plan(S.today());
+    var on = rows.filter(function (r) { return r.from <= at && at < r.to; })[0];
+    var next = rows.filter(function (r) { return r.from > at; })[0];
+    var free = rows.filter(function (r) { return r.to > at && /meal|break/.test(r.kind); })[0];
+    $("nowWhen").textContent = "Lucas, " + S.clock(at) + " in San Diego";
+    $("nowWhat").textContent = on ? on.label : real[S.today()] ? "Nothing planned right now" : "No plan for today yet";
+    $("track").hidden = !on;
+    if (on) $("fill").style.width = Math.round(100 * (at - on.from) / (on.to - on.from)) + "%";
+    var line = $("nowNext");
+    line.textContent = (on ? "Until " + S.clock(on.to) + ". " : "") + (next ? "Then " + next.label + " at " + S.clock(next.from) + "." : "");
+    if (free && free !== on) line.appendChild(S.el("span", "free", " Good time to talk: " + S.clock(free.from) + "."));
+    var asked = $("asked");
+    asked.textContent = "";
+    added.filter(function (e) { return e.date >= S.today(); }).forEach(function (e) {
+      var row = S.el("p", "");
+      row.appendChild(S.el("span", "", MEAL[e.type] + ", " + S.dayName(e.date, { weekday: "short" }) + " " + S.clock(S.minutes(e.start))));
+      row.appendChild(S.el("b", e.status === "accepted" ? "yes" : "wait", e.status === "accepted" ? "Yes" : "Waiting"));
+      asked.appendChild(row);
+    });
+  }
+
   function draw() {
+    now();
     var days = $("days");
     days.textContent = "";
     for (var i = 0; i < 7; i++) {
@@ -87,10 +142,6 @@
         days.appendChild(b);
       })(S.addDays(S.today(), i), i);
     }
-    var waiting = added.filter(function (e) { return e.date === shown && e.status === "pending"; });
-    $("waiting").textContent = waiting.map(function (e) {
-      return "Waiting for a yes: " + MEAL[e.type] + " at " + S.clock(S.minutes(e.start)) + ".";
-    }).join(" ");
     var list = $("plan"), work = 0;
     list.textContent = "";
     plan(shown).forEach(function (r) {
@@ -98,8 +149,12 @@
       if (!/meal|break|appointment/.test(r.kind)) work += r.to - r.from;
       block.appendChild(S.el("b", "", r.label));
       block.appendChild(S.el("span", "", S.length(r.to - r.from)));
+      if (shown === S.today() && r.to <= clockNow()) li.className += " past";
+      if (shown === S.today() && r.from <= clockNow() && clockNow() < r.to) li.className += " on";
+      var rail = S.el("div", "rail");
+      rail.appendChild(block);
       li.appendChild(S.el("div", "time", S.clock(r.from)));
-      li.appendChild(block);
+      li.appendChild(rail);
       list.appendChild(li);
     });
     $("total").textContent = S.dayName(shown, { weekday: "long", month: "long", day: "numeric" }) + ": " +
@@ -134,8 +189,13 @@
   };
 
   draw();
-  S.call("family", code).then(function (data) { added = data.entries; real = data.plan || {}; draw(); })
-    .catch(function (e) { say(e.message === "wrong link" ? "Open the full link Lucas sent to add things." : e.message, true); });
+  // Asked again every half minute, so a yes shows up without reloading.
+  function load() {
+    S.call("family", code).then(function (data) { added = data.entries; real = data.plan || {}; draw(); })
+      .catch(function (e) { say(e.message === "wrong link" ? "Open the full link Lucas sent to add things." : e.message, true); });
+  }
+  load();
+  setInterval(function () { if (!document.hidden) load(); }, 30000);
 })();
 </script>
 </body>
