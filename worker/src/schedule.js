@@ -117,11 +117,14 @@ async function entries(env) {
 }
 
 // Kept until a week after its day.
-const save = (env, entry) =>
-  env.RSVP_ENTRIES.put("s:" + entry.id, "1", {
+const save = async (env, entry) => {
+  await env.RSVP_ENTRIES.put("s:" + entry.id, "1", {
     metadata: entry,
     expiration: Math.floor(Math.max(Date.now(), Date.parse(entry.date + "T12:00:00Z")) / 1000) + 7 * 86400,
   });
+  // Carmen asks for this every few seconds: a read costs far less than a listing.
+  await env.RSVP_ENTRIES.put("sver", String(Date.now()));
+};
 
 async function tooMany(request, env) {
   const key = "srl:" + (await sha(request.headers.get("CF-Connecting-IP") || "local")).slice(0, 16) +
@@ -153,6 +156,10 @@ export async function handleSchedule(request, env, url) {
       entries: (await entries(env)).filter((e) => e.from === "family" && e.status !== "declined"),
       plan: (await env.RSVP_ENTRIES.get("splan", "json")) || {},
     });
+  }
+  if (route === "GET changed") {
+    if (!owner) return reply(request, { error: "forbidden" }, 403);
+    return reply(request, { v: (await env.RSVP_ENTRIES.get("sver", { cacheTtl: 30 })) || "" });
   }
   if (route === "GET inbox") {
     if (!owner) return reply(request, { error: "forbidden" }, 403);
