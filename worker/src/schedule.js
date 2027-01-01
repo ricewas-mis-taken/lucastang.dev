@@ -155,6 +155,7 @@ export async function handleSchedule(request, env, url) {
     return reply(request, {
       entries: (await entries(env)).filter((e) => e.from === "family" && e.status !== "declined"),
       plan: (await env.RSVP_ENTRIES.get("splan", "json")) || {},
+      meals: (await env.RSVP_ENTRIES.get("smeals", "json")) || {},
     });
   }
   if (route === "GET changed") {
@@ -163,7 +164,7 @@ export async function handleSchedule(request, env, url) {
   }
   if (route === "GET inbox") {
     if (!owner) return reply(request, { error: "forbidden" }, 403);
-    return reply(request, { entries: await entries(env) });
+    return reply(request, { entries: await entries(env), meals: (await env.RSVP_ENTRIES.get("smeals", "json")) || {} });
   }
 
   // His real day plan, sent by Carmen. Only the family link reads it back.
@@ -175,6 +176,27 @@ export async function handleSchedule(request, env, url) {
     if (raw.length > 100000 || !days || typeof days !== "object") return reply(request, { error: "bad request" }, 400);
     await env.RSVP_ENTRIES.put("splan", JSON.stringify(days), { expirationTtl: 21 * 86400 });
     return reply(request, { ok: true });
+  }
+
+  // Where lunch and dinner are, day by day, as his parents pick them.
+  if (route === "POST meals") {
+    if (!family) return reply(request, { error: "wrong link" }, 403);
+    let days = null;
+    try { days = JSON.parse((await request.text()).slice(0, 6000)).days; } catch { /* answered below */ }
+    if (!days || typeof days !== "object") return reply(request, { error: "bad request" }, 400);
+    const meals = (await env.RSVP_ENTRIES.get("smeals", "json")) || {};
+    const oldest = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10);
+    for (const [date, picked] of Object.entries(days).slice(0, 14)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+      const lunch = text(picked && picked.lunch, 60);
+      const dinner = text(picked && picked.dinner, 60);
+      if (!lunch || !dinner) return reply(request, { error: "Pick a place for lunch and dinner on each day." }, 400);
+      meals[date] = { lunch, dinner };
+    }
+    for (const date of Object.keys(meals)) if (date < oldest) delete meals[date];
+    await env.RSVP_ENTRIES.put("smeals", JSON.stringify(meals), { expirationTtl: 30 * 86400 });
+    await env.RSVP_ENTRIES.put("sver", String(Date.now()));
+    return reply(request, { meals });
   }
 
   let body;

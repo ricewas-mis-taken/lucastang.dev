@@ -11,22 +11,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="/schedule/site.css" rel="stylesheet">
 <style>
-.val .block { border-left-color:#ff5d6c; } .gym .block { border-left-color:#f97316; } .read .block { border-left-color:#b46ae0; }
-.pb .block { border-left-color:#c98a3d; } .dash .block { border-left-color:#ffd66b; }
-.sleep .block, .wake .block { border-style:dashed; } .booked .block { background:#fff; color:#000; } .booked .block span { color:#333; }
+main { grid-template-columns:minmax(0,26rem); justify-content:center; }
+aside { position:static; }
 </style>
 </head>
 <body>
 <main>
-  <div class="intro">
-    <h1>Book a time with Lucas, if he is not busy winning</h1>
-    <p>Times are Pacific. Give a real reason. Lucas says yes or no.</p>
-  </div>
-  <section aria-label="Lucas's day">
-    <div class="days" id="days"></div>
-    <label class="jump">Any other day <input type="date" id="jump"></label>
-    <ol id="plan"></ol>
-  </section>
   <aside>
     <h2>Schedule an appointment</h2>
     <form id="form">
@@ -49,58 +39,6 @@
 <script>
 (function () {
   var S = window.Sched, $ = function (id) { return document.getElementById(id); };
-  var shown = S.today(), busy = [];
-
-  var ROTATION = [
-    { kind: "gym", label: "Gym", min: 60 }, { kind: "val", label: "VALORANT", min: 90 },
-    { kind: "read", label: "Read feminism", min: 40 }, { kind: "pb", label: "Eat peanut butter", min: 15 },
-    { kind: "dash", label: "Order DoorDash", min: 20 }
-  ];
-
-  // Wakes mid-afternoon, sleeps near dawn (minutes past midnight run over 1440).
-  function plan(date) {
-    var rand = S.random("play" + date);
-    var at = 14 * 60 + Math.floor(rand() * 9) * 10, bed = 29 * 60 + Math.floor(rand() * 7) * 10;
-    var rows = [{ from: at, to: at + 20, kind: "wake", label: "Wake up" }];
-    at += 20;
-    // the five take turns; each day starts somewhere else in the circle
-    for (var turn = Math.floor(rand() * ROTATION.length); at < bed; turn++) {
-      var next = ROTATION[turn % ROTATION.length];
-      var extra = next.kind === "gym" || next.kind === "val" ? Math.floor(rand() * 4) * 10 : 0;
-      var len = Math.min(next.min + extra, bed - at);
-      rows.push({ from: at, to: at + len, kind: next.kind, label: next.label });
-      at += len;
-    }
-    rows.push({ from: bed, to: bed, kind: "sleep", label: "Sleep" });
-    busy.filter(function (b) { return b.date === date; }).forEach(function (b) {
-      rows.push({ from: S.minutes(b.start), to: S.minutes(b.start) + b.minutes, kind: "booked", label: "Booked" });
-    });
-    return rows.sort(function (a, b) { return a.from - b.from; });
-  }
-
-  function draw() {
-    var days = $("days");
-    days.textContent = "";
-    for (var i = 0; i < 7; i++) {
-      (function (date, n) {
-        var b = S.el("button", "", n === 0 ? "Today" : S.dayName(date, { weekday: "short", day: "numeric" }));
-        b.type = "button";
-        b.setAttribute("aria-pressed", date === shown);
-        b.onclick = function () { shown = date; draw(); };
-        days.appendChild(b);
-      })(S.addDays(S.today(), i), i);
-    }
-    var list = $("plan");
-    list.textContent = "";
-    plan(shown).forEach(function (r) {
-      var li = S.el("li", r.kind), block = S.el("div", "block");
-      block.appendChild(S.el("div", "", r.label));
-      block.appendChild(S.el("span", "", S.length(r.to - r.from)));
-      li.appendChild(S.el("div", "time", S.clock(r.from)));
-      li.appendChild(block);
-      list.appendChild(li);
-    });
-  }
 
   function say(text, bad) {
     $("bot").textContent = text;
@@ -108,23 +46,16 @@
   }
 
   S.dayInput($("date"), S.today());
-  S.dayInput($("jump"), S.today());
-  $("jump").onchange = function () { if (this.value) { shown = this.value; draw(); } };
   $("form").onsubmit = function (event) {
     event.preventDefault();
     var f = event.target, body = { name: f.elements.name.value, email: f.email.value, what: f.what.value, date: f.date.value, start: f.start.value, minutes: +f.minutes.value };
     $("send").disabled = true;
     say("Sending");
     S.call("book", "", body).then(function (data) {
-      shown = body.date;
-      draw();
       say("Received. " + S.clock(S.minutes(body.start)) + " for " + S.length(body.minutes) + " is checked first, then Lucas says yes or no." + (data.emailed ? " A confirmation is in your email." : " The confirmation email did not send."));
       f.what.value = "";
     }).catch(function (e) { say(e.message, true); }).then(function () { $("send").disabled = false; });
   };
-
-  draw();
-  S.call("busy").then(function (data) { busy = data.busy; draw(); }).catch(function (e) { say(e.message, true); });
 })();
 </script>
 </body>

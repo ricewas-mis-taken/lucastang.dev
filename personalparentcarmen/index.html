@@ -38,6 +38,14 @@ li.on .block { background:#f97316; color:#000; } li.on .block span { color:#000;
 #asked p { display:flex; justify-content:space-between; gap:.8rem; border-top:1px solid #222; padding-top:.55rem; font-size:.95rem; }
 #asked .yes { color:#9ff0c0; } #asked .wait { color:#ffd66b; }
 @media (max-width:520px) { li { grid-template-columns:4.4rem 1fr; gap:.6rem; } .time { font-size:.85rem; } .now { padding:1.2rem; } .block { flex-direction:column; align-items:flex-start; gap:.1rem; } li.break .block { flex-direction:row; } }
+.meals { grid-column:1/-1; border:1px solid #2a2a2a; border-radius:20px; background:#0a0a0a; padding:1.4rem; }
+.meals .row { display:grid; grid-template-columns:6rem 1fr 1fr; gap:.8rem; align-items:start; border-top:1px solid #1c1c1c; padding:.7rem 0; }
+.meals .row b { padding-top:.6rem; } .meals select, .meals input { margin-top:0; } .meals input { margin-top:.4rem; }
+.meals label { margin:0; }
+.meals .send { margin-top:1rem; }
+#changeMeals { font:600 .95rem "Inter",sans-serif; color:#f97316; background:none; border:0; cursor:pointer; padding:.5rem 0; grid-column:1/-1; justify-self:start; }
+[hidden] { display:none !important; }
+@media (max-width:520px) { .meals .row { grid-template-columns:1fr 1fr; } .meals .row b { grid-column:1/-1; padding:0; } }
 </style>
 </head>
 <body>
@@ -50,12 +58,18 @@ li.on .block { background:#f97316; color:#000; } li.on .block span { color:#000;
 <main>
   <div class="intro">
   </div>
+  <section class="meals" id="meals" hidden>
+    <h2>Where are lunch and dinner?</h2>
+    <label>Same place for every empty day <select id="fill"></select></label>
+    <div id="mealRows"></div>
+    <button class="send" type="button" id="saveMeals">Save</button>
+    <p class="bot" id="mealBot" role="status"></p>
+  </section>
   <section class="now" aria-live="polite">
-    <small id="nowWhen">Lucas's schedule</small>
     <h1 id="nowWhat">Loading</h1>
-    <div class="track" id="track"><i id="fill"></i></div>
     <p id="nowNext"></p>
   </section>
+  <button type="button" id="changeMeals">Change lunch and dinner places</button>
   <section aria-label="Schedule">
     <div class="days" id="days"></div>
     <label class="jump">Any other day <input type="date" id="jump"></label>
@@ -111,14 +125,8 @@ li.on .block { background:#f97316; color:#000; } li.on .block span { color:#000;
     var at = clockNow(), rows = plan(S.today());
     var on = rows.filter(function (r) { return r.from <= at && at < r.to; })[0];
     var next = rows.filter(function (r) { return r.from > at; })[0];
-    var free = rows.filter(function (r) { return r.to > at && /meal|break/.test(r.kind); })[0];
-    $("nowWhen").textContent = "Lucas, " + S.clock(at) + " in San Diego";
-    $("nowWhat").textContent = on ? on.label : real[S.today()] ? "Nothing planned right now" : "No plan for today yet";
-    $("track").hidden = !on;
-    if (on) $("fill").style.width = Math.round(100 * (at - on.from) / (on.to - on.from)) + "%";
-    var line = $("nowNext");
-    line.textContent = (on ? "Until " + S.clock(on.to) + ". " : "") + (next ? "Then " + next.label + " at " + S.clock(next.from) + "." : "");
-    if (free && free !== on) line.appendChild(S.el("span", "free", " Good time to talk: " + S.clock(free.from) + "."));
+    $("nowWhat").textContent = on ? on.label : "Free right now";
+    $("nowNext").textContent = on ? "Until " + S.clock(on.to) : next ? next.label + " at " + S.clock(next.from) : "";
     var asked = $("asked");
     asked.textContent = "";
     added.filter(function (e) { return e.date >= S.today(); }).forEach(function (e) {
@@ -147,7 +155,8 @@ li.on .block { background:#f97316; color:#000; } li.on .block span { color:#000;
     plan(shown).forEach(function (r) {
       var li = S.el("li", r.kind), block = S.el("div", "block " + r.kind);
       if (!/meal|break|appointment/.test(r.kind)) work += r.to - r.from;
-      block.appendChild(S.el("b", "", r.label));
+      var where = r.kind === "meal" && (meals[shown] || {})[(/lunch|dinner/i.exec(r.label) || [""])[0].toLowerCase()];
+      block.appendChild(S.el("b", "", where ? (/lunch/i.test(r.label) ? "Lunch: " : "Dinner: ") + where : r.label));
       block.appendChild(S.el("span", "", S.length(r.to - r.from)));
       if (shown === S.today() && r.to <= clockNow()) li.className += " past";
       if (shown === S.today() && r.from <= clockNow() && clockNow() < r.to) li.className += " on";
@@ -160,6 +169,76 @@ li.on .block { background:#f97316; color:#000; } li.on .block span { color:#000;
     $("total").textContent = S.dayName(shown, { weekday: "long", month: "long", day: "numeric" }) + ": " +
       (real[shown] ? S.length(work) + " of work." : "not planned yet.");
   }
+
+  var meals = {}, editing = false, PLACES = ["Home", "Eating out", "Takeout", "School or activity", "Somewhere else"];
+  var NAMED = ["Eating out", "Somewhere else"];
+  function week() { return [0, 1, 2, 3, 4, 5, 6].map(function (n) { return S.addDays(S.today(), n); }); }
+  function missing() { return week().filter(function (d) { return !(meals[d] && meals[d].lunch && meals[d].dinner); }); }
+
+  function choose(select, value) {
+    [""].concat(PLACES).forEach(function (p) { var o = S.el("option", "", p || "Pick a place"); o.value = p; select.appendChild(o); });
+    select.value = value;
+  }
+
+  function picker(date, meal) {
+    var had = (meals[date] || {})[meal] || "", kind = had.split(": ")[0];
+    var wrap = S.el("div", ""), select = S.el("select", ""), name = S.el("input", "");
+    select.setAttribute("aria-label", meal + " on " + S.dayName(date, { weekday: "long" }));
+    choose(select, PLACES.indexOf(kind) < 0 ? "" : kind);
+    select.className = "place";
+    name.placeholder = "Which place";
+    name.maxLength = 40;
+    name.value = had.split(": ")[1] || "";
+    name.hidden = NAMED.indexOf(select.value) < 0;
+    select.onchange = function () { name.hidden = NAMED.indexOf(select.value) < 0; };
+    wrap.appendChild(S.el("small", "", meal === "lunch" ? "Lunch" : "Dinner"));
+    wrap.appendChild(select);
+    wrap.appendChild(name);
+    wrap.value = function () { return select.value && (name.hidden || !name.value.trim() ? select.value : select.value + ": " + name.value.trim()); };
+    return wrap;
+  }
+
+  var rows = [];
+  // Nothing else shows until every day this week has both.
+  function gate() {
+    var must = missing().length > 0, open = must || editing;
+    if (open && !rows.length) {
+      week().forEach(function (date) {
+        var row = S.el("div", "row"), lunch = picker(date, "lunch"), dinner = picker(date, "dinner");
+        row.appendChild(S.el("b", "", S.dayName(date, { weekday: "short", day: "numeric" })));
+        row.appendChild(lunch);
+        row.appendChild(dinner);
+        $("mealRows").appendChild(row);
+        rows.push({ date: date, lunch: lunch, dinner: dinner });
+      });
+    }
+    $("meals").hidden = !open;
+    $("changeMeals").hidden = open;
+    [".now", "section[aria-label=Schedule]", "aside"].forEach(function (q) { document.querySelector(q).hidden = must; });
+  }
+
+  choose($("fill"), "");
+  $("fill").onchange = function () {
+    var place = this.value;
+    document.querySelectorAll("select.place").forEach(function (select) {
+      if (place && !select.value) { select.value = place; select.onchange(); }
+    });
+  };
+  $("changeMeals").onclick = function () { editing = true; gate(); };
+  $("saveMeals").onclick = function () {
+    var days = {}, left = false;
+    rows.forEach(function (r) {
+      days[r.date] = { lunch: r.lunch.value(), dinner: r.dinner.value() };
+      if (!days[r.date].lunch || !days[r.date].dinner) left = true;
+    });
+    var bot = $("mealBot");
+    bot.className = left ? "bot bad" : "bot";
+    bot.textContent = left ? "Pick a place for lunch and dinner on every day." : "Saving";
+    if (left) return;
+    S.call("meals", code, { days: days }).then(function (data) {
+      meals = data.meals; editing = false; rows = []; $("mealRows").textContent = ""; bot.textContent = ""; draw(); gate();
+    }).catch(function (e) { bot.className = "bot bad"; bot.textContent = e.message; });
+  };
 
   function say(text, bad) {
     $("bot").textContent = text;
@@ -191,7 +270,7 @@ li.on .block { background:#f97316; color:#000; } li.on .block span { color:#000;
   draw();
   // Asked again every half minute, so a yes shows up without reloading.
   function load() {
-    S.call("family", code).then(function (data) { added = data.entries; real = data.plan || {}; draw(); })
+    S.call("family", code).then(function (data) { added = data.entries; real = data.plan || {}; meals = data.meals || {}; draw(); gate(); })
       .catch(function (e) { say(e.message === "wrong link" ? "Open the full link Lucas sent to add things." : e.message, true); });
   }
   load();
