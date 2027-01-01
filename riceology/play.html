@@ -91,7 +91,7 @@
   button.game:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
   button.game:active { transform: none; box-shadow: none; }
   button.game:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
-  .game-thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--mist); border-bottom: 2px solid var(--ink); filter: grayscale(1) contrast(1.06); }
+  .game-thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--mist); border-bottom: 2px solid var(--ink); filter: saturate(1.1) contrast(1.04); }
   #top-grid .game-thumb { aspect-ratio: 16 / 9; }
   .game-name { display: block; flex: 1; padding: .6rem .8rem .7rem; font-family: var(--display); font-weight: 700; font-size: 1rem; line-height: 1.25; text-transform: capitalize; }
   #top-grid .game-name { font-size: 1.15rem; padding: .75rem .9rem .85rem; }
@@ -263,7 +263,7 @@
 // Old copies keep working either way \u2014 the passkey/token check is version-
 // independent; this whole mechanism is only informational, never a gate.
 // ============================================================================
-const LAUNCHER_VERSION = "3.5.3";
+const LAUNCHER_VERSION = "3.5.5";
 
 // Paste your Google Form link here (the "Send" -> link one, https://forms.gle/... or
 // https://docs.google.com/forms/d/e/.../viewform). Until it's set the button just
@@ -491,11 +491,6 @@ const games = [
     "name": "roblox (cloudmoon, opens new tab)",
     "external": "https://web.cloudmoonapp.com/game/com.roblox.client/",
     "thumb": "https://games.lucastang.dev/thumbnails/roblox.jpg"
-  },
-  {
-    "name": "tetris",
-    "url": "tetris/index.html",
-    "thumb": "https://lucastang.dev/riceology/thumbnails/tetris.png"
   },
   {
     "name": "temple run 2",
@@ -1840,7 +1835,7 @@ const GAMES_ORIGIN = new URL(GAMES_BASE).origin;
 // page (and /thumbnails/*) without a valid token in the query string.
 let gamesToken = null;
 let gamesRole = "guest";
-const CHANGELOG = [{"v": "3.5.3", "date": "2026-12-30", "title": "Colour thumbnails", "items": ["Every thumbnail now has colour, including the Comic, Music and Emulator tools.", "Noob Miner, Papa's Hot Doggeria and Roblox have proper pictures.", "Fixed the offline copy of 1 on 1 Tennis showing a blank page."]}, {"v": "3.5.2", "date": "2026-12-24", "title": "Real thumbnails", "items": ["Every game now has a real picture instead of a coloured name card. Most come from the game itself.", "Fixed BitLife, Noob Miner, Blumgi Rocket, Tag, 8 Ball Classic, Angry Birds Showdown, Rooftop Snipers 2 and 11 other games that would not load or were the wrong size.", "Removed five games that never worked: Bob the Robber, Chaos Faction 2, OVO 3 Dimensions, Candy Crush and Choppy Orc."]}, {"v": "3.5.1", "date": "2026-12-23", "title": "Tools", "items": ["Emulator, Music and Comics are now buttons at the top instead of game tiles.", "Fixed the Emulator not starting in the offline download. Its stylesheet was being blocked.", "The three tools open from the offline Riceology.html, and can still be picked for a custom download.", "Game counts no longer include the tools."]}, {"v": "3.5.0", "date": "2026-12-19", "title": "Accounts and Barley", "items": ["Sign in with a username and password. The same account works in school chat.", "New Account panel: change username or password, link Discord, delete your account.", "Back up your game progress to your account and restore it on any device.", "Barley tier: no download size limit. Free accounts can download up to 300 MB at a time and 1 GB a day.", "Download limits are shown in the Game picker, with a clear message when one applies. Barley-only games are marked.", "32 new games from wasm.rip, such as Cuphead, Fez, RimWorld, Inscryption and The Stanley Parable. 19 also work offline; the 13 largest are online only.", "This What's new panel: it appears after each update and lists what changed.", "Moderator console now accepts admin accounts, and has an Accounts tab."]}, {"v": "3.4.0", "date": "2026-12-19", "title": "Emulator", "items": ["New Emulator app: Game Boy, Game Boy Advance, NES, Super Nintendo, Genesis and Nintendo 64 files you own.", "Free homebrew shelf, starting with Dino Advance.", "Everything runs offline and saves stay on your device."]}, {"v": "3.3.0", "date": "2026-12-19", "title": "Reader, music and counts", "items": ["Music player redesigned: cover art, visualizer, folders, any audio or video file your browser can play.", "Reader now opens comics (.cbz), books (.epub), PDFs, text files and folders of images.", "Anonymous usage counts so the project can see how many people use it. Turn off with Don't count me in About."]}, {"v": "3.2.4", "date": "2026-12-03", "title": "Chat reliability", "items": ["Chat falls back to a second address if the first is unreachable.", "Chat data can be backed up by the owner.", "Vex 6 fixed in the offline copy."]}];
+const CHANGELOG = [{"v": "3.5.5", "date": "2027-01-02", "title": "Username on the passkey tab", "items": ["The Passkey tab now has a username box too (optional).", "New pictures for Run 3, Basketball Stars, Vex 5, Vex 6 and Subway Surfers, taken from the games instead of loading screens.", "Removed Tetris, which needed a ROM file it did not include."]}, {"v": "3.5.4", "date": "2027-01-01", "title": "Thumbnails in colour", "items": ["Game pictures were being turned grey by the launcher. They now show in full colour, online and offline."]}, {"v": "3.5.3", "date": "2026-12-30", "title": "Colour thumbnails", "items": ["Every thumbnail now has colour, including the Comic, Music and Emulator tools.", "Noob Miner, Papa's Hot Doggeria and Roblox have proper pictures.", "Fixed the offline copy of 1 on 1 Tennis showing a blank page."]}, {"v": "3.5.2", "date": "2026-12-24", "title": "Real thumbnails", "items": ["Every game now has a real picture instead of a coloured name card. Most come from the game itself.", "Fixed BitLife, Noob Miner, Blumgi Rocket, Tag, 8 Ball Classic, Angry Birds Showdown, Rooftop Snipers 2 and 11 other games that would not load or were the wrong size.", "Removed five games that never worked: Bob the Robber, Chaos Faction 2, OVO 3 Dimensions, Candy Crush and Choppy Orc."]}, {"v": "3.5.1", "date": "2026-12-23", "title": "Tools", "items": ["Emulator, Music and Comics are now buttons at the top instead of game tiles.", "Fixed the Emulator not starting in the offline download. Its stylesheet was being blocked.", "The three tools open from the offline Riceology.html, and can still be picked for a custom download.", "Game counts no longer include the tools."]}, {"v": "3.5.0", "date": "2026-12-19", "title": "Accounts and Barley", "items": ["Sign in with a username and password. The same account works in school chat.", "New Account panel: change username or password, link Discord, delete your account.", "Back up your game progress to your account and restore it on any device.", "Barley tier: no download size limit. Free accounts can download up to 300 MB at a time and 1 GB a day.", "Download limits are shown in the Game picker, with a clear message when one applies. Barley-only games are marked.", "32 new games from wasm.rip, such as Cuphead, Fez, RimWorld, Inscryption and The Stanley Parable. 19 also work offline; the 13 largest are online only.", "This What's new panel: it appears after each update and lists what changed.", "Moderator console now accepts admin accounts, and has an Accounts tab."]}, {"v": "3.4.0", "date": "2026-12-19", "title": "Emulator", "items": ["New Emulator app: Game Boy, Game Boy Advance, NES, Super Nintendo, Genesis and Nintendo 64 files you own.", "Free homebrew shelf, starting with Dino Advance.", "Everything runs offline and saves stay on your device."]}, {"v": "3.3.0", "date": "2026-12-19", "title": "Reader, music and counts", "items": ["Music player redesigned: cover art, visualizer, folders, any audio or video file your browser can play.", "Reader now opens comics (.cbz), books (.epub), PDFs, text files and folders of images.", "Anonymous usage counts so the project can see how many people use it. Turn off with Don't count me in About."]}, {"v": "3.2.4", "date": "2026-12-03", "title": "Chat reliability", "items": ["Chat falls back to a second address if the first is unreachable.", "Chat data can be backed up by the owner.", "Vex 6 fixed in the offline copy."]}];
 
 // ---- Offline: games the player chose to keep on this device (each game's own page tells us when it is saved or removed).
 const OFFLINE_KEY = "rice_offline";
@@ -1884,11 +1879,12 @@ async function offlineGateOk(passkey) {
     mode = m;
     form.querySelectorAll(".gtabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.mode === m)));
     document.getElementById("gate-help").textContent = HELP[m];
-    document.getElementById("gate-name-wrap").hidden = m === "key";
+    document.getElementById("gate-name-wrap").hidden = false;
+    document.querySelector("#gate-name-wrap label").textContent = m === "key" ? "Username (optional)" : "Username";
     document.getElementById("gate-pw-label").textContent = m === "key" ? "Passkey" : "Password";
     input.autocomplete = m === "up" ? "new-password" : m === "in" ? "current-password" : "off";
     form.querySelector("button[type=submit]").textContent = m === "in" ? "Sign in" : m === "up" ? "Create account" : "Unlock";
-    error.textContent = ""; (m === "key" ? input : nameIn).focus();
+    error.textContent = ""; nameIn.focus();
   }
   form.querySelectorAll(".gtabs button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
 
@@ -1928,7 +1924,7 @@ async function offlineGateOk(passkey) {
     submitBtn.disabled = true;
     try {
       if (mode === "key") {
-        const res = await fetch(GAMES_ORIGIN + "/_auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ passkey: secret }) });
+        const res = await fetch(GAMES_ORIGIN + "/_auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ passkey: secret, name: nameIn.value.trim().slice(0, 20) }) });
         if (!res.ok) { error.textContent = "Wrong passkey."; input.value = ""; input.focus(); return; }
         finishUnlock(await res.json(), secret);
         return;
