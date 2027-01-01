@@ -149,11 +149,25 @@ export async function handleSchedule(request, env, url) {
   }
   if (route === "GET family") {
     if (!family) return reply(request, { error: "wrong link" }, 403);
-    return reply(request, { entries: (await entries(env)).filter((e) => e.from === "family" && e.status !== "declined") });
+    return reply(request, {
+      entries: (await entries(env)).filter((e) => e.from === "family" && e.status !== "declined"),
+      plan: (await env.RSVP_ENTRIES.get("splan", "json")) || {},
+    });
   }
   if (route === "GET inbox") {
     if (!owner) return reply(request, { error: "forbidden" }, 403);
     return reply(request, { entries: await entries(env) });
+  }
+
+  // His real day plan, sent by Carmen. Only the family link reads it back.
+  if (route === "POST plan") {
+    if (!owner) return reply(request, { error: "forbidden" }, 403);
+    const raw = await request.text();
+    let days = null;
+    try { days = JSON.parse(raw).days; } catch { /* answered below */ }
+    if (raw.length > 100000 || !days || typeof days !== "object") return reply(request, { error: "bad request" }, 400);
+    await env.RSVP_ENTRIES.put("splan", JSON.stringify(days), { expirationTtl: 21 * 86400 });
+    return reply(request, { ok: true });
   }
 
   let body;

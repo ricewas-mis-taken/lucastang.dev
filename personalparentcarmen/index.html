@@ -63,33 +63,16 @@
   var code = location.hash.slice(1) || localStorage.getItem("familyCode") || "";
   if (location.hash.length > 1) localStorage.setItem("familyCode", code);
   var shown = S.today(), added = [];
-  var WORK = [["usaco", "USACO practice"], ["carmen", "Carmen work"], ["typesense", "TypeSense work"], ["explora", "ExploraVision work"]];
+  var real = {};          // his plan as Carmen has it: { "2027-01-01": [{ s: "11:00", e: "11:50", t: "..." }] }
   var MEAL = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", appointment: "Appointment" };
+  var KINDS = [[/^(food|breakfast|lunch|dinner)/i, "meal"], [/^(break|free time)/i, "break"], [/^appointment/i, "appointment"],
+               [/usaco/i, "usaco"], [/typesense/i, "typesense"], [/explora/i, "explora"]];
 
-  // Meals and appointments are fixed; long work fills what is left, with very small breaks.
   function plan(date) {
-    var rand = S.random("work" + date), rows = [], at = 7 * 60 + 30, last = -1;
-    var fixed = added.filter(function (e) { return e.date === date && e.status === "accepted"; }).map(function (e) {
-      return { from: S.minutes(e.start), to: S.minutes(e.start) + e.minutes, kind: e.type === "appointment" ? "appointment" : "meal",
-               label: MEAL[e.type] + ": " + e.what };
-    }).sort(function (a, b) { return a.from - b.from; });
-    var queue = fixed.slice();
-    while (at < 23 * 60) {
-      while (queue.length && queue[0].to <= at) queue.shift();
-      var next = queue.length ? queue[0].from : 23 * 60;
-      if (next - at < 20) {
-        if (!queue.length) break;
-        at = Math.max(at, queue[0].to); queue.shift(); continue;
-      }
-      var long = 100 + Math.floor(rand() * 9) * 10, len = Math.min(long, next - at), pick = Math.floor(rand() * WORK.length);
-      if (pick === last) pick = (pick + 1) % WORK.length;
-      last = pick;
-      rows.push({ from: at, to: at + len, kind: WORK[pick][0], label: WORK[pick][1] });
-      at += len;
-      var rest = 3 + Math.floor(rand() * 3);
-      if (next - at >= rest + 20) { rows.push({ from: at, to: at + rest, kind: "break", label: "Break" }); at += rest; }
-    }
-    return rows.concat(fixed).sort(function (a, b) { return a.from - b.from; });
+    return (real[date] || []).map(function (b) {
+      var kind = KINDS.filter(function (k) { return k[0].test(b.t); })[0];
+      return { from: S.minutes(b.s), to: S.minutes(b.e), kind: kind ? kind[1] : "carmen", label: b.t };
+    });
   }
 
   function draw() {
@@ -112,14 +95,15 @@
     list.textContent = "";
     plan(shown).forEach(function (r) {
       var li = S.el("li", r.kind), block = S.el("div", "block " + r.kind);
-      if (/usaco|carmen|typesense|explora/.test(r.kind)) work += r.to - r.from;
+      if (!/meal|break|appointment/.test(r.kind)) work += r.to - r.from;
       block.appendChild(S.el("b", "", r.label));
       block.appendChild(S.el("span", "", S.length(r.to - r.from)));
       li.appendChild(S.el("div", "time", S.clock(r.from)));
       li.appendChild(block);
       list.appendChild(li);
     });
-    $("total").textContent = S.dayName(shown, { weekday: "long", month: "long", day: "numeric" }) + ": " + S.length(work) + " of work.";
+    $("total").textContent = S.dayName(shown, { weekday: "long", month: "long", day: "numeric" }) + ": " +
+      (real[shown] ? S.length(work) + " of work." : "not planned yet.");
   }
 
   function say(text, bad) {
@@ -150,7 +134,7 @@
   };
 
   draw();
-  S.call("family", code).then(function (data) { added = data.entries; draw(); })
+  S.call("family", code).then(function (data) { added = data.entries; real = data.plan || {}; draw(); })
     .catch(function (e) { say(e.message === "wrong link" ? "Open the full link Lucas sent to add things." : e.message, true); });
 })();
 </script>
